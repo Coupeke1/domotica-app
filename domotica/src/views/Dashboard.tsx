@@ -1,10 +1,10 @@
 import React from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {useAuth} from "@/contexts/AuthContext.ts";
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card.tsx";
-import {Skeleton} from "@/components/ui/skeleton.tsx";
-import {Button} from "@/components/ui/button.tsx";
-import {Badge} from "@/components/ui/badge.tsx";
+import {useAuth} from "@/contexts/AuthContext";
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
+import {Skeleton} from "@/components/ui/skeleton";
+import {Button} from "@/components/ui/button";
+import {Badge} from "@/components/ui/badge";
 import {
     Lightbulb,
     Thermometer,
@@ -234,6 +234,7 @@ export const Dashboard: React.FC = () => {
                                 ))}
                             </div>
                         )}
+                        //TODO add redirect to scene edit page
                         <Button variant="outline" className="w-full mt-4">
                             Alle scènes beheren
                         </Button>

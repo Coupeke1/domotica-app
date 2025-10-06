@@ -1,7 +1,7 @@
 import React from "react";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { useAuth } from "../contexts/AuthContext.tsx";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/AuthContext";
 import { LogOut, User, Shield, Menu } from "lucide-react";
 import domotica from "@/assets/domotica.svg";
 

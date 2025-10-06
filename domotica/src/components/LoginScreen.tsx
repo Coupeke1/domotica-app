@@ -1,8 +1,8 @@
 import React from 'react';
-import {Button} from './ui/button';
-import {Separator} from './ui/separator';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from './ui/card';
-import {useAuth} from '../contexts/AuthContext.tsx';
+import {Button} from '@/components/ui/button';
+import {Separator} from '@/components/ui/separator';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {useAuth} from '@/contexts/AuthContext';
 import {Shield, User} from 'lucide-react';
 import domotica from "@/assets/domotica.svg";
 
