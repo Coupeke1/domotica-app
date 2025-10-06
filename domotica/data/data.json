@@ -1,0 +1,496 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "Mathias Meeus",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "Lee Coppens",
+      "role": "gebruiker"
+    },
+    {
+      "id": 3,
+      "username": "Jan Peters",
+      "role": "gebruiker"
+    },
+    {
+      "id": 4,
+      "username": "Maria van der Berg",
+      "role": "gebruiker"
+    }
+  ],
+  "floors": [
+    {
+      "id": 1,
+      "naam": "Gelijkvloers",
+      "width": 800,
+      "height": 600,
+      "x": 0,
+      "y": 0,
+      "omschrijving": "Woonkamer, Keuken en Badkamer"
+    },
+    {
+      "id": 2,
+      "naam": "Eerste verdieping",
+      "width": 800,
+      "height": 500,
+      "x": 0,
+      "y": 0,
+      "omschrijving": "Slaapkamers en badkamer"
+    },
+    {
+      "id": 3,
+      "naam": "Kelder",
+      "width": 600,
+      "height": 400,
+      "x": 0,
+      "y": 0,
+      "omschrijving": "Staat onder water tot op enkelhoogte en bevat een dompelpomp"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "naam": "Woonkamer",
+      "verdieping": 1,
+      "width": 400,
+      "height": 300,
+      "x": 50,
+      "y": 50,
+      "omschrijving": "Grote woonkamer met zithoek en TV"
+    },
+    {
+      "id": 2,
+      "naam": "Keuken",
+      "verdieping": 1,
+      "width": 250,
+      "height": 200,
+      "x": 500,
+      "y": 50,
+      "omschrijving": "Moderne keuken met kookeiland"
+    },
+    {
+      "id": 3,
+      "naam": "Gang",
+      "verdieping": 1,
+      "width": 700,
+      "height": 100,
+      "x": 50,
+      "y": 400,
+      "omschrijving": "Centrale gang met toegang tot alle kamers"
+    },
+    {
+      "id": 4,
+      "naam": "Slaapkamer 1",
+      "verdieping": 2,
+      "width": 300,
+      "height": 250,
+      "x": 50,
+      "y": 50,
+      "omschrijving": "Master bedroom met inloopkast"
+    },
+    {
+      "id": 5,
+      "naam": "Slaapkamer 2",
+      "verdieping": 2,
+      "width": 250,
+      "height": 200,
+      "x": 400,
+      "y": 50,
+      "omschrijving": "Kinderkamer met speelhoek"
+    },
+    {
+      "id": 6,
+      "naam": "Badkamer",
+      "verdieping": 2,
+      "width": 200,
+      "height": 150,
+      "x": 50,
+      "y": 350,
+      "omschrijving": "Badkamer met douche en bad"
+    }
+  ],
+  "controls": [
+    {
+      "id": 1,
+      "naam": "Plafondlamp",
+      "type": "licht",
+      "upcCode": "1234567890123",
+      "defaultWaarde": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "waarde": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "kamer": 1,
+      "x": 200,
+      "y": 150,
+      "omschrijving": "Philips Hue plafondlamp"
+    },
+    {
+      "id": 2,
+      "naam": "Leeslamp",
+      "type": "licht",
+      "upcCode": "1234567890124",
+      "defaultWaarde": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "waarde": {
+        "on_off": false,
+        "brightness": 60
+      },
+      "kamer": 1,
+      "x": 350,
+      "y": 250,
+      "omschrijving": "Staande leeslamp bij fauteuil"
+    },
+    {
+      "id": 3,
+      "naam": "Thermostaat",
+      "type": "verwarming",
+      "upcCode": "1234567890125",
+      "defaultWaarde": {
+        "temperatuur": 16
+      },
+      "waarde": {
+        "temperatuur": 21
+      },
+      "kamer": 1,
+      "x": 50,
+      "y": 50,
+      "omschrijving": "Nest thermostaat"
+    },
+    {
+      "id": 4,
+      "naam": "Speakers",
+      "type": "audio",
+      "upcCode": "1234567890126",
+      "defaultWaarde": {
+        "volume": 0,
+        "playlist": "classic"
+      },
+      "waarde": {
+        "volume": 8,
+        "playlist": "jazz"
+      },
+      "kamer": 1,
+      "x": 300,
+      "y": 50,
+      "omschrijving": "Sonos surround systeem"
+    },
+    {
+      "id": 5,
+      "naam": "Voordeur",
+      "type": "deurslot",
+      "upcCode": "1234567890127",
+      "defaultWaarde": {
+        "locked": true
+      },
+      "waarde": {
+        "locked": false
+      },
+      "kamer": 3,
+      "x": 350,
+      "y": 0,
+      "omschrijving": "Smart lock Yale"
+    },
+    {
+      "id": 6,
+      "naam": "Keukenverlichting",
+      "type": "licht",
+      "upcCode": "1234567890128",
+      "defaultWaarde": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "waarde": {
+        "on_off": true,
+        "brightness": 90
+      },
+      "kamer": 2,
+      "x": 125,
+      "y": 100,
+      "omschrijving": "LED strips onder keukenkastjes"
+    },
+    {
+      "id": 7,
+      "naam": "Slaapkamer thermostaat",
+      "type": "verwarming",
+      "upcCode": "1234567890129",
+      "defaultWaarde": {
+        "temperatuur": 16
+      },
+      "waarde": {
+        "temperatuur": 18
+      },
+      "kamer": 4,
+      "x": 250,
+      "y": 50,
+      "omschrijving": "Slimme thermostaat slaapkamer"
+    }
+  ],
+  "playlists": [
+    {
+      "id": 1,
+      "naam": "classic"
+    },
+    {
+      "id": 2,
+      "naam": "jazz"
+    },
+    {
+      "id": 3,
+      "naam": "rock"
+    },
+    {
+      "id": 4,
+      "naam": "ambient"
+    },
+    {
+      "id": 5,
+      "naam": "pop"
+    }
+  ],
+  "globalScenes": [
+    {
+      "id": 1,
+      "naam": "Ochtend",
+      "controls": [
+        {
+          "controlId": 1,
+          "waarde": {
+            "on_off": true,
+            "brightness": 70
+          }
+        },
+        {
+          "controlId": 3,
+          "waarde": {
+            "temperatuur": 20
+          }
+        },
+        {
+          "controlId": 6,
+          "waarde": {
+            "on_off": true,
+            "brightness": 80
+          }
+        }
+      ],
+      "image": null,
+      "omschrijving": "Zachte start van de dag",
+      "owner": "Systeem"
+    },
+    {
+      "id": 2,
+      "naam": "Feest",
+      "controls": [
+        {
+          "controlId": 1,
+          "waarde": {
+            "on_off": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": 4,
+          "waarde": {
+            "volume": 15,
+            "playlist": "rock"
+          }
+        },
+        {
+          "controlId": 6,
+          "waarde": {
+            "on_off": true,
+            "brightness": 100
+          }
+        }
+      ],
+      "image": null,
+      "omschrijving": "Muziek en sfeerverlichting",
+      "owner": "Maria van der Berg"
+    }
+  ],
+  "userScenes": [
+    {
+      "id": 1,
+      "naam": "Thuis",
+      "userId": 3,
+      "controls": [
+        {
+          "controlId": 1,
+          "waarde": {
+            "on_off": true,
+            "brightness": 80
+          }
+        },
+        {
+          "controlId": 3,
+          "waarde": {
+            "temperatuur": 21
+          }
+        }
+      ],
+      "image": null,
+      "omschrijving": "Normale verlichting en temperatuur",
+      "owner": "Jan Peters"
+    },
+    {
+      "id": 2,
+      "naam": "Avond",
+      "userId": 3,
+      "controls": [
+        {
+          "controlId": 1,
+          "waarde": {
+            "on_off": true,
+            "brightness": 40
+          }
+        },
+        {
+          "controlId": 2,
+          "waarde": {
+            "on_off": true,
+            "brightness": 60
+          }
+        }
+      ],
+      "image": null,
+      "omschrijving": "Dimme verlichting voor ontspanning",
+      "owner": "Jan Peters"
+    },
+    {
+      "id": 3,
+      "naam": "Weg",
+      "userId": 3,
+      "controls": [
+        {
+          "controlId": 1,
+          "waarde": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 2,
+          "waarde": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 5,
+          "waarde": {
+            "locked": true
+          }
+        }
+      ],
+      "image": null,
+      "omschrijving": "Energiebesparing en beveiliging",
+      "owner": "Jan Peters"
+    }
+  ],
+  "timeSlots": [
+    {
+      "id": 1,
+      "sceneId": 1,
+      "startTime": "07:00",
+      "endTime": "10:00",
+      "omschrijving": "Ochtend routine"
+    }
+  ],
+  "logs": [
+    {
+      "id": 1,
+      "timestamp": "2024-01-15T14:23:00Z",
+      "action": "Woonkamer verlichting ingeschakeld",
+      "user": "Jan Peters",
+      "controlId": 1,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      }
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-01-15T14:15:00Z",
+      "action": "Slaapkamer temperatuur verhoogd naar 22°C",
+      "user": "Maria van der Berg",
+      "controlId": 7,
+      "oldValue": {
+        "temperatuur": 18
+      },
+      "newValue": {
+        "temperatuur": 22
+      }
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-01-15T13:45:00Z",
+      "action": "Voordeur geopend",
+      "user": "Jan Peters",
+      "controlId": 5,
+      "oldValue": {
+        "locked": true
+      },
+      "newValue": {
+        "locked": false
+      }
+    },
+    {
+      "id": 4,
+      "timestamp": "2024-01-15T13:30:00Z",
+      "action": "Muziek scène 'Ontspanning' geactiveerd",
+      "user": "Jan Peters",
+      "controlId": 4,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "classic"
+      },
+      "newValue": {
+        "volume": 8,
+        "playlist": "jazz"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "1",
+      "buildingName": "Smart Home Systeem",
+      "timezone": "Europe/Amsterdam",
+      "language": "nl",
+      "darkMode": false,
+      "notifications": {
+        "email": true,
+        "push": true,
+        "deviceOffline": true,
+        "lowBattery": false
+      },
+      "security": {
+        "sessionTimeout": 60,
+        "requireTwoFactor": false,
+        "autoLockDoors": true
+      },
+      "network": {
+        "wifiSSID": "SmartHome_Network",
+        "mqttBroker": "mqtt.smarthome.local",
+        "apiRateLimit": 100
+      },
+      "system": {
+        "autoBackup": true,
+        "logLevel": "info",
+        "maxLogDays": 30
+      }
+    }
+  ]
+}

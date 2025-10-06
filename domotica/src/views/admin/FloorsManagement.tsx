@@ -1,278 +1,303 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
+import React, {useState} from 'react';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
 import {
-    Plus,
-    Edit2,
-    Trash2,
-    Layers,
-    Building,
-    MoreHorizontal
-} from 'lucide-react';
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from '@/components/ui/dialog';
+import {Skeleton} from '@/components/ui/skeleton';
+import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from '@/hooks/useFloor';
+import type {Floor} from '@/types';
+
+import {Building, Edit2, Layers, Plus, Trash2} from 'lucide-react';
 
 export const FloorsManagement: React.FC = () => {
-    const [floors, setFloors] = useState([
-        {
-            id: '1',
-            name: 'Begane grond',
-            order: 0,
-            description: 'Hoofdverdieping met woonruimten',
-            rooms: 4,
-            devices: 15,
-            created: '2024-01-15',
-        },
-        {
-            id: '2',
-            name: 'Eerste verdieping',
-            order: 1,
-            description: 'Slaapkamers en badkamer',
-            rooms: 3,
-            devices: 10,
-            created: '2024-01-15',
-        },
-        {
-            id: '3',
-            name: 'Zolder',
-            order: 2,
-            description: 'Opslagruimte en studeerkamer',
-            rooms: 2,
-            devices: 3,
-            created: '2024-02-01',
-        },
-    ]);
+    const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+    const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+    const [editingFloor, setEditingFloor] = useState<Floor | null>(null);
+    const [formData, setFormData] = useState({
+        naam: '', width: 800, height: 600, x: 0, y: 0, omschrijving: ''
+    });
 
-    const [editingFloor, setEditingFloor] = useState<any>(null);
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const {data: floors, isLoading} = useFloors();
+    const createFloor = useCreateFloor();
+    const updateFloor = useUpdateFloor();
+    const deleteFloor = useDeleteFloor();
 
-    const handleEdit = (floor: any) => {
+    const resetForm = () => {
+        setFormData({
+            naam: '', width: 800, height: 600, x: 0, y: 0, omschrijving: ''
+        });
+    };
+
+    const handleCreate = () => {
+        if (!formData.naam.trim()) return;
+
+        createFloor.mutate(formData, {
+            onSuccess: () => {
+                setIsCreateDialogOpen(false);
+                resetForm();
+            }
+        });
+    };
+
+    const handleEdit = (floor: Floor) => {
         setEditingFloor(floor);
-        setIsDialogOpen(true);
+        setFormData({
+            naam: floor.naam,
+            width: floor.width,
+            height: floor.height,
+            x: floor.x,
+            y: floor.y,
+            omschrijving: floor.omschrijving || ''
+        });
+        setIsEditDialogOpen(true);
     };
 
-    const handleAdd = () => {
-        setEditingFloor(null);
-        setIsDialogOpen(true);
+    const handleUpdate = () => {
+        if (!editingFloor || !formData.naam.trim()) return;
+
+        updateFloor.mutate({id: editingFloor.id, ...formData}, {
+            onSuccess: () => {
+                setIsEditDialogOpen(false);
+                setEditingFloor(null);
+                resetForm();
+            }
+        });
     };
 
-    const handleDelete = (floorId: string) => {
-        setFloors(floors.filter(f => f.id !== floorId));
+    const handleDelete = (id: number) => {
+        if (confirm('Weet u zeker dat u deze verdieping wilt verwijderen?')) {
+            deleteFloor.mutate(id);
+        }
     };
 
-    const handleSave = () => {
-        // Simulate save
-        setIsDialogOpen(false);
-        setEditingFloor(null);
+    const FloorCard = ({floor}: { floor: Floor }) => {
+        return (<Card>
+            <CardHeader>
+                <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg bg-blue-100 text-blue-600">
+                            <Layers className="w-5 h-5"/>
+                        </div>
+                        <div>
+                            <CardTitle className="text-lg">{floor.naam}</CardTitle>
+                            <CardDescription>{floor.omschrijving}</CardDescription>
+                        </div>
+                    </div>
+                    <div className="flex gap-1">
+                        <Button variant="outline" size="sm" onClick={() => handleEdit(floor)}>
+                            <Edit2 className="w-4 h-4"/>
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleDelete(floor.id)}
+                            disabled={deleteFloor.isPending}
+                        >
+                            <Trash2 className="w-4 h-4"/>
+                        </Button>
+                    </div>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p className="text-muted-foreground">Afmetingen</p>
+                        <p>{floor.width} × {floor.height} px</p>
+                    </div>
+                    <div>
+                        <p className="text-muted-foreground">Positie</p>
+                        <p>({floor.x}, {floor.y})</p>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>);
     };
 
-    return (
-        <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
-            <div className="flex items-center justify-between">
+    const FormDialog = ({
+                            open, onOpenChange, title, description, onSubmit, submitText, isLoading
+                        }: {
+        open: boolean;
+        onOpenChange: (open: boolean) => void;
+        title: string;
+        description: string;
+        onSubmit: () => void;
+        submitText: string;
+        isLoading: boolean;
+    }) => (<Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>{title}</DialogTitle>
+                <DialogDescription>{description}</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4">
                 <div>
-                    <h2 className="flex items-center gap-2">
-                        <Layers className="w-5 h-5" />
-                        Verdiepingen beheren
-                    </h2>
-                    <p className="text-muted-foreground">
-                        Beheer de verdiepingen en hun indeling
-                    </p>
+                    <Label htmlFor="naam">Naam *</Label>
+                    <Input
+                        id="naam"
+                        value={formData.naam}
+                        onChange={(e) => setFormData(prev => ({...prev, naam: e.target.value}))}
+                        placeholder="Bijv. Begane grond"
+                    />
                 </div>
 
-                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                    <DialogTrigger asChild>
-                        <Button onClick={handleAdd}>
-                            <Plus className="w-4 h-4 mr-2" />
-                            Verdieping toevoegen
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>
-                                {editingFloor ? 'Verdieping bewerken' : 'Nieuwe verdieping'}
-                            </DialogTitle>
-                            <DialogDescription>
-                                Configureer de verdieping instellingen
-                            </DialogDescription>
-                        </DialogHeader>
-                        <div className="space-y-4">
-                            <div>
-                                <Label htmlFor="floor-name">Verdieping naam</Label>
-                                <Input
-                                    id="floor-name"
-                                    placeholder="Bijv. Begane grond"
-                                    defaultValue={editingFloor?.name || ''}
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="floor-description">Beschrijving</Label>
-                                <Input
-                                    id="floor-description"
-                                    placeholder="Korte beschrijving van de verdieping"
-                                    defaultValue={editingFloor?.description || ''}
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="floor-order">Volgorde</Label>
-                                <Input
-                                    id="floor-order"
-                                    type="number"
-                                    placeholder="0"
-                                    defaultValue={editingFloor?.order || floors.length}
-                                />
-                            </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <Label htmlFor="width">Breedte (px)</Label>
+                        <Input
+                            id="width"
+                            type="number"
+                            value={formData.width}
+                            onChange={(e) => setFormData(prev => ({...prev, width: parseInt(e.target.value) || 0}))}
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="height">Hoogte (px)</Label>
+                        <Input
+                            id="height"
+                            type="number"
+                            value={formData.height}
+                            onChange={(e) => setFormData(prev => ({
+                                ...prev, height: parseInt(e.target.value) || 0
+                            }))}
+                        />
+                    </div>
+                </div>
 
-                            <div className="flex gap-2 pt-4">
-                                <Button onClick={handleSave} className="flex-1">
-                                    {editingFloor ? 'Wijzigingen opslaan' : 'Verdieping maken'}
-                                </Button>
-                                <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
-                                    Annuleren
-                                </Button>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <Label htmlFor="x">X Positie</Label>
+                        <Input
+                            id="x"
+                            type="number"
+                            value={formData.x}
+                            onChange={(e) => setFormData(prev => ({...prev, x: parseInt(e.target.value) || 0}))}
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="y">Y Positie</Label>
+                        <Input
+                            id="y"
+                            type="number"
+                            value={formData.y}
+                            onChange={(e) => setFormData(prev => ({...prev, y: parseInt(e.target.value) || 0}))}
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <Label htmlFor="omschrijving">Omschrijving</Label>
+                    <Input
+                        id="omschrijving"
+                        value={formData.omschrijving}
+                        onChange={(e) => setFormData(prev => ({...prev, omschrijving: e.target.value}))}
+                        placeholder="Optionele beschrijving"
+                    />
+                </div>
+
+                <div className="flex gap-2 pt-4">
+                    <Button
+                        className="flex-1"
+                        onClick={onSubmit}
+                        disabled={!formData.naam.trim() || isLoading}
+                    >
+                        {isLoading ? 'Bezig...' : submitText}
+                    </Button>
+                    <Button variant="outline" onClick={() => onOpenChange(false)}>
+                        Annuleren
+                    </Button>
+                </div>
+            </div>
+        </DialogContent>
+    </Dialog>);
+
+    if (isLoading) {
+        return (<div className="p-6 space-y-6">
+            <Skeleton className="h-8 w-64"/>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[...Array(3)].map((_, i) => (<Card key={i}>
+                    <CardHeader>
+                        <div className="flex items-center gap-3">
+                            <Skeleton className="w-10 h-10 rounded-lg"/>
+                            <div className="space-y-2">
+                                <Skeleton className="h-5 w-24"/>
+                                <Skeleton className="h-4 w-32"/>
                             </div>
                         </div>
-                    </DialogContent>
-                </Dialog>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid grid-cols-2 gap-4">
+                            <Skeleton className="h-8 w-full"/>
+                            <Skeleton className="h-8 w-full"/>
+                        </div>
+                    </CardContent>
+                </Card>))}
+            </div>
+        </div>);
+    }
+
+    return (<div className="p-6 space-y-6">
+        <div className="flex items-center justify-between">
+            <div>
+                <h2>Verdiepingen beheren</h2>
+                <p className="text-muted-foreground">
+                    Beheer de verdiepingen van uw gebouw
+                </p>
             </div>
 
-            {/* Overview Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <Card>
-                    <CardContent className="p-4">
-                        <div className="flex items-center gap-3">
-                            <Layers className="w-5 h-5 text-blue-600" />
-                            <div>
-                                <p className="text-sm text-muted-foreground">Totaal verdiepingen</p>
-                                <p className="text-2xl font-semibold">{floors.length}</p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardContent className="p-4">
-                        <div className="flex items-center gap-3">
-                            <Building className="w-5 h-5 text-green-600" />
-                            <div>
-                                <p className="text-sm text-muted-foreground">Totaal ruimten</p>
-                                <p className="text-2xl font-semibold">
-                                    {floors.reduce((total, floor) => total + floor.rooms, 0)}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card>
-                    <CardContent className="p-4">
-                        <div className="flex items-center gap-3">
-                            <div className="w-5 h-5 bg-purple-600 rounded"></div>
-                            <div>
-                                <p className="text-sm text-muted-foreground">Totaal apparaten</p>
-                                <p className="text-2xl font-semibold">
-                                    {floors.reduce((total, floor) => total + floor.devices, 0)}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-
-            {/* Floors Table */}
-            <Card>
-                <CardHeader>
-                    <CardTitle>Verdiepingen overzicht</CardTitle>
-                    <CardDescription>
-                        Beheer alle verdiepingen in het gebouw
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Naam</TableHead>
-                                <TableHead>Beschrijving</TableHead>
-                                <TableHead>Volgorde</TableHead>
-                                <TableHead>Ruimten</TableHead>
-                                <TableHead>Apparaten</TableHead>
-                                <TableHead>Aangemaakt</TableHead>
-                                <TableHead className="w-[100px]">Acties</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {floors.sort((a, b) => a.order - b.order).map((floor) => (
-                                <TableRow key={floor.id}>
-                                    <TableCell className="font-medium">
-                                        <div className="flex items-center gap-2">
-                                            <Layers className="w-4 h-4 text-muted-foreground" />
-                                            {floor.name}
-                                        </div>
-                                    </TableCell>
-                                    <TableCell className="text-muted-foreground">
-                                        {floor.description}
-                                    </TableCell>
-                                    <TableCell>
-                                        <Badge variant="outline">{floor.order}</Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Badge variant="secondary">{floor.rooms} ruimten</Badge>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Badge variant="outline">{floor.devices} apparaten</Badge>
-                                    </TableCell>
-                                    <TableCell className="text-muted-foreground">
-                                        {new Date(floor.created).toLocaleDateString('nl-NL')}
-                                    </TableCell>
-                                    <TableCell>
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="sm">
-                                                    <MoreHorizontal className="w-4 h-4" />
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                <DropdownMenuItem onClick={() => handleEdit(floor)}>
-                                                    <Edit2 className="w-4 h-4 mr-2" />
-                                                    Bewerken
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    onClick={() => handleDelete(floor.id)}
-                                                    className="text-red-600"
-                                                >
-                                                    <Trash2 className="w-4 h-4 mr-2" />
-                                                    Verwijderen
-                                                </DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-
-            {/* Empty State */}
-            {floors.length === 0 && (
-                <Card>
-                    <CardContent className="p-8 text-center">
-                        <Layers className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-                        <p className="text-lg font-medium mb-2">Geen verdiepingen gevonden</p>
-                        <p className="text-muted-foreground mb-4">
-                            Maak uw eerste verdieping om ruimten te kunnen toevoegen
-                        </p>
-                        <Button onClick={handleAdd}>
-                            <Plus className="w-4 h-4 mr-2" />
-                            Eerste verdieping maken
-                        </Button>
-                    </CardContent>
-                </Card>
-            )}
+            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+                <DialogTrigger asChild>
+                    <Button>
+                        <Plus className="w-4 h-4 mr-2"/>
+                        Nieuwe verdieping
+                    </Button>
+                </DialogTrigger>
+            </Dialog>
         </div>
-    );
+
+        {floors && floors.length > 0 ? (<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {floors.map((floor) => (<FloorCard key={floor.id} floor={floor}/>))}
+        </div>) : (<Card>
+            <CardContent className="p-8 text-center">
+                <Building className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
+                <p className="text-lg font-medium mb-2">Geen verdiepingen gevonden</p>
+                <p className="text-muted-foreground mb-4">
+                    Maak uw eerste verdieping om te beginnen met de configuratie
+                </p>
+                <Button onClick={() => setIsCreateDialogOpen(true)}>
+                    <Plus className="w-4 h-4 mr-2"/>
+                    Eerste verdieping maken
+                </Button>
+            </CardContent>
+        </Card>)}
+
+        {/* Create Dialog */}
+        <FormDialog
+            open={isCreateDialogOpen}
+            onOpenChange={setIsCreateDialogOpen}
+            title="Nieuwe verdieping maken"
+            description="Voeg een nieuwe verdieping toe aan uw gebouw"
+            onSubmit={handleCreate}
+            submitText="Verdieping maken"
+            isLoading={createFloor.isPending}
+        />
+
+        {/* Edit Dialog */}
+        <FormDialog
+            open={isEditDialogOpen}
+            onOpenChange={setIsEditDialogOpen}
+            title="Verdieping bewerken"
+            description="Wijzig de eigenschappen van deze verdieping"
+            onSubmit={handleUpdate}
+            submitText="Wijzigingen opslaan"
+            isLoading={updateFloor.isPending}
+        />
+    </div>);
 };
