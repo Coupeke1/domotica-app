@@ -1,19 +1,20 @@
 import React from 'react';
-import { Button } from './ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { useAuth } from '../contexts/AuthContext';
-import { User, Shield } from 'lucide-react';
+import {Button} from './ui/button';
+import {Separator} from './ui/separator';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from './ui/card';
+import {useAuth} from '../contexts/AuthContext.tsx';
+import {Shield, User} from 'lucide-react';
 import domotica from "@/assets/domotica.svg";
 
 export const LoginScreen: React.FC = () => {
-    const { login } = useAuth();
+    const {login} = useAuth();
 
     const handleAdminLogin = () => {
-        login({ username: 'Mathias Meeus', role: 'admin' });
+        login({username: 'Mathias Meeus', role: 'admin'});
     };
 
     const handleUserLogin = () => {
-        login({ username: 'Lee Coppens', role: 'gebruiker' });
+        login({username: 'Lee Coppens', role: 'gebruiker'});
     };
 
     return (
@@ -21,13 +22,14 @@ export const LoginScreen: React.FC = () => {
             <Card className="w-full max-w-md">
                 <CardHeader className="text-center">
                     <CardTitle className="flex items-center justify-center gap-2">
-                        <img src={domotica} alt="Logo" className="w-8 h-8" />
+                        <img src={domotica} alt="Logo" className="w-8 h-8"/>
                         Domotica Management
                     </CardTitle>
                     <CardDescription>
                         Kies uw rol
                     </CardDescription>
                 </CardHeader>
+                <Separator/>
                 <CardContent className="space-y-4">
                     <div className="space-y-3">
                         <Button
@@ -35,7 +37,7 @@ export const LoginScreen: React.FC = () => {
                             className="w-full flex items-center gap-2"
                             variant="default"
                         >
-                            <Shield className="w-4 h-4" />
+                            <Shield className="w-4 h-4"/>
                             Aanmelden als Admin
                         </Button>
                         <Button
@@ -43,7 +45,7 @@ export const LoginScreen: React.FC = () => {
                             className="w-full flex items-center gap-2"
                             variant="outline"
                         >
-                            <User className="w-4 h-4" />
+                            <User className="w-4 h-4"/>
                             Aanmelden als Gebruiker
                         </Button>
                     </div>
