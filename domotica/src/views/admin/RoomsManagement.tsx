@@ -1,65 +1,15 @@
 import React from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Plus, MapPin, Settings } from 'lucide-react';
-
-interface Room {
-    id: string;
-    name: string;
-    floorId: string;
-    floorName: string;
-    deviceCount: number;
-    type: 'living' | 'bedroom' | 'kitchen' | 'bathroom' | 'office' | 'other';
-    isActive: boolean;
-}
-
-// Mock API function
-const fetchRooms = async (): Promise<Room[]> => {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    return [
-        {
-            id: '1',
-            name: 'Woonkamer',
-            floorId: '1',
-            floorName: 'Begane grond',
-            deviceCount: 8,
-            type: 'living',
-            isActive: true,
-        },
-        {
-            id: '2',
-            name: 'Hoofdslaapkamer',
-            floorId: '2',
-            floorName: 'Eerste verdieping',
-            deviceCount: 5,
-            type: 'bedroom',
-            isActive: true,
-        },
-        {
-            id: '3',
-            name: 'Keuken',
-            floorId: '1',
-            floorName: 'Begane grond',
-            deviceCount: 12,
-            type: 'kitchen',
-            isActive: true,
-        },
-        {
-            id: '4',
-            name: 'Badkamer',
-            floorId: '2',
-            floorName: 'Eerste verdieping',
-            deviceCount: 4,
-            type: 'bathroom',
-            isActive: false,
-        },
-    ];
-};
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Badge} from '@/components/ui/badge';
+import {Skeleton} from '@/components/ui/skeleton';
+import {MapPin, Plus, Settings} from 'lucide-react';
+import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/rooms/useRoom.tsx";
+import type {Room} from "@/types";
+import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.tsx";
+import {confirmDelete} from "@/components/ConfirmDelete.tsx";
+import type {FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
+import type {RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 
 const getRoomTypeLabel = (type: Room['type']): string => {
     const labels = {
@@ -86,17 +36,47 @@ const getRoomTypeColor = (type: Room['type']): string => {
 };
 
 export const RoomsManagement: React.FC = () => {
-    const { data: rooms, isLoading, error } = useQuery({
-        queryKey: ['rooms'],
-        queryFn: fetchRooms,
-    });
+
+    const {data: rooms, isLoading, error} = useRooms();
+    const createRoom = useCreateRoom();
+    const updateRoom = useUpdateRoom();
+    const deleteRoom = useDeleteRoom();
+
+    const {isCreateOpen, isEditOpen, editingRoom, openCreate, closeCreate, openEdit, closeEdit} = useRoomFormStore();
+
+    const handleDelete = (id: number) => {
+        confirmDelete("Weet u zeker dat u deze kamer wilt verwijderen?", () =>
+            deleteRoom.mutate(id)
+        );
+    };
+
+    const handleCreate = (data: RoomFormValues) => {
+        createRoom.mutate(
+            {
+                name: data.name,
+                width: data.width,
+                height: data.heigth,
+                floor: data.floor,
+                x: data.x,
+                y: data.y,
+                description: data.description,
+                isActive: data.isActive,
+            },
+            {onSuccess: closeCreate}
+        );
+    };
+
 
     if (error) {
         return (
             <div className="p-6">
                 <div className="text-center py-12">
                     <p className="text-red-600">Er is een fout opgetreden bij het laden van de ruimten.</p>
-                    <Button className="mt-4" onClick={() => window.location.reload()}>
+                    <Button
+                        variant="outline"
+                        className="mt-4"
+                        onClick={() => window.location.reload()}
+                    >
                         Opnieuw proberen
                     </Button>
                 </div>
@@ -112,21 +92,22 @@ export const RoomsManagement: React.FC = () => {
                     <p className="text-muted-foreground">Beheer van ruimten per verdieping</p>
                 </div>
                 <Button>
-                    <Plus className="w-4 h-4 mr-2" />
+                    <Plus className="w-4 h-4 mr-2"/>
                     Nieuwe ruimte
                 </Button>
             </div>
+
 
             {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[...Array(6)].map((_, i) => (
                         <Card key={i}>
                             <CardHeader>
-                                <Skeleton className="h-5 w-3/4" />
-                                <Skeleton className="h-4 w-1/2" />
+                                <Skeleton className="h-5 w-3/4"/>
+                                <Skeleton className="h-4 w-1/2"/>
                             </CardHeader>
                             <CardContent>
-                                <Skeleton className="h-16 w-full" />
+                                <Skeleton className="h-16 w-full"/>
                             </CardContent>
                         </Card>
                     ))}
@@ -134,15 +115,16 @@ export const RoomsManagement: React.FC = () => {
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {rooms?.map((room) => (
-                        <Card key={room.id} className={`transition-all hover:shadow-md ${!room.isActive ? 'opacity-60' : ''}`}>
+                        <Card key={room.id}
+                              className={`transition-all hover:shadow-md ${!room.isActive ? 'opacity-60' : ''}`}>
                             <CardHeader>
                                 <div className="flex justify-between items-start">
                                     <div>
                                         <CardTitle className="flex items-center gap-2">
-                                            <MapPin className="w-4 h-4" />
+                                            <MapPin className="w-4 h-4"/>
                                             {room.name}
                                         </CardTitle>
-                                        <CardDescription>{room.floorName}</CardDescription>
+                                        <CardDescription>{room.floor}</CardDescription>
                                     </div>
                                     <Badge className={getRoomTypeColor(room.type)}>
                                         {getRoomTypeLabel(room.type)}
@@ -163,7 +145,7 @@ export const RoomsManagement: React.FC = () => {
                                     </div>
                                     <div className="flex gap-2 pt-2">
                                         <Button variant="outline" size="sm" className="flex-1">
-                                            <Settings className="w-3 h-3 mr-1" />
+                                            <Settings className="w-3 h-3 mr-1"/>
                                             Bewerken
                                         </Button>
                                     </div>
@@ -176,13 +158,13 @@ export const RoomsManagement: React.FC = () => {
 
             {rooms && rooms.length === 0 && (
                 <div className="text-center py-12">
-                    <MapPin className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+                    <MapPin className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
                     <h3>Geen ruimten gevonden</h3>
                     <p className="text-muted-foreground mb-4">
                         Voeg uw eerste ruimte toe om te beginnen.
                     </p>
                     <Button>
-                        <Plus className="w-4 h-4 mr-2" />
+                        <Plus className="w-4 h-4 mr-2"/>
                         Eerste ruimte toevoegen
                     </Button>
                 </div>

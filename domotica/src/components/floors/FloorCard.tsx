@@ -19,8 +19,8 @@ export const FloorCard: React.FC<FloorCardProps> = ({ floor, onEdit, onDelete })
                         <Layers className="w-5 h-5"/>
                     </div>
                     <div>
-                        <CardTitle className="text-lg">{floor.naam}</CardTitle>
-                        <CardDescription>{floor.omschrijving}</CardDescription>
+                        <CardTitle className="text-lg">{floor.name}</CardTitle>
+                        <CardDescription>{floor.description}</CardDescription>
                     </div>
                 </div>
                 <div className="flex gap-1">

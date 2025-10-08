@@ -4,8 +4,8 @@ import {Button} from '@/components/ui/button';
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
 import {Building, Plus} from 'lucide-react';
 import {confirmDelete} from "@/components/ConfirmDelete";
-import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from '@/hooks/useFloor';
-import {useFloorFormStore} from "@/hooks/useFloorForm";
+import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from '@/hooks/floors/useFloor.tsx';
+import {useFloorFormStore} from "@/hooks/floors/useFloorForm.tsx";
 import {FloorFormDialog, type FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 import {FloorCard} from "@/components/floors/FloorCard.tsx";
 
@@ -21,12 +21,12 @@ export const FloorsManagement: React.FC = () => {
     const handleCreate = (data: FloorFormValues) => {
         createFloor.mutate(
             {
-                naam: data.naam,
-                width: data.breedte,
-                height: data.hoogte,
-                x: data.positieX,
-                y: data.positieY,
-                omschrijving: data.omschrijving,
+                name: data.name,
+                width: data.width,
+                height: data.heigth,
+                x: data.x,
+                y: data.y,
+                description: data.description,
             },
             {onSuccess: closeCreate}
         );
@@ -37,12 +37,12 @@ export const FloorsManagement: React.FC = () => {
         updateFloor.mutate(
             {
                 id: editingFloor.id,
-                naam: data.naam,
-                width: data.breedte,
-                height: data.hoogte,
-                x: data.positieX,
-                y: data.positieY,
-                omschrijving: data.omschrijving,
+                name: data.name,
+                width: data.width,
+                height: data.heigth,
+                x: data.x,
+                y: data.y,
+                description: data.description,
             },
             {onSuccess: closeEdit}
         );
@@ -110,12 +110,12 @@ export const FloorsManagement: React.FC = () => {
                     </DialogHeader>
                     <FloorFormDialog
                         initialData={editingFloor ? {
-                            naam: editingFloor.naam,
-                            breedte: editingFloor.width,
-                            hoogte: editingFloor.height,
-                            positieX: editingFloor.x,
-                            positieY: editingFloor.y,
-                            omschrijving: editingFloor.omschrijving || "",
+                            name: editingFloor.name,
+                            width: editingFloor.width,
+                            heigth: editingFloor.height,
+                            x: editingFloor.x,
+                            y: editingFloor.y,
+                            description: editingFloor.description || "",
                         } : undefined}
                         onSubmit={handleUpdate}
                         isLoading={updateFloor.isPending}
