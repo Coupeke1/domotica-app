@@ -47,4 +47,3 @@ export const FloorCard: React.FC<FloorCardProps> = ({ floor, onEdit, onDelete })
         </CardContent>
     </Card>
 );
-
