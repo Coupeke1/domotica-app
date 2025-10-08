@@ -6,7 +6,6 @@ import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Input } from '@/components/ui/input';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-
 import {
     Lightbulb,
     Thermometer,
@@ -209,7 +208,7 @@ export const ControlsList: React.FC = () => {
                                                                 <Badge variant={device.status ? "default" : "secondary"} className="text-xs">
                                                                     {device.status ? 'Aan' : 'Uit'}
                                                                 </Badge>
-                                                                <Switch checked={device.status} />
+                                                                <Switch checked={device.status}/>
                                                             </div>
                                                         </div>
 

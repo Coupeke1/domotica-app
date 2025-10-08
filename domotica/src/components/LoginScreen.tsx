@@ -10,11 +10,11 @@ export const LoginScreen: React.FC = () => {
     const {login} = useAuth();
 
     const handleAdminLogin = () => {
-        login({username: 'Mathias Meeus', role: 'admin'});
+        login({ id: 1 , username: 'Mathias Meeus', role: 'admin'});
     };
 
     const handleUserLogin = () => {
-        login({username: 'Lee Coppens', role: 'gebruiker'});
+        login({ id:  2,username: 'Lee Coppens', role: 'gebruiker'});
     };
 
     return (

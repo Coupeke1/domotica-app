@@ -7,8 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import {toast} from "sonner";
-
+import { toast } from 'sonner';
 import {
     Settings as SettingsIcon,
     Shield,
@@ -85,7 +84,8 @@ const fetchSettings = async (): Promise<SystemSettings> => {
 const updateSettings = async (settings: Partial<SystemSettings>): Promise<void> => {
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    //TODO make real error handling
+    //TODO echte API call maken
+    settings.id = '1';
     if (Math.random() > 0.8) {
         throw new Error('Instellingen konden niet worden opgeslagen');
     }
@@ -102,7 +102,7 @@ export const Settings: React.FC = () => {
     const updateMutation = useMutation({
         mutationFn: updateSettings,
         onSuccess: () => {
-            void queryClient.invalidateQueries({ queryKey: ['settings'] });
+            queryClient.invalidateQueries({ queryKey: ['settings'] });
             toast.success('Instellingen succesvol opgeslagen');
         },
         onError: (error: Error) => {
@@ -155,7 +155,7 @@ export const Settings: React.FC = () => {
                 <div className="flex gap-2">
                     <Button
                         variant="outline"
-                        onClick={() => void queryClient.invalidateQueries({ queryKey: ['settings'] })}
+                        onClick={() => queryClient.invalidateQueries({ queryKey: ['settings'] })}
                         disabled={isLoading}
                     >
                         <RefreshCw className="w-4 h-4 mr-2" />

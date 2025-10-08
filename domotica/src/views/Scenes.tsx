@@ -6,8 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
-import {useAuth} from "@/contexts/AuthContext";
-
+import { useAuth } from '../contexts/AuthContext';
 import {
     Play,
     Plus,
@@ -193,13 +192,13 @@ export const Scenes: React.FC = () => {
                                 Maak een nieuwe scène met uw gewenste instellingen
                             </DialogDescription>
                         </DialogHeader>
-                        <div className="space-y-4 ">
+                        <div className="space-y-4">
                             <div>
-                                <Label htmlFor="scene-name" className="pb-2">Scène naam</Label>
+                                <Label htmlFor="scene-name">Scène naam</Label>
                                 <Input id="scene-name" placeholder="Bijv. Romantische avond" />
                             </div>
                             <div>
-                                <Label htmlFor="scene-description" className="pb-2">Beschrijving</Label>
+                                <Label htmlFor="scene-description">Beschrijving</Label>
                                 <Input id="scene-description" placeholder="Korte beschrijving..." />
                             </div>
 
