@@ -45,35 +45,35 @@ export function FloorFormDialog({
     return (
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
             <div>
-                <Label htmlFor="naam">Naam *</Label>
+                <Label htmlFor="naam" className='m-1' >Naam *</Label>
                 <Input id="naam" {...register("naam", {required: "Naam is verplicht"})} />
                 {errors.naam && <p className="text-red-500">{errors.naam.message}</p>}
             </div>
 
             <div className="grid grid-cols-2 gap-2">
                 <div>
-                    <Label htmlFor="breedte">Breedte</Label>
+                    <Label htmlFor="breedte" className="m-1">Breedte</Label>
                     <Input type="number" id="breedte" {...register("breedte", {valueAsNumber: true})} />
                 </div>
                 <div>
-                    <Label htmlFor="hoogte">Hoogte</Label>
+                    <Label htmlFor="hoogte" className='m-1'>Hoogte</Label>
                     <Input type="number" id="hoogte" {...register("hoogte", {valueAsNumber: true})} />
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
                 <div>
-                    <Label htmlFor="positieX">Positie X</Label>
+                    <Label htmlFor="positieX" className='m-1'>Positie X</Label>
                     <Input type="number" id="positieX" {...register("positieX", {valueAsNumber: true})} />
                 </div>
                 <div>
-                    <Label htmlFor="positieY">Positie Y</Label>
+                    <Label htmlFor="positieY" className='m-1'>Positie Y</Label>
                     <Input type="number" id="positieY" {...register("positieY", {valueAsNumber: true})} />
                 </div>
             </div>
 
             <div>
-                <Label htmlFor="omschrijving">Omschrijving</Label>
+                <Label htmlFor="omschrijving" className='m-1'>Omschrijving</Label>
                 <Input id="omschrijving" {...register("omschrijving")} />
             </div>
 
