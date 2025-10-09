@@ -52,28 +52,28 @@ export function FloorFormDialog({
 
             <div className="grid grid-cols-2 gap-2">
                 <div>
-                    <Label htmlFor="breedte">Breedte</Label>
+                    <Label htmlFor="breedte" className='mt-1'>Breedte</Label>
                     <Input type="number" id="breedte" {...register("width", {valueAsNumber: true})} />
                 </div>
                 <div>
-                    <Label htmlFor="hoogte">Hoogte</Label>
+                    <Label htmlFor="hoogte" className='mt-1'>Hoogte</Label>
                     <Input type="number" id="hoogte" {...register("heigth", {valueAsNumber: true})} />
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
                 <div>
-                    <Label htmlFor="positieX">Positie X</Label>
+                    <Label htmlFor="positieX" className='mt-1'>Positie X</Label>
                     <Input type="number" id="positieX" {...register("x", {valueAsNumber: true})} />
                 </div>
                 <div>
-                    <Label htmlFor="positieY">Positie Y</Label>
+                    <Label htmlFor="positieY" className='mt-1'>Positie Y</Label>
                     <Input type="number" id="positieY" {...register("y", {valueAsNumber: true})} />
                 </div>
             </div>
 
             <div>
-                <Label htmlFor="omschrijving">Omschrijving</Label>
+                <Label htmlFor="omschrijving" className='mt-1'>Omschrijving</Label>
                 <Input id="omschrijving" {...register("description")} />
             </div>
 

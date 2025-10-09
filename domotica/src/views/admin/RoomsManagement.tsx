@@ -8,7 +8,6 @@ import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/roo
 import type {Room} from "@/types";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.tsx";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
-import type {FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 import type {RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 
 const getRoomTypeLabel = (type: Room['type']): string => {
@@ -61,6 +60,7 @@ export const RoomsManagement: React.FC = () => {
                 y: data.y,
                 description: data.description,
                 isActive: data.isActive,
+                type: data.type,
             },
             {onSuccess: closeCreate}
         );
