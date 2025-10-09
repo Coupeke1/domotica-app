@@ -71,7 +71,7 @@ export const RoomsManagement: React.FC = () => {
         return (
             <div className="p-6">
                 <div className="text-center py-12">
-                    <p className="text-red-600">Er is een fout opgetreden bij het laden van de ruimten.</p>
+                    <p className="text-red-600">Er is een fout opgetreden bij het laden van de kamers.</p>
                     <Button
                         variant="outline"
                         className="mt-4"
