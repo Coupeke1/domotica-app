@@ -18,5 +18,4 @@ export interface Room {
     y: number;
     description?: string;
     type: 'living' | 'bedroom' | 'kitchen' | 'bathroom' | 'office' | 'other';
-    isActive : boolean;
 }

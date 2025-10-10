@@ -73,8 +73,8 @@ export function FloorFormDialog({
             </div>
 
             <div>
-                <Label htmlFor="omschrijving" className='mt-1'>Omschrijving</Label>
-                <Input id="omschrijving" {...register("description")} />
+                <Label htmlFor="description" className='mt-1'>Omschrijving</Label>
+                <Input id="description" {...register("description")} />
             </div>
 
             <div className="flex gap-2 pt-4">

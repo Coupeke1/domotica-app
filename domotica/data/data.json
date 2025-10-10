@@ -59,7 +59,8 @@
       "height": 300,
       "x": 50,
       "y": 50,
-      "description": "Large living room with seating area and TV"
+      "description": "Large living room with seating area and TV",
+      "type": "living"
     },
     {
       "id": 2,
@@ -69,7 +70,8 @@
       "height": 200,
       "x": 500,
       "y": 50,
-      "description": "Modern kitchen with cooking island"
+      "description": "Modern kitchen with cooking island",
+      "type": "kitchen"
     },
     {
       "id": 3,
@@ -79,7 +81,8 @@
       "height": 100,
       "x": 50,
       "y": 400,
-      "description": "Central hallway giving access to all rooms"
+      "description": "Central hallway giving access to all rooms",
+      "type": "other"
     },
     {
       "id": 4,
@@ -89,7 +92,8 @@
       "height": 250,
       "x": 50,
       "y": 50,
-      "description": "Master bedroom with walk-in closet"
+      "description": "Master bedroom with walk-in closet",
+      "type": "bedroom"
     },
     {
       "id": 5,
@@ -99,17 +103,8 @@
       "height": 200,
       "x": 400,
       "y": 50,
-      "description": "Children’s room with play area"
-    },
-    {
-      "id": 6,
-      "name": "Bathroom",
-      "floor": 2,
-      "width": 200,
-      "height": 150,
-      "x": 50,
-      "y": 350,
-      "description": "Bathroom with shower and bathtub"
+      "description": "Children’s room with play area",
+      "type": "bedroom"
     }
   ],
   "controls": [
@@ -235,20 +230,52 @@
     }
   ],
   "playlists": [
-    { "id": 1, "name": "classic" },
-    { "id": 2, "name": "jazz" },
-    { "id": 3, "name": "rock" },
-    { "id": 4, "name": "ambient" },
-    { "id": 5, "name": "pop" }
+    {
+      "id": 1,
+      "name": "classic"
+    },
+    {
+      "id": 2,
+      "name": "jazz"
+    },
+    {
+      "id": 3,
+      "name": "rock"
+    },
+    {
+      "id": 4,
+      "name": "ambient"
+    },
+    {
+      "id": 5,
+      "name": "pop"
+    }
   ],
   "globalScenes": [
     {
       "id": 1,
       "name": "Morning",
       "controls": [
-        { "controlId": 1, "value": { "on_off": true, "brightness": 70 } },
-        { "controlId": 3, "value": { "temperature": 20 } },
-        { "controlId": 6, "value": { "on_off": true, "brightness": 80 } }
+        {
+          "controlId": 1,
+          "value": {
+            "on_off": true,
+            "brightness": 70
+          }
+        },
+        {
+          "controlId": 3,
+          "value": {
+            "temperature": 20
+          }
+        },
+        {
+          "controlId": 6,
+          "value": {
+            "on_off": true,
+            "brightness": 80
+          }
+        }
       ],
       "image": null,
       "description": "Gentle start of the day",
@@ -258,12 +285,27 @@
       "id": 2,
       "name": "Party",
       "controls": [
-        { "controlId": 1, "value": { "on_off": true, "brightness": 100 } },
+        {
+          "controlId": 1,
+          "value": {
+            "on_off": true,
+            "brightness": 100
+          }
+        },
         {
           "controlId": 4,
-          "value": { "volume": 15, "playlist": "rock" }
+          "value": {
+            "volume": 15,
+            "playlist": "rock"
+          }
         },
-        { "controlId": 6, "value": { "on_off": true, "brightness": 100 } }
+        {
+          "controlId": 6,
+          "value": {
+            "on_off": true,
+            "brightness": 100
+          }
+        }
       ],
       "image": null,
       "description": "Music and ambient lighting",
@@ -276,8 +318,19 @@
       "name": "Home",
       "userId": 3,
       "controls": [
-        { "controlId": 1, "value": { "on_off": true, "brightness": 80 } },
-        { "controlId": 3, "value": { "temperature": 21 } }
+        {
+          "controlId": 1,
+          "value": {
+            "on_off": true,
+            "brightness": 80
+          }
+        },
+        {
+          "controlId": 3,
+          "value": {
+            "temperature": 21
+          }
+        }
       ],
       "image": null,
       "description": "Normal lighting and temperature",
@@ -288,8 +341,20 @@
       "name": "Evening",
       "userId": 3,
       "controls": [
-        { "controlId": 1, "value": { "on_off": true, "brightness": 40 } },
-        { "controlId": 2, "value": { "on_off": true, "brightness": 60 } }
+        {
+          "controlId": 1,
+          "value": {
+            "on_off": true,
+            "brightness": 40
+          }
+        },
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": true,
+            "brightness": 60
+          }
+        }
       ],
       "image": null,
       "description": "Dimmed lighting for relaxation",
@@ -300,9 +365,26 @@
       "name": "Away",
       "userId": 3,
       "controls": [
-        { "controlId": 1, "value": { "on_off": false, "brightness": 0 } },
-        { "controlId": 2, "value": { "on_off": false, "brightness": 0 } },
-        { "controlId": 5, "value": { "locked": true } }
+        {
+          "controlId": 1,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 5,
+          "value": {
+            "locked": true
+          }
+        }
       ],
       "image": null,
       "description": "Energy saving and security mode",
@@ -325,8 +407,14 @@
       "action": "Living room light turned on",
       "user": "Jan Peters",
       "controlId": 1,
-      "oldValue": { "on_off": false, "brightness": 80 },
-      "newValue": { "on_off": true, "brightness": 80 }
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      }
     },
     {
       "id": 2,
@@ -334,8 +422,12 @@
       "action": "Bedroom temperature increased to 22°C",
       "user": "Maria van der Berg",
       "controlId": 7,
-      "oldValue": { "temperature": 18 },
-      "newValue": { "temperature": 22 }
+      "oldValue": {
+        "temperature": 18
+      },
+      "newValue": {
+        "temperature": 22
+      }
     },
     {
       "id": 3,
@@ -343,8 +435,12 @@
       "action": "Front door opened",
       "user": "Jan Peters",
       "controlId": 5,
-      "oldValue": { "locked": true },
-      "newValue": { "locked": false }
+      "oldValue": {
+        "locked": true
+      },
+      "newValue": {
+        "locked": false
+      }
     },
     {
       "id": 4,
@@ -352,8 +448,14 @@
       "action": "Music scene 'Relaxation' activated",
       "user": "Jan Peters",
       "controlId": 4,
-      "oldValue": { "volume": 0, "playlist": "classic" },
-      "newValue": { "volume": 8, "playlist": "jazz" }
+      "oldValue": {
+        "volume": 0,
+        "playlist": "classic"
+      },
+      "newValue": {
+        "volume": 8,
+        "playlist": "jazz"
+      }
     }
   ],
   "settings": [
