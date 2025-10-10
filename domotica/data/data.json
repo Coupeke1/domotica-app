@@ -32,13 +32,13 @@
       "description": "Living room, kitchen, and bathroom"
     },
     {
-      "id": 2,
-      "name": "First Floor",
+      "name": "Eerste verdieping",
       "width": 800,
       "height": 500,
       "x": 0,
       "y": 0,
-      "description": "Bedrooms and bathroom"
+      "description": "Bedrooms and bathroom",
+      "id": 2
     },
     {
       "id": 3,

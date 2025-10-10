@@ -4,13 +4,11 @@ import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Building, Plus} from 'lucide-react';
 import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/rooms/useRoom.tsx";
-import type {Room} from "@/types";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.tsx";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
 import {RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 import {RoomCard} from "@/components/rooms/RoomCard.tsx";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog.tsx";
-import {FloorFormDialog, type FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 
 
 export const RoomsManagement: React.FC = () => {
@@ -44,7 +42,7 @@ export const RoomsManagement: React.FC = () => {
         );
     };
 
-    const handleUpdate = (data: FloorFormValues) => {
+    const handleUpdate = (data: RoomFormValues) => {
         if (!editingRoom) return;
         updateRoom.mutate(
             {
@@ -156,13 +154,14 @@ export const RoomsManagement: React.FC = () => {
                     <DialogHeader>
                         <DialogTitle>ruimte bewerken</DialogTitle>
                     </DialogHeader>
-                    <FloorFormDialog
+                    <RoomFormDialog
                         initialData={
                             editingRoom
                                 ? {
                                     name: editingRoom.name,
                                     width: editingRoom.width,
                                     heigth: editingRoom.height,
+                                    floor: editingRoom.floor,
                                     x: editingRoom.x,
                                     y: editingRoom.y,
                                     description: editingRoom.description || '',
