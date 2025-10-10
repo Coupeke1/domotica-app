@@ -1,90 +1,90 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Switch } from '@/components/ui/switch';
-import { Slider } from '@/components/ui/slider';
-import {
-    Lightbulb,
-    Thermometer,
-    Music,
-    Lock,
-    Volume2,
-    Layers
-} from 'lucide-react';
+import React, {useState} from 'react';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {Switch} from '@/components/ui/switch';
+import {Slider} from '@/components/ui/slider';
+import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
+import {useAuth} from '@/contexts/AuthContext';
+import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from "@/hooks/floors/useFloor.tsx";
+
+const floors = [
+    {id: '1', name: 'Ground Floor'},
+    {id: '2', name: 'First Floor'},
+    {id: '3', name: 'Attic'},
+];
+
+const roomsByFloor = {
+    '1': [
+        {id: 'living', name: 'Living Room', x: 20, y: 20, width: 45, height: 35},
+        {id: 'kitchen', name: 'Kitchen', x: 65, y: 20, width: 30, height: 35},
+        {id: 'hallway', name: 'hallway', x: 20, y: 55, width: 75, height: 10},
+        {id: 'room1', name: 'room1', x: 20, y: 65, width: 20, height: 30},
+    ],
+    '2': [
+        {id: 'bedroom1', name: 'Bedroom 1', x: 20, y: 15, width: 35, height: 35},
+        {id: 'bedroom2', name: 'Bedroom 2', x: 55, y: 15, width: 35, height: 35},
+    ],
+    '3': [{id: 'storage', name: 'Storage', x: 20, y: 20, width: 75, height: 75}],
+};
+
+const devicesByRoom = {
+    living: [
+        {id: 'light1', type: 'light', name: 'Ceiling Lamp', status: true, brightness: 80},
+        {id: 'temp1', type: 'temperature', name: 'Thermostat', status: true, value: 21},
+    ],
+    kitchen: [{id: 'light2', type: 'light', name: 'Kitchen Light', status: false, brightness: 60}],
+    bedroom1: [{id: 'lock1', type: 'lock', name: 'Balcony Door', status: false}],
+};
+
+// --- Helper ---
+const getDeviceIcon = (type: string) => {
+    switch (type) {
+        case 'light':
+            return Lightbulb;
+        case 'temperature':
+            return Thermometer;
+        case 'music':
+            return Music;
+        case 'lock':
+            return Lock;
+        default:
+            return Settings;
+    }
+};
 
 export const FloorPlan: React.FC = () => {
+    const {user} = useAuth();
+    const isAdmin = user?.role === 'admin';
+
+    const {data: floors, isLoading, error} = useFloors();
+    const createFloor = useCreateFloor();
+    const updateFloor = useUpdateFloor();
+    const deleteFloor = useDeleteFloor();
+
+
     const [selectedFloor, setSelectedFloor] = useState('1');
     const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
-    const floors = [
-        { id: '1', name: 'Begane grond' },
-        { id: '2', name: 'Eerste verdieping' },
-        { id: '3', name: 'Zolder' },
-    ];
-
-    const rooms = {
-        '1': [
-            { id: 'living', name: 'Woonkamer', x: 20, y: 20, width: 45, height: 35 },
-            { id: 'kitchen', name: 'Keuken', x: 65, y: 20, width: 30, height: 35 },
-            { id: 'hall', name: 'Gang', x: 20, y: 55, width: 75, height: 15 },
-            { id: 'toilet', name: 'Toilet', x: 75, y: 70, width: 20, height: 20 },
-        ],
-        '2': [
-            { id: 'bedroom1', name: 'Slaapkamer 1', x: 20, y: 15, width: 35, height: 35 },
-            { id: 'bedroom2', name: 'Slaapkamer 2', x: 55, y: 15, width: 35, height: 35 },
-            { id: 'Hall', name: 'Gang', x: 20, y: 50, width: 70, height: 10 },
-            { id: 'bathroom', name: 'Badkamer', x: 20, y: 60, width: 30, height: 35 },
-        ],
-        '3': [
-            { id: 'storage', name: 'Opslag', x: 20, y: 20, width: 75, height: 75 },
-        ],
-    };
-
-    const devicesByRoom = {
-        living: [
-            { id: 'light1', type: 'light', name: 'Plafondlamp', status: true, brightness: 80 },
-            { id: 'temp1', type: 'temperature', name: 'Thermostaat', status: true, value: 21 },
-            { id: 'music1', type: 'music', name: 'Speakers', status: false, volume: 45 },
-        ],
-        kitchen: [
-            { id: 'light2', type: 'light', name: 'Keukenverlichting', status: true, brightness: 100 },
-            { id: 'temp2', type: 'temperature', name: 'Temperatuur', status: true, value: 19 },
-        ],
-        bedroom1: [
-            { id: 'light3', type: 'light', name: 'Bedlamp', status: false, brightness: 60 },
-            { id: 'temp3', type: 'temperature', name: 'Slaapkamer temp.', status: true, value: 18 },
-            { id: 'lock1', type: 'lock', name: 'Balkon deur', status: false },
-        ],
-    };
-
-    const currentRooms = rooms[selectedFloor as keyof typeof rooms] || [];
-
-    const getDeviceIcon = (type: string) => {
-        switch (type) {
-            case 'light': return Lightbulb;
-            case 'temperature': return Thermometer;
-            case 'music': return Music;
-            case 'lock': return Lock;
-            default: return Lightbulb;
-        }
-    };
+    const currentRooms = roomsByFloor[selectedFloor as keyof typeof roomsByFloor] || [];
+    const handleAddDevice = () => alert('Admin: Add new device');
+    const handleEditDevice = (id: string) => alert(`Admin: Edit device ${id}`);
+    const handleAddRoom = () => alert('Admin: Add new room');
 
     return (
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+            {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h2>Plattegrond</h2>
-                    <p className="text-muted-foreground">
-                        Bedien apparaten via de interactieve plattegrond
-                    </p>
+                    <h2>Floor Plan</h2>
+                    <p className="text-muted-foreground">Control your devices on the interactive floor map</p>
                 </div>
 
                 <div className="flex items-center gap-2 lg:gap-3">
-                    <Layers className="w-4 h-4" />
+                    <Layers className="w-4 h-4"/>
                     <Select value={selectedFloor} onValueChange={setSelectedFloor}>
                         <SelectTrigger className="w-40 lg:w-48">
-                            <SelectValue />
+                            <SelectValue/>
                         </SelectTrigger>
                         <SelectContent>
                             {floors.map((floor) => (
@@ -97,18 +97,24 @@ export const FloorPlan: React.FC = () => {
                 </div>
             </div>
 
+            {/* Admin-only button */}
+            {isAdmin && (
+                <Button variant="outline" onClick={handleAddRoom} className="mb-2">
+                    <Plus className="w-4 h-4 mr-2"/>
+                    Add Room
+                </Button>
+            )}
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
-                {/* Floor Plan */}
+                {/* Floor Map */}
                 <div className="lg:col-span-2">
                     <Card>
                         <CardHeader>
-                            <CardTitle>
-                                {floors.find(f => f.id === selectedFloor)?.name}
-                            </CardTitle>
+                            <CardTitle>{floors.find((f) => f.id === selectedFloor)?.name}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="relative bg-gray-50 h-64 lg:h-96 rounded-lg border-2 border-dashed border-gray-300">
-                                {/* Room rectangles */}
+                            <div
+                                className="relative bg-gray-50 h-64 lg:h-96 rounded-lg border-2 border-dashed border-gray-300">
                                 {currentRooms.map((room) => (
                                     <div
                                         key={room.id}
@@ -125,8 +131,8 @@ export const FloorPlan: React.FC = () => {
                                         }}
                                         onClick={() => setSelectedRoom(selectedRoom === room.id ? null : room.id)}
                                     >
-                                        <div className="p-2 h-full flex items-center justify-center">
-                                            <div className="text-center">
+                                        <div className="p-2 h-full flex items-center justify-center text-center">
+                                            <div>
                                                 <p className="text-sm font-medium">{room.name}</p>
                                                 {devicesByRoom[room.id as keyof typeof devicesByRoom] && (
                                                     <div className="flex justify-center gap-1 mt-1">
@@ -135,9 +141,7 @@ export const FloorPlan: React.FC = () => {
                                                             return (
                                                                 <Icon
                                                                     key={device.id}
-                                                                    className={`w-3 h-3 ${
-                                                                        device.status ? 'text-green-600' : 'text-gray-400'
-                                                                    }`}
+                                                                    className={`w-3 h-3 ${device.status ? 'text-green-600' : 'text-gray-400'}`}
                                                                 />
                                                             );
                                                         })}
@@ -157,9 +161,7 @@ export const FloorPlan: React.FC = () => {
                     {selectedRoom ? (
                         <Card>
                             <CardHeader>
-                                <CardTitle>
-                                    {currentRooms.find(r => r.id === selectedRoom)?.name}
-                                </CardTitle>
+                                <CardTitle>{currentRooms.find((r) => r.id === selectedRoom)?.name}</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <div className="space-y-4">
@@ -169,77 +171,66 @@ export const FloorPlan: React.FC = () => {
                                             <div key={device.id} className="p-3 border rounded-lg">
                                                 <div className="flex items-center justify-between mb-2">
                                                     <div className="flex items-center gap-2">
-                                                        <Icon className="w-4 h-4" />
+                                                        <Icon className="w-4 h-4"/>
                                                         <span className="text-sm font-medium">{device.name}</span>
                                                     </div>
-                                                    <Switch checked={device.status} />
+
+                                                    {/* ✅ All users can toggle devices */}
+                                                    <Switch checked={device.status}/>
                                                 </div>
 
-                                                {device.type === 'light' && device.brightness && (
+                                                {/* ✅ All users can use sliders */}
+                                                {device.type == 'light' && device.brightness !== undefined && (
                                                     <div className="space-y-2">
                                                         <label className="text-xs text-muted-foreground">
-                                                            Helderheid: {device.brightness}%
+                                                            Brightness: {device.brightness}%
                                                         </label>
-                                                        <Slider value={[device.brightness]} max={100} step={1} />
+                                                        <Slider value={[device.brightness]} max={100} step={1}/>
                                                     </div>
                                                 )}
 
-                                                {device.type === 'temperature' && device.value && (
+                                                {device.type === 'temperature' && device.value !== undefined && (
                                                     <div className="space-y-2">
                                                         <label className="text-xs text-muted-foreground">
-                                                            Temperatuur: {device.value}°C
+                                                            Temperature: {device.value}°C
                                                         </label>
-                                                        <Slider value={[device.value]} min={15} max={25} step={0.5} />
+                                                        <Slider value={[device.value]} min={15} max={25} step={0.5}/>
                                                     </div>
                                                 )}
 
-                                                {device.type === 'music' && 'volume' in device && device.volume !== undefined && (
-                                                    <div className="space-y-2">
-                                                        <label className="text-xs text-muted-foreground flex items-center gap-1">
-                                                            <Volume2 className="w-3 h-3" />
-                                                            Volume: {device.volume}%
-                                                        </label>
-                                                        <Slider value={[device.volume]} max={100} step={1} />
-                                                    </div>
+                                                {/* 🛠️ Only admins can edit devices */}
+                                                {isAdmin && (
+                                                    <Button
+                                                        variant="outline"
+                                                        size="sm"
+                                                        onClick={() => handleEditDevice(device.id)}
+                                                        className="mt-2 w-full"
+                                                    >
+                                                        <Settings className="w-3 h-3 mr-1"/>
+                                                        Edit Device
+                                                    </Button>
                                                 )}
                                             </div>
                                         );
                                     })}
                                 </div>
+
+                                {/* ➕ Only admins can add devices */}
+                                {isAdmin && (
+                                    <Button variant="outline" className="mt-4 w-full" onClick={handleAddDevice}>
+                                        <Plus className="w-4 h-4 mr-2"/>
+                                        Add Device
+                                    </Button>
+                                )}
                             </CardContent>
                         </Card>
                     ) : (
                         <Card>
                             <CardContent className="p-8 text-center">
-                                <p className="text-muted-foreground">
-                                    Selecteer een ruimte op de plattegrond om apparaten te bedienen
-                                </p>
+                                <p className="text-muted-foreground">Select a room to view and control devices</p>
                             </CardContent>
                         </Card>
                     )}
-
-                    {/* Quick Actions */}
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Snelle Acties</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-2">
-                                <Button variant="outline" className="w-full justify-start">
-                                    <Lightbulb className="w-4 h-4 mr-2" />
-                                    Alle lichten uit
-                                </Button>
-                                <Button variant="outline" className="w-full justify-start">
-                                    <Lock className="w-4 h-4 mr-2" />
-                                    Huis afsluiten
-                                </Button>
-                                <Button variant="outline" className="w-full justify-start">
-                                    <Thermometer className="w-4 h-4 mr-2" />
-                                    Temperatuur verlagen
-                                </Button>
-                            </div>
-                        </CardContent>
-                    </Card>
                 </div>
             </div>
         </div>
