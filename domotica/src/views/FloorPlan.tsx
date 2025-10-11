@@ -6,12 +6,13 @@ import {Switch} from '@/components/ui/switch';
 import {Slider} from '@/components/ui/slider';
 import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
 import {useAuth} from '@/contexts/AuthContext';
-import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from "@/hooks/floors/useFloor.tsx";
-import {useFloorFormStore} from "@/hooks/floors/useFloorForm.tsx";
+import {useFloors} from "@/hooks/floors/useFloor.tsx";
 import type {FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
 import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from "@/hooks/controls/useControls.tsx";
 import {useControlFormStore} from "@/hooks/controls/useControlForm.tsx";
+import type {ControlFormValues} from "@/components/controls/ControlFormDialog.tsx";
+import type {ControlValue} from "@/types";
 
 
 const getDeviceIcon = (type: string) => {
@@ -33,25 +34,11 @@ export const FloorPlan: React.FC = () => {
     const {user} = useAuth();
     const isAdmin = user?.role === 'admin';
 
-    const {data: floors, isLoading, error} = useFloors();
-    const createFloor = useCreateFloor();
-    const updateFloor = useUpdateFloor();
-    const deleteFloor = useDeleteFloor();
-
-    const {data: controls, isLoadingControl, errorControl} = useControls();
+    const {data: floors, isLoading: isLoadingFloor, error: errorFloor} = useFloors();
+    const {data: controls, isLoadingControl, error: errorControl} = useControls();
     const createControl = useCreateControl();
     const updateControl = useUpdateControl();
     const deleteControl = useDeleteControl();
-
-    const {
-        isCreateOpen: isFloorCreateOpen,
-        isEditOpen: isFloorEditOpen,
-        editingFloor,
-        openCreate: openFloorCreate,
-        closeCreate: closeFloorCreate,
-        openEdit: openFloorEdit,
-        closeEdit: closeFloorEdit,
-    } = useFloorFormStore();
 
     const {
         isCreateOpen: isControlCreateOpen,
@@ -63,48 +50,89 @@ export const FloorPlan: React.FC = () => {
         closeEdit: closeControlEdit,
     } = useControlFormStore();
 
+    function mapFormValuesToControlValue(data: ControlFormValues) {
+        let defaultValue: ControlValue;
+        let value: ControlValue;
 
-    const handleCreateFloor = (data: FloorFormValues) => {
-        createFloor.mutate(
+        switch (data.type) {
+            case "light":
+                defaultValue = {
+                    on_off: typeof data.defaultValue === "boolean" ? data.defaultValue : data.defaultValue > 0,
+                    brightness: typeof data.defaultValue === "number" ? data.defaultValue : 0,
+                };
+                value = {
+                    on_off: typeof data.value === "boolean" ? data.value : data.value > 0,
+                    brightness: typeof data.value === "number" ? data.value : 0,
+                };
+                break;
+            case "heating":
+                defaultValue = { temperatuur: data.defaultValue as number };
+                value = { temperatuur: data.value as number };
+                break;
+            case "audio":
+                defaultValue = { volume: data.defaultValue as number, playlist: "" };
+                value = { volume: data.value as number, playlist: "" };
+                break;
+            case "doorlock":
+                defaultValue = { locked: data.defaultValue as boolean };
+                value = { locked: data.value as boolean };
+                break;
+        }
+
+        return { defaultValue, value };
+    }
+
+    const handleCreateControl = (data: ControlFormValues) => {
+        const { defaultValue, value } = mapFormValuesToControlValue(data);
+
+        createControl.mutate(
             {
                 name: data.name,
-                width: data.width,
-                height: data.height,
+                type: data.type,
+                upcCode: data.upcCode,
+                defaultValue,
+                value,
+                room: data.room,
                 x: data.x,
                 y: data.y,
                 description: data.description,
             },
-            {onSuccess: closeFloorCreate}
+            { onSuccess: closeControlCreate }
         );
     };
 
-    const handleUpdateFloor = (data: FloorFormValues) => {
-        if (!editingFloor) return;
-        updateFloor.mutate(
+    const handleUpdateControl = (data: ControlFormValues) => {
+        if (!editingControl) return;
+        const { defaultValue, value } = mapFormValuesToControlValue(data);
+
+        updateControl.mutate(
             {
-                id: editingFloor.id,
+                id: editingControl.id,
                 name: data.name,
-                width: data.width,
-                height: data.height,
+                type: data.type,
+                upcCode: data.upcCode,
+                defaultValue,
+                value,
+                room: data.room,
                 x: data.x,
                 y: data.y,
                 description: data.description,
             },
-            {onSuccess: closeFloorEdit}
+            { onSuccess: closeControlEdit }
         );
     };
 
-    const handleDeleteFloor = (id: number) => {
-        confirmDelete("Weet u zeker dat u deze verdieping wilt verwijderen?", () =>
-            deleteFloor.mutate(id)
+    const handleDeleteControl = (id: number) => {
+        confirmDelete("Weet u zeker dat u dit apperaat wilt verwijderen?", () =>
+            deleteControl.mutate(id)
         );
     };
 
-    if (error) {
+    if (errorFloor || errorControl) {
         return (
             <div className="p-6">
                 <div className="text-center py-12">
-                    <p className="text-red-600">Er is een fout opgetreden bij het laden van de verdiepingen.</p>
+                    <p className="text-red-600">Er is een fout opgetreden bij het laden.</p>
                     <Button
                         variant="outline"
                         className="mt-4"
@@ -120,7 +148,7 @@ export const FloorPlan: React.FC = () => {
     const [selectedFloor, setSelectedFloor] = useState('1');
     const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
-    const currentRooms = roomsByFloor[selectedFloor as keyof typeof roomsByFloor] || [];
+
     const handleAddDevice = () => alert('Admin: Add new device');
     const handleEditDevice = (id: string) => alert(`Admin: Edit device ${id}`);
     const handleAddRoom = () => alert('Admin: Add new room');
