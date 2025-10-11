@@ -69,7 +69,7 @@ export const FloorPlan: React.FC = () => {
             {
                 name: data.name,
                 width: data.width,
-                height: data.heigth,
+                height: data.height,
                 x: data.x,
                 y: data.y,
                 description: data.description,
@@ -85,7 +85,7 @@ export const FloorPlan: React.FC = () => {
                 id: editingFloor.id,
                 name: data.name,
                 width: data.width,
-                height: data.heigth,
+                height: data.height,
                 x: data.x,
                 y: data.y,
                 description: data.description,

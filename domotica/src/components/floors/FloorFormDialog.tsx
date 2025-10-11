@@ -7,7 +7,7 @@ import React from "react";
 export interface FloorFormValues {
     name: string;
     width: number;
-    heigth: number;
+    height: number;
     x: number;
     y: number;
     description: string;
