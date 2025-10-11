@@ -7,37 +7,13 @@ import {Slider} from '@/components/ui/slider';
 import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
 import {useAuth} from '@/contexts/AuthContext';
 import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from "@/hooks/floors/useFloor.tsx";
+import {useFloorFormStore} from "@/hooks/floors/useFloorForm.tsx";
+import type {FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
+import {confirmDelete} from "@/components/ConfirmDelete.tsx";
+import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from "@/hooks/controls/useControls.tsx";
+import {useControlFormStore} from "@/hooks/controls/useControlForm.tsx";
 
-const floors = [
-    {id: '1', name: 'Ground Floor'},
-    {id: '2', name: 'First Floor'},
-    {id: '3', name: 'Attic'},
-];
 
-const roomsByFloor = {
-    '1': [
-        {id: 'living', name: 'Living Room', x: 20, y: 20, width: 45, height: 35},
-        {id: 'kitchen', name: 'Kitchen', x: 65, y: 20, width: 30, height: 35},
-        {id: 'hallway', name: 'hallway', x: 20, y: 55, width: 75, height: 10},
-        {id: 'room1', name: 'room1', x: 20, y: 65, width: 20, height: 30},
-    ],
-    '2': [
-        {id: 'bedroom1', name: 'Bedroom 1', x: 20, y: 15, width: 35, height: 35},
-        {id: 'bedroom2', name: 'Bedroom 2', x: 55, y: 15, width: 35, height: 35},
-    ],
-    '3': [{id: 'storage', name: 'Storage', x: 20, y: 20, width: 75, height: 75}],
-};
-
-const devicesByRoom = {
-    living: [
-        {id: 'light1', type: 'light', name: 'Ceiling Lamp', status: true, brightness: 80},
-        {id: 'temp1', type: 'temperature', name: 'Thermostat', status: true, value: 21},
-    ],
-    kitchen: [{id: 'light2', type: 'light', name: 'Kitchen Light', status: false, brightness: 60}],
-    bedroom1: [{id: 'lock1', type: 'lock', name: 'Balcony Door', status: false}],
-};
-
-// --- Helper ---
 const getDeviceIcon = (type: string) => {
     switch (type) {
         case 'light':
@@ -62,6 +38,84 @@ export const FloorPlan: React.FC = () => {
     const updateFloor = useUpdateFloor();
     const deleteFloor = useDeleteFloor();
 
+    const {data: controls, isLoadingControl, errorControl} = useControls();
+    const createControl = useCreateControl();
+    const updateControl = useUpdateControl();
+    const deleteControl = useDeleteControl();
+
+    const {
+        isCreateOpen: isFloorCreateOpen,
+        isEditOpen: isFloorEditOpen,
+        editingFloor,
+        openCreate: openFloorCreate,
+        closeCreate: closeFloorCreate,
+        openEdit: openFloorEdit,
+        closeEdit: closeFloorEdit,
+    } = useFloorFormStore();
+
+    const {
+        isCreateOpen: isControlCreateOpen,
+        isEditOpen: isControlEditOpen,
+        editingControl,
+        openCreate: openControlCreate,
+        closeCreate: closeControlCreate,
+        openEdit: openControlEdit,
+        closeEdit: closeControlEdit,
+    } = useControlFormStore();
+
+
+    const handleCreateFloor = (data: FloorFormValues) => {
+        createFloor.mutate(
+            {
+                name: data.name,
+                width: data.width,
+                height: data.heigth,
+                x: data.x,
+                y: data.y,
+                description: data.description,
+            },
+            {onSuccess: closeFloorCreate}
+        );
+    };
+
+    const handleUpdateFloor = (data: FloorFormValues) => {
+        if (!editingFloor) return;
+        updateFloor.mutate(
+            {
+                id: editingFloor.id,
+                name: data.name,
+                width: data.width,
+                height: data.heigth,
+                x: data.x,
+                y: data.y,
+                description: data.description,
+            },
+            {onSuccess: closeFloorEdit}
+        );
+    };
+
+    const handleDeleteFloor = (id: number) => {
+        confirmDelete("Weet u zeker dat u deze verdieping wilt verwijderen?", () =>
+            deleteFloor.mutate(id)
+        );
+    };
+
+    if (error) {
+        return (
+            <div className="p-6">
+                <div className="text-center py-12">
+                    <p className="text-red-600">Er is een fout opgetreden bij het laden van de verdiepingen.</p>
+                    <Button
+                        variant="outline"
+                        className="mt-4"
+                        onClick={() => window.location.reload()}
+                    >
+                        Opnieuw proberen
+                    </Button>
+                </div>
+            </div>
+        );
+    }
 
     const [selectedFloor, setSelectedFloor] = useState('1');
     const [selectedRoom, setSelectedRoom] = useState<string | null>(null);

@@ -105,6 +105,14 @@ class ApiService {
         return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), {value: value});
     }
 
+    updateControl(id: number, Control: Omit<Partial<Control> & { id: number }, "id">) {
+        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), Control);
+    }
+
+    deleteControl(id: number) {
+        return this.delete(API_ENDPOINTS.CONTROL_BY_ID(id));
+    }
+
     // Playlist API
     async getPlaylists(): Promise<Playlist[]> {
         return this.get<Playlist[]>(API_ENDPOINTS.PLAYLISTS);
