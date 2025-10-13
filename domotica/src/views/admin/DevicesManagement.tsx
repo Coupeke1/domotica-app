@@ -1,18 +1,20 @@
 import React from 'react';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from '@/components/ui/card';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Input} from '@/components/ui/input';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from '@/components/ui/select';
-import {DoorOpen, Lightbulb, Music, Plus, Settings, Thermometer, Trash2, Wifi, WifiOff,} from 'lucide-react';
-import {useControls, useCreateControl, useDeleteControl, useUpdateControl,} from '@/hooks/controls/useControls.tsx';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {DoorOpen, Lightbulb, Music, Plus, Settings, Thermometer, Trash2, Wifi, WifiOff} from 'lucide-react';
+import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from '@/hooks/controls/useControls.tsx';
 import {useRooms} from '@/hooks/rooms/useRoom.tsx';
 import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
 import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
 import {confirmDelete} from '@/components/ConfirmDelete';
-import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl,} from '@/types';
+import type {AudioControl, Control, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import {toast} from 'sonner';
+import {ensureUniquePerRoom, mapFormValuesToControlValue} from "@/hooks/controls/controllsUtils.tsx";
 
 const getDeviceIcon = (type: Control['type']) => {
     switch (type) {
@@ -103,77 +105,41 @@ export const DevicesManagement: React.FC = () => {
         });
     }, [controls, search, typeFilter, roomFilter]);
 
-    function mapFormValuesToControlValue(data: ControlFormValues) {
-        let defaultValue: ControlValue;
-        let value: ControlValue;
-
-        switch (data.type) {
-            case 'light':
-                defaultValue = {
-                    on_off: typeof data.defaultValue === 'boolean' ? data.defaultValue : (data.defaultValue as number) > 0,
-                    brightness: typeof data.defaultValue === 'number' ? data.defaultValue : 0,
-                };
-                value = {
-                    on_off: typeof data.value === 'boolean' ? data.value : (data.value as number) > 0,
-                    brightness: typeof data.value === 'number' ? data.value : 0,
-                };
-                break;
-            case 'heating':
-                defaultValue = {temperatuur: data.defaultValue as number};
-                value = {temperatuur: data.value as number};
-                break;
-            case 'audio':
-                defaultValue = {volume: data.defaultValue as number, playlist: ''};
-                value = {volume: data.value as number, playlist: ''};
-                break;
-            case 'doorlock':
-                defaultValue = {locked: data.defaultValue as boolean};
-                value = {locked: data.value as boolean};
-                break;
-            default:
-                defaultValue = {} as ControlValue;
-                value = {} as ControlValue;
-        }
-
-        return {defaultValue, value};
-    }
-
     const handleCreateControl = (data: ControlFormValues) => {
+        const room = data.room;
+        if (ensureUniquePerRoom(controls, data.type, room)) {
+            toast.error(data.type === 'heating' ? 'Er is al een verwarming in deze kamer.' : 'Er is al audio in deze kamer.');
+            return;
+        }
         const {defaultValue, value} = mapFormValuesToControlValue(data);
-        createControl.mutate(
-            {
-                name: data.name,
-                type: data.type,
-                upcCode: data.upcCode,
-                defaultValue,
-                value,
-                room: data.room,
-                x: data.x,
-                y: data.y,
-                description: data.description,
-            },
-            {onSuccess: () => closeControlCreate?.()}
-        );
+        createControl.mutate({
+            name: data.name,
+            type: data.type,
+            upcCode: data.upcCode,
+            defaultValue,
+            value,
+            room: data.room,
+            x: data.x ?? 50,
+            y: data.y ?? 50,
+            description: data.description,
+        }, {onSuccess: () => closeControlCreate?.()});
     };
 
     const handleUpdateControl = (data: ControlFormValues) => {
         if (!editingControl) return;
         const {defaultValue, value} = mapFormValuesToControlValue(data);
-        updateControl.mutate(
-            {
-                id: editingControl.id,
-                name: data.name,
-                type: data.type,
-                upcCode: data.upcCode,
-                defaultValue,
-                value,
-                room: data.room,
-                x: data.x,
-                y: data.y,
-                description: data.description,
-            },
-            {onSuccess: () => closeControlEdit?.()}
-        );
+        updateControl.mutate({
+            id: editingControl.id,
+            name: data.name,
+            type: data.type,
+            upcCode: data.upcCode,
+            defaultValue,
+            value,
+            room: data.room,
+            x: data.x,
+            y: data.y,
+            description: data.description,
+        }, {onSuccess: () => closeControlEdit?.()});
     };
 
     const handleDelete = (id: number) => {
@@ -185,9 +151,7 @@ export const DevicesManagement: React.FC = () => {
             <div className="p-6">
                 <div className="text-center py-12">
                     <p className="text-red-600">Er is een fout opgetreden bij het laden van de apparaten.</p>
-                    <Button className="mt-4" onClick={() => window.location.reload()}>
-                        Opnieuw proberen
-                    </Button>
+                    <Button className="mt-4" onClick={() => window.location.reload()}>Opnieuw proberen</Button>
                 </div>
             </div>
         );
@@ -201,7 +165,7 @@ export const DevicesManagement: React.FC = () => {
                     <p className="text-muted-foreground">Beheer van alle domotica apparaten</p>
                 </div>
 
-                <Dialog open={isControlCreateOpen}
+                <Dialog open={Boolean(isControlCreateOpen)}
                         onOpenChange={(v) => (v ? openControlCreate() : closeControlCreate())}>
                     <DialogTrigger asChild>
                         <Button>
@@ -217,9 +181,7 @@ export const DevicesManagement: React.FC = () => {
                        onChange={(e) => setSearch(e.target.value)}/>
 
                 <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v)}>
-                    <SelectTrigger className="sm:w-48">
-                        <SelectValue placeholder="Alle types"/>
-                    </SelectTrigger>
+                    <SelectTrigger className="sm:w-48"><SelectValue placeholder="Alle types"/></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">Alle types</SelectItem>
                         <SelectItem value="light">Verlichting</SelectItem>
@@ -230,16 +192,10 @@ export const DevicesManagement: React.FC = () => {
                 </Select>
 
                 <Select value={roomFilter} onValueChange={(v) => setRoomFilter(v)}>
-                    <SelectTrigger className="sm:w-48">
-                        <SelectValue placeholder="Alle ruimten"/>
-                    </SelectTrigger>
+                    <SelectTrigger className="sm:w-48"><SelectValue placeholder="Alle ruimten"/></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">Alle ruimten</SelectItem>
-                        {rooms.map((r) => (
-                            <SelectItem key={r.id} value={String(r.id)}>
-                                {r.name}
-                            </SelectItem>
-                        ))}
+                        {rooms.map(r => <SelectItem key={r.id} value={String(r.id)}>{r.name}</SelectItem>)}
                     </SelectContent>
                 </Select>
             </div>
@@ -248,19 +204,14 @@ export const DevicesManagement: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[...Array(6)].map((_, i) => (
                         <Card key={i}>
-                            <CardHeader>
-                                <Skeleton className="h-5 w-3/4"/>
-                                <Skeleton className="h-4 w-1/2"/>
-                            </CardHeader>
-                            <CardContent>
-                                <Skeleton className="h-20 w-full"/>
-                            </CardContent>
+                            <CardHeader><Skeleton className="h-5 w-3/4"/><Skeleton className="h-4 w-1/2"/></CardHeader>
+                            <CardContent><Skeleton className="h-20 w-full"/></CardContent>
                         </Card>
                     ))}
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {visibleControls.map((control) => {
+                    {visibleControls.map(control => {
                         const DeviceIcon = getDeviceIcon(control.type);
                         const isActive = getControlStatus(control);
                         const isOnline = Boolean(control.upcCode && control.upcCode.length > 0);
@@ -300,26 +251,21 @@ export const DevicesManagement: React.FC = () => {
                                             </div>
                                         </div>
 
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-sm text-muted-foreground">Laatst gezien</span>
+                                            <span className="text-sm">—</span>
+                                        </div>
+
                                         <div className="flex gap-2 pt-2">
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                className="flex-1"
-                                                onClick={() => {
-                                                    openControlEdit(control);
-                                                }}
-                                            >
-                                                <Settings className="w-3 h-3 mr-1"/>
-                                                Configureren
+                                            <Button variant="outline" size="sm" className="flex-1" onClick={() => {
+                                                openControlEdit(control);
+                                            }}>
+                                                <Settings className="w-3 h-3 mr-1"/> Configureren
                                             </Button>
 
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => handleDelete(control.id)}
-                                                className="h-8 w-8 p-0 flex items-center justify-center"
-                                                aria-label="Verwijderen"
-                                            >
+                                            <Button variant="ghost" size="sm" onClick={() => handleDelete(control.id)}
+                                                    className="h-8 w-8 p-0 flex items-center justify-center"
+                                                    aria-label="Verwijderen">
                                                 <Trash2 className="w-4 h-4 text-red-600"/>
                                             </Button>
                                         </div>
@@ -337,57 +283,48 @@ export const DevicesManagement: React.FC = () => {
                     <h3>Geen apparaten gevonden</h3>
                     <p className="text-muted-foreground mb-4">Voeg uw eerste apparaat toe om te beginnen.</p>
                     <Button onClick={() => openControlCreate()}>
-                        <Plus className="w-4 h-4 mr-2"/>
-                        Eerste apparaat toevoegen
+                        <Plus className="w-4 h-4 mr-2"/> Eerste apparaat toevoegen
                     </Button>
                 </div>
             )}
 
             <Dialog open={Boolean(isControlCreateOpen)} onOpenChange={(v) => !v && closeControlCreate?.()}>
                 <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Nieuw apparaat toevoegen</DialogTitle>
-                    </DialogHeader>
+                    <DialogHeader><DialogTitle>Nieuw apparaat toevoegen</DialogTitle></DialogHeader>
                     <ControlFormDialog onSubmit={handleCreateControl} isLoading={createControl.isPending}/>
                 </DialogContent>
             </Dialog>
 
             <Dialog open={Boolean(isControlEditOpen)} onOpenChange={(v) => !v && closeControlEdit?.()}>
                 <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Apparaat bewerken</DialogTitle>
-                    </DialogHeader>
+                    <DialogHeader><DialogTitle>Apparaat bewerken</DialogTitle></DialogHeader>
 
                     <ControlFormDialog
-                        initialData={
-                            editingControl
-                                ? {
-                                    name: editingControl.name,
-                                    type: editingControl.type,
-                                    upcCode: editingControl.upcCode,
-                                    room: editingControl.room,
-                                    x: editingControl.x,
-                                    y: editingControl.y,
-                                    description: editingControl.description || '',
-                                    defaultValue:
-                                        editingControl.type === 'light'
-                                            ? (editingControl.defaultValue as LightControl).brightness
-                                            : editingControl.type === 'heating'
-                                                ? (editingControl.defaultValue as TemperatureControl).temperatuur
-                                                : editingControl.type === 'audio'
-                                                    ? (editingControl.defaultValue as AudioControl).volume
-                                                    : (editingControl.defaultValue as DoorLockControl).locked,
-                                    value:
-                                        editingControl.type === 'light'
-                                            ? (editingControl.value as LightControl).brightness
-                                            : editingControl.type === 'heating'
-                                                ? (editingControl.value as TemperatureControl).temperatuur
-                                                : editingControl.type === 'audio'
-                                                    ? (editingControl.value as AudioControl).volume
-                                                    : (editingControl.value as DoorLockControl).locked,
-                                }
-                                : undefined
-                        }
+                        initialData={editingControl ? {
+                            name: editingControl.name,
+                            type: editingControl.type,
+                            upcCode: editingControl.upcCode,
+                            room: editingControl.room,
+                            x: editingControl.x,
+                            y: editingControl.y,
+                            description: editingControl.description || '',
+                            defaultValue:
+                                editingControl.type === 'light'
+                                    ? (editingControl.defaultValue as LightControl).brightness
+                                    : editingControl.type === 'heating'
+                                        ? (editingControl.defaultValue as TemperatureControl).temperatuur
+                                        : editingControl.type === 'audio'
+                                            ? (editingControl.defaultValue as AudioControl).volume
+                                            : (editingControl.defaultValue as DoorLockControl).locked,
+                            value:
+                                editingControl.type === 'light'
+                                    ? (editingControl.value as LightControl).brightness
+                                    : editingControl.type === 'heating'
+                                        ? (editingControl.value as TemperatureControl).temperatuur
+                                        : editingControl.type === 'audio'
+                                            ? (editingControl.value as AudioControl).volume
+                                            : (editingControl.value as DoorLockControl).locked,
+                        } : undefined}
                         onSubmit={handleUpdateControl}
                         isLoading={updateControl.isPending}
                     />

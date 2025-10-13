@@ -10,6 +10,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import React from "react";
+import {getDefaultValuesForType} from "@/components/controls/controlUtils.tsx";
 
 export interface ControlFormValues {
     name: string;
@@ -32,6 +33,19 @@ export function ControlFormDialog({
     onSubmit: (data: ControlFormValues) => void;
     isLoading?: boolean;
 }) {
+    const defaultValues: ControlFormValues = {
+        name: "",
+        type: "light",
+        upcCode: "",
+        room: 0,
+        x: 0,
+        y: 0,
+        description: "",
+        ...getDefaultValuesForType(initialData?.type || "light"),
+        ...initialData,
+    };
+
+
     const {
         register,
         handleSubmit,
@@ -40,21 +54,17 @@ export function ControlFormDialog({
         watch,
         formState: { errors },
     } = useForm<ControlFormValues>({
-        defaultValues: initialData || {
-            name: "",
-            type: "light",
-            upcCode: "",
-            room: 0,
-            x: 0,
-            y: 0,
-            description: "",
-            defaultValue: 0, // brightness for light
-            value: 0,
-        },
+        defaultValues,
     });
 
     React.useEffect(() => {
-        reset(initialData || {});
+        if (initialData) {
+            reset({
+                ...defaultValues,
+                defaultValue: initialData.defaultValue ?? defaultValues.defaultValue,
+                value: initialData.value ?? defaultValues.value,
+            });
+        }
     }, [initialData, reset]);
 
     const handleFormSubmit: SubmitHandler<ControlFormValues> = (data) => {
@@ -64,7 +74,10 @@ export function ControlFormDialog({
     const selectedType = watch("type");
 
     const isBooleanType = selectedType === "doorlock";
-    const isNumericType = selectedType === "heating" || selectedType === "audio" || selectedType === "light";
+    const isNumericType =
+        selectedType === "heating" ||
+        selectedType === "audio" ||
+        selectedType === "light";
 
     const numericProps = {
         light: { min: 0, max: 100, step: 1 },
