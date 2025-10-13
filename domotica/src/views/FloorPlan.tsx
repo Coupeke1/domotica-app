@@ -13,80 +13,18 @@ import {useControls, useCreateControl, useUpdateControl} from '@/hooks/controls/
 import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
 import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import {toast} from 'sonner';
 import {
+    clampIntPercent,
+    computeDoorlockOffset,
+    getDefaultValuesForType,
     getDeviceIcon,
     isOnWall,
     mapFormValuesToControlValue,
     setAllHeatings,
+    snapDoorToWall,
     toggleAllLightsInRoom
-} from '@/hooks/controls/controlsUtils.tsx';
-import {toast} from 'sonner';
-import {getDefaultValuesForType} from '@/components/controls/controlUtils.tsx';
-
-const clampIntPercent = (n: number) => {
-    const v = Math.round(Number(n));
-    return Math.max(0, Math.min(100, v));
-};
-
-const snapDoorToWall = (xPercent: number, yPercent: number) => {
-    const leftDist = xPercent;
-    const rightDist = 100 - xPercent;
-    const topDist = yPercent;
-    const bottomDist = 100 - yPercent;
-
-    const min = Math.min(leftDist, rightDist, topDist, bottomDist);
-    if (min === leftDist) {
-        return {wall: 'left' as const, x: 0, y: clampIntPercent(yPercent), transform: 'translate(-110%, -50%)'};
-    } else if (min === rightDist) {
-        return {wall: 'right' as const, x: 100, y: clampIntPercent(yPercent), transform: 'translate(10%, -50%)'};
-    } else if (min === topDist) {
-        return {wall: 'top' as const, x: clampIntPercent(xPercent), y: 0, transform: 'translate(-50%, -110%)'};
-    } else {
-        return {wall: 'bottom' as const, x: clampIntPercent(xPercent), y: 100, transform: 'translate(-50%, 10%)'};
-    }
-};
-
-const computeDoorlockOffset = (
-    target: Control,
-    doorLocks: Control[],
-    proximityThreshold = 4
-): { x: number; y: number; transform: string } => {
-    const base = snapDoorToWall(target.x, target.y);
-
-    const sameWall = doorLocks
-        .map(d => ({d, snapped: snapDoorToWall(d.x, d.y)}))
-        .filter(item => item.snapped.wall === base.wall);
-
-    const coord = (item: { d: Control; snapped: ReturnType<typeof snapDoorToWall> }) =>
-        (base.wall === 'left' || base.wall === 'right') ? item.snapped.y : item.snapped.x;
-
-    sameWall.sort((a, b) => coord(a) - coord(b));
-
-    const baseCoord = (base.wall === 'left' || base.wall === 'right') ? base.y : base.x;
-
-    const nearby = sameWall.filter(item => Math.abs(coord(item) - baseCoord) <= proximityThreshold);
-
-    if (nearby.length <= 1) {
-        return {x: base.x, y: base.y, transform: base.transform};
-    }
-
-    const index = nearby.findIndex(item => item.d.id === target.id);
-    const idx = index >= 0 ? index : nearby.findIndex(item => Math.abs(coord(item) - baseCoord) <= 0.1);
-    const spacing = 6;
-    const step = Math.ceil((idx + 1) / 2) * spacing;
-    const sign = (idx % 2 === 0) ? 1 : -1;
-
-    let newX = base.x;
-    let newY = base.y;
-
-    if (base.wall === 'left' || base.wall === 'right') {
-        newY = clampIntPercent(base.y + sign * step);
-    } else {
-        newX = clampIntPercent(base.x + sign * step);
-    }
-
-    return {x: newX, y: newY, transform: base.transform};
-};
+} from "@/components/controls/controlUtils.tsx";
 
 export const FloorPlan: React.FC = () => {
     const {data: floors = [], isLoading: isLoadingFloor, error: errorFloor} = useFloors();
