@@ -7,7 +7,6 @@ import {Slider} from '@/components/ui/slider';
 import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
 import {useAuth} from '@/contexts/AuthContext';
 import {useFloors} from "@/hooks/floors/useFloor.tsx";
-import type {FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
 import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from "@/hooks/controls/useControls.tsx";
 import {useControlFormStore} from "@/hooks/controls/useControlForm.tsx";
@@ -34,11 +33,14 @@ export const FloorPlan: React.FC = () => {
     const {user} = useAuth();
     const isAdmin = user?.role === 'admin';
 
-    const {data: floors, isLoading: isLoadingFloor, error: errorFloor} = useFloors();
-    const {data: controls, isLoadingControl, error: errorControl} = useControls();
+    const { data: floors = [], isLoading: isLoadingFloor, error: errorFloor } = useFloors();
+    const {data: controls = [], isLoading: isLoadingControls, error: errorControls} = useControls();
     const createControl = useCreateControl();
     const updateControl = useUpdateControl();
     const deleteControl = useDeleteControl();
+
+    const isLoading = isLoadingFloor || isLoadingControls;
+
 
     const {
         isCreateOpen: isControlCreateOpen,
@@ -128,7 +130,7 @@ export const FloorPlan: React.FC = () => {
         );
     };
 
-    if (errorFloor || errorControl) {
+    if (errorFloor || errorControls) {
         return (
             <div className="p-6">
                 <div className="text-center py-12">
@@ -170,7 +172,7 @@ export const FloorPlan: React.FC = () => {
                         </SelectTrigger>
                         <SelectContent>
                             {floors.map((floor) => (
-                                <SelectItem key={floor.id} value={floor.id}>
+                                <SelectItem key={floor.id} value={floor.name}>
                                     {floor.name}
                                 </SelectItem>
                             ))}
@@ -280,7 +282,7 @@ export const FloorPlan: React.FC = () => {
                                                     </div>
                                                 )}
 
-                                                {/* 🛠️ Only admins can edit devices */}
+                                                {/* Only admins can edit devices */}
                                                 {isAdmin && (
                                                     <Button
                                                         variant="outline"
@@ -297,7 +299,7 @@ export const FloorPlan: React.FC = () => {
                                     })}
                                 </div>
 
-                                {/* ➕ Only admins can add devices */}
+                                {/* Only admins can add devices */}
                                 {isAdmin && (
                                     <Button variant="outline" className="mt-4 w-full" onClick={handleAddDevice}>
                                         <Plus className="w-4 h-4 mr-2"/>
