@@ -14,7 +14,7 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@
 import {confirmDelete} from '@/components/ConfirmDelete';
 import type {AudioControl, Control, DoorLockControl, LightControl, TemperatureControl} from '@/types';
 import {toast} from 'sonner';
-import {ensureUniquePerRoom, mapFormValuesToControlValue} from "@/hooks/controls/controlsUtils.tsx";
+import {ensureUniquePerRoom, mapFormValuesToControlValue} from '@/components/controls/controlUtils.tsx';
 
 const getDeviceIcon = (type: Control['type']) => {
     switch (type) {

@@ -127,6 +127,10 @@ export function mapFormValuesToControlValue(data: any): { defaultValue: ControlV
     return {defaultValue, value};
 }
 
+export const ensureUniquePerRoom = (controls: Control[], type: Control["type"], roomId: number) =>
+    (type === "heating" || type === "audio") && controls.some((c) => c.room === roomId && c.type === type);
+
+
 export const toggleAllLightsInRoom = (controls: Control[], roomId: number, updateControl: any) => {
     const lights = controls.filter(c => c.room === roomId && c.type === 'light');
     lights.forEach(l => {
