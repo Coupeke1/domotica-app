@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useRef, useCallback} from 'react';
+import React, {useCallback, useMemo, useRef, useState} from 'react';
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
@@ -6,15 +6,13 @@ import {Switch} from '@/components/ui/switch';
 import {Slider} from '@/components/ui/slider';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
-import {useAuth} from '@/contexts/AuthContext';
+import {Layers, Lightbulb, Lock, Music, Settings, Thermometer} from 'lucide-react';
 import {useFloors} from "@/hooks/floors/useFloor.tsx";
 import {useRooms} from "@/hooks/rooms/useRoom.tsx";
-import {confirmDelete} from "@/components/ConfirmDelete.tsx";
-import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from "@/hooks/controls/useControls.tsx";
+import {useControls, useCreateControl, useUpdateControl} from "@/hooks/controls/useControls.tsx";
 import {useControlFormStore} from "@/hooks/controls/useControlForm.tsx";
 import {ControlFormDialog, type ControlFormValues} from "@/components/controls/ControlFormDialog.tsx";
-import type {Control, ControlValue, LightControl, TemperatureControl, AudioControl, DoorLockControl} from "@/types";
+import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from "@/types";
 
 
 const getDeviceIcon = (type: string) => {
@@ -33,15 +31,11 @@ const getDeviceIcon = (type: string) => {
 };
 
 export const FloorPlan: React.FC = () => {
-    const {user} = useAuth();
-    const isAdmin = user?.role === 'admin';
-
-    const { data: floors = [], isLoading: isLoadingFloor, error: errorFloor } = useFloors();
-    const { data: rooms = [], isLoading: isLoadingRooms } = useRooms();
+    const {data: floors = [], isLoading: isLoadingFloor, error: errorFloor} = useFloors();
+    const {data: rooms = [], isLoading: isLoadingRooms} = useRooms();
     const {data: controls = [], isLoading: isLoadingControls, error: errorControls} = useControls();
     const createControl = useCreateControl();
     const updateControl = useUpdateControl();
-    const deleteControl = useDeleteControl();
 
     const isLoading = isLoadingFloor || isLoadingControls || isLoadingRooms;
 
@@ -50,9 +44,7 @@ export const FloorPlan: React.FC = () => {
         isCreateOpen: isControlCreateOpen,
         isEditOpen: isControlEditOpen,
         editingControl,
-        openCreate: openControlCreate,
         closeCreate: closeControlCreate,
-        openEdit: openControlEdit,
         closeEdit: closeControlEdit,
     } = useControlFormStore();
 
@@ -72,24 +64,24 @@ export const FloorPlan: React.FC = () => {
                 };
                 break;
             case "heating":
-                defaultValue = { temperatuur: data.defaultValue as number };
-                value = { temperatuur: data.value as number };
+                defaultValue = {temperatuur: data.defaultValue as number};
+                value = {temperatuur: data.value as number};
                 break;
             case "audio":
-                defaultValue = { volume: data.defaultValue as number, playlist: "" };
-                value = { volume: data.value as number, playlist: "" };
+                defaultValue = {volume: data.defaultValue as number, playlist: ""};
+                value = {volume: data.value as number, playlist: ""};
                 break;
             case "doorlock":
-                defaultValue = { locked: data.defaultValue as boolean };
-                value = { locked: data.value as boolean };
+                defaultValue = {locked: data.defaultValue as boolean};
+                value = {locked: data.value as boolean};
                 break;
         }
 
-        return { defaultValue, value };
+        return {defaultValue, value};
     }
 
     const handleCreateControl = (data: ControlFormValues) => {
-        const { defaultValue, value } = mapFormValuesToControlValue(data);
+        const {defaultValue, value} = mapFormValuesToControlValue(data);
 
         createControl.mutate(
             {
@@ -103,13 +95,13 @@ export const FloorPlan: React.FC = () => {
                 y: data.y,
                 description: data.description,
             },
-            { onSuccess: closeControlCreate }
+            {onSuccess: closeControlCreate}
         );
     };
 
     const handleUpdateControl = (data: ControlFormValues) => {
         if (!editingControl) return;
-        const { defaultValue, value } = mapFormValuesToControlValue(data);
+        const {defaultValue, value} = mapFormValuesToControlValue(data);
 
         updateControl.mutate(
             {
@@ -124,7 +116,7 @@ export const FloorPlan: React.FC = () => {
                 y: data.y,
                 description: data.description,
             },
-            { onSuccess: closeControlEdit }
+            {onSuccess: closeControlEdit}
         );
     };
 
@@ -162,19 +154,19 @@ export const FloorPlan: React.FC = () => {
 
     const handleControlToggle = (control: Control) => {
         let newValue: ControlValue;
-        
+
         if (control.type === 'light') {
             const current = control.value as LightControl;
-            newValue = { ...current, on_off: !current.on_off };
+            newValue = {...current, on_off: !current.on_off};
         } else if (control.type === 'doorlock') {
             const current = control.value as DoorLockControl;
-            newValue = { locked: !current.locked };
+            newValue = {locked: !current.locked};
         } else if (control.type === 'heating') {
             const current = control.value as TemperatureControl;
-            newValue = { temperatuur: current.temperatuur > 16 ? 16 : 20 };
+            newValue = {temperatuur: current.temperatuur > 16 ? 16 : 20};
         } else if (control.type === 'audio') {
             const current = control.value as AudioControl;
-            newValue = { ...current, volume: current.volume > 0 ? 0 : 50 };
+            newValue = {...current, volume: current.volume > 0 ? 0 : 50};
         } else {
             return;
         }
@@ -203,15 +195,15 @@ export const FloorPlan: React.FC = () => {
 
         sliderTimerRef.current[control.id] = setTimeout(() => {
             let updatedValue: ControlValue;
-            
+
             if (control.type === 'light') {
                 const current = control.value as LightControl;
-                updatedValue = { ...current, brightness: newValue[0] };
+                updatedValue = {...current, brightness: newValue[0]};
             } else if (control.type === 'heating') {
-                updatedValue = { temperatuur: newValue[0] };
+                updatedValue = {temperatuur: newValue[0]};
             } else if (control.type === 'audio') {
                 const current = control.value as AudioControl;
-                updatedValue = { ...current, volume: newValue[0] };
+                updatedValue = {...current, volume: newValue[0]};
             } else {
                 return;
             }
@@ -254,12 +246,12 @@ export const FloorPlan: React.FC = () => {
 
                 <div className="flex items-center justify-between">
                     <div className="space-y-2">
-                        <Skeleton className="h-8 w-32" />
-                        <Skeleton className="h-4 w-64" />
+                        <Skeleton className="h-8 w-32"/>
+                        <Skeleton className="h-4 w-64"/>
                     </div>
                     <div className="flex items-center gap-3">
-                        <Skeleton className="h-4 w-4" />
-                        <Skeleton className="h-10 w-48" />
+                        <Skeleton className="h-4 w-4"/>
+                        <Skeleton className="h-10 w-48"/>
                     </div>
                 </div>
 
@@ -268,10 +260,10 @@ export const FloorPlan: React.FC = () => {
                     <div className="lg:col-span-2">
                         <Card>
                             <CardHeader>
-                                <Skeleton className="h-6 w-24" />
+                                <Skeleton className="h-6 w-24"/>
                             </CardHeader>
                             <CardContent>
-                                <Skeleton className="h-64 lg:h-96 w-full rounded-lg" />
+                                <Skeleton className="h-64 lg:h-96 w-full rounded-lg"/>
                             </CardContent>
                         </Card>
                     </div>
@@ -279,8 +271,8 @@ export const FloorPlan: React.FC = () => {
                     <div className="space-y-4">
                         <Card>
                             <CardContent className="p-8 space-y-4">
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-3/4" />
+                                <Skeleton className="h-4 w-full"/>
+                                <Skeleton className="h-4 w-3/4"/>
                             </CardContent>
                         </Card>
                     </div>
@@ -288,15 +280,6 @@ export const FloorPlan: React.FC = () => {
             </div>
         );
     }
-
-
-    const handleAddDevice = () => {
-        openControlCreate();
-    };
-    
-    const handleEditDevice = (control: Control) => {
-        openControlEdit(control);
-    };
 
     return (
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
@@ -395,7 +378,7 @@ export const FloorPlan: React.FC = () => {
                                                         <span className="text-sm font-medium">{control.name}</span>
                                                     </div>
 
-                                                    <Switch 
+                                                    <Switch
                                                         checked={getControlStatus(control)}
                                                         onCheckedChange={() => handleControlToggle(control)}
                                                     />
@@ -406,9 +389,9 @@ export const FloorPlan: React.FC = () => {
                                                         <label className="text-xs text-muted-foreground">
                                                             Brightness: {(control.value as LightControl).brightness}%
                                                         </label>
-                                                        <Slider 
-                                                            value={[(control.value as LightControl).brightness]} 
-                                                            max={100} 
+                                                        <Slider
+                                                            value={[(control.value as LightControl).brightness]}
+                                                            max={100}
                                                             step={1}
                                                             onValueChange={(val) => handleSliderChange(control, val)}
                                                         />
@@ -420,10 +403,10 @@ export const FloorPlan: React.FC = () => {
                                                         <label className="text-xs text-muted-foreground">
                                                             Temperature: {(control.value as TemperatureControl).temperatuur}°C
                                                         </label>
-                                                        <Slider 
-                                                            value={[(control.value as TemperatureControl).temperatuur]} 
-                                                            min={15} 
-                                                            max={30} 
+                                                        <Slider
+                                                            value={[(control.value as TemperatureControl).temperatuur]}
+                                                            min={15}
+                                                            max={30}
                                                             step={0.5}
                                                             onValueChange={(val) => handleSliderChange(control, val)}
                                                         />
@@ -435,40 +418,21 @@ export const FloorPlan: React.FC = () => {
                                                         <label className="text-xs text-muted-foreground">
                                                             Volume: {(control.value as AudioControl).volume}%
                                                         </label>
-                                                        <Slider 
-                                                            value={[(control.value as AudioControl).volume]} 
-                                                            min={0} 
-                                                            max={100} 
+                                                        <Slider
+                                                            value={[(control.value as AudioControl).volume]}
+                                                            min={0}
+                                                            max={100}
                                                             step={1}
                                                             onValueChange={(val) => handleSliderChange(control, val)}
                                                         />
                                                     </div>
                                                 )}
 
-                                                {/* Only admins can edit devices */}
-                                                {isAdmin && (
-                                                    <Button
-                                                        variant="outline"
-                                                        size="sm"
-                                                        onClick={() => handleEditDevice(control)}
-                                                        className="mt-2 w-full"
-                                                    >
-                                                        <Settings className="w-3 h-3 mr-1"/>
-                                                        Edit Device
-                                                    </Button>
-                                                )}
                                             </div>
                                         );
                                     })}
                                 </div>
 
-                                {/* Only admins can add devices */}
-                                {isAdmin && (
-                                    <Button variant="outline" className="mt-4 w-full" onClick={handleAddDevice}>
-                                        <Plus className="w-4 h-4 mr-2"/>
-                                        Add Device
-                                    </Button>
-                                )}
                             </CardContent>
                         </Card>
                     ) : (
@@ -487,8 +451,8 @@ export const FloorPlan: React.FC = () => {
                     <DialogHeader>
                         <DialogTitle>Nieuw apparaat toevoegen</DialogTitle>
                     </DialogHeader>
-                    <ControlFormDialog 
-                        onSubmit={handleCreateControl} 
+                    <ControlFormDialog
+                        onSubmit={handleCreateControl}
                         isLoading={createControl.isPending}
                     />
                 </DialogContent>
@@ -514,17 +478,17 @@ export const FloorPlan: React.FC = () => {
                                     defaultValue: editingControl.type === 'light'
                                         ? (editingControl.defaultValue as LightControl).brightness
                                         : editingControl.type === 'heating'
-                                        ? (editingControl.defaultValue as TemperatureControl).temperatuur
-                                        : editingControl.type === 'audio'
-                                        ? (editingControl.defaultValue as AudioControl).volume
-                                        : (editingControl.defaultValue as DoorLockControl).locked,
+                                            ? (editingControl.defaultValue as TemperatureControl).temperatuur
+                                            : editingControl.type === 'audio'
+                                                ? (editingControl.defaultValue as AudioControl).volume
+                                                : (editingControl.defaultValue as DoorLockControl).locked,
                                     value: editingControl.type === 'light'
                                         ? (editingControl.value as LightControl).brightness
                                         : editingControl.type === 'heating'
-                                        ? (editingControl.value as TemperatureControl).temperatuur
-                                        : editingControl.type === 'audio'
-                                        ? (editingControl.value as AudioControl).volume
-                                        : (editingControl.value as DoorLockControl).locked,
+                                            ? (editingControl.value as TemperatureControl).temperatuur
+                                            : editingControl.type === 'audio'
+                                                ? (editingControl.value as AudioControl).volume
+                                                : (editingControl.value as DoorLockControl).locked,
                                 }
                                 : undefined
                         }

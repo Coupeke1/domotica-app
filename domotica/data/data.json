@@ -118,7 +118,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 18
+        "brightness": 37
       },
       "room": 1,
       "x": 200,
@@ -127,7 +127,6 @@
       "id": 1
     },
     {
-      "id": 2,
       "name": "Reading Lamp",
       "type": "light",
       "upcCode": "1234567890124",
@@ -136,13 +135,14 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
+        "on_off": true,
         "brightness": 60
       },
       "room": 1,
       "x": 350,
       "y": 250,
-      "description": "Standing reading lamp near armchair"
+      "description": "Standing reading lamp near armchair",
+      "id": 2
     },
     {
       "name": "Thermostat",
@@ -179,9 +179,8 @@
       "id": 4
     },
     {
-      "id": 5,
       "name": "Front Door",
-      "type": "door_lock",
+      "type": "doorlock",
       "upcCode": "1234567890127",
       "defaultValue": {
         "locked": true
@@ -192,7 +191,8 @@
       "room": 3,
       "x": 350,
       "y": 0,
-      "description": "Smart lock Yale"
+      "description": "Smart lock Yale",
+      "id": 5
     },
     {
       "id": 6,
@@ -238,7 +238,7 @@
       },
       "value": {
         "on_off": false,
-        "brightness": 0
+        "brightness": 55
       },
       "room": 2,
       "x": 10,
