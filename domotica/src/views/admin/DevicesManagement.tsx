@@ -14,7 +14,7 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@
 import {confirmDelete} from '@/components/ConfirmDelete';
 import type {AudioControl, Control, DoorLockControl, LightControl, TemperatureControl} from '@/types';
 import {toast} from 'sonner';
-import {ensureUniquePerRoom, mapFormValuesToControlValue} from "@/hooks/controls/controllsUtils.tsx";
+import {ensureUniquePerRoom, mapFormValuesToControlValue} from "@/hooks/controls/controlsUtils.tsx";
 
 const getDeviceIcon = (type: Control['type']) => {
     switch (type) {
@@ -100,8 +100,8 @@ export const DevicesManagement: React.FC = () => {
         return controls.filter((c) => {
             if (typeFilter !== 'all' && c.type !== typeFilter) return false;
             if (roomFilter !== 'all' && String(c.room) !== roomFilter) return false;
-            if (search && !c.name.toLowerCase().includes(search.toLowerCase())) return false;
-            return true;
+            return !(search && !c.name.toLowerCase().includes(search.toLowerCase()));
+
         });
     }, [controls, search, typeFilter, roomFilter]);
 

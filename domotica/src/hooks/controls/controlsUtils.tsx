@@ -1,4 +1,6 @@
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import {Lightbulb, Lock, Music, Settings, Thermometer} from "lucide-react";
+import {type LucideIcon} from "lucide-react";
 
 export const isOnWall = (xPercent: number, yPercent: number, threshold = 6) => {
     return xPercent <= threshold || xPercent >= 100 - threshold || yPercent <= threshold || yPercent >= 100 - threshold;
@@ -89,4 +91,19 @@ export const setAllHeatings = (controls: Control[], temp: number, updateControl:
             description: h.description,
         });
     });
+};
+
+export const getDeviceIcon = (type: string): LucideIcon => {
+    switch (type) {
+        case 'light':
+            return Lightbulb;
+        case 'heating':
+            return Thermometer;
+        case 'audio':
+            return Music;
+        case 'doorlock':
+            return Lock;
+        default:
+            return Settings;
+    }
 };
