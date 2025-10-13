@@ -28,7 +28,7 @@ export const useCreateControl = () => {
         mutationFn: (Control: Omit<Control, 'id'>) => apiService.createControl(Control),
         onSuccess: () => {
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
-            toast.success('apperaat succesvol aangemaakt');
+            toast.success('apparaat succesvol aangemaakt');
         },
         onError: (error: Error) => {
             toast.error(error.message || 'Er is een fout opgetreden');
@@ -80,7 +80,7 @@ export const useUpdateControlValue = () => {
             toast.success(`Succesvol ${updatedControl.name} geüpdate`);
         },
         onError: () => {
-            toast.error('Niet gelukt om apperaat te updaten');
+            toast.error('Niet gelukt om apparaat te updaten');
         }
     });
 };
@@ -92,7 +92,7 @@ export const useDeleteControl = () => {
         mutationFn: (id: number) => apiService.deleteControl(id),
         onSuccess: () => {
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
-            toast.success('apperaat succesvol verwijderd');
+            toast.success('apparaat succesvol verwijderd');
         },
         onError: (error: Error) => {
             toast.error(error.message || 'Er is een fout opgetreden');
