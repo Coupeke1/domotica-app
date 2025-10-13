@@ -233,11 +233,11 @@
       "type": "light",
       "upcCode": "1234567890124",
       "defaultValue": {
-        "on_off": true,
-        "brightness": 20
+        "on_off": false,
+        "brightness": 0
       },
       "value": {
-        "on_off": false,
+        "on_off": true,
         "brightness": 55
       },
       "room": 2,

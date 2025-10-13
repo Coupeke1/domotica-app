@@ -46,7 +46,7 @@ export const useUpdateControl = () => {
         onSuccess: (_, variables) => {
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROL(variables.id)});
-            toast.success('Verdieping succesvol bijgewerkt');
+            toast.success('Apparaat succesvol bijgewerkt');
         },
         onError: (error: Error) => {
             toast.error(error.message || 'Er is een fout opgetreden');
