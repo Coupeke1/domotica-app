@@ -6,8 +6,7 @@ import {Switch} from '@/components/ui/switch';
 import {Slider} from '@/components/ui/slider';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import type {LucideIcon} from 'lucide-react';
-import {Layers, Lightbulb, Lock, Music, Settings, Thermometer} from 'lucide-react';
+import {Layers} from 'lucide-react';
 import {useFloors} from '@/hooks/floors/useFloor.tsx';
 import {useRooms} from '@/hooks/rooms/useRoom.tsx';
 import {useControls, useCreateControl, useUpdateControl} from '@/hooks/controls/useControls.tsx';
@@ -15,6 +14,7 @@ import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
 import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
 import {
+    getDeviceIcon,
     isOnWall,
     mapFormValuesToControlValue,
     setAllHeatings,
@@ -26,21 +26,6 @@ import {getDefaultValuesForType} from '@/components/controls/controlUtils.tsx';
 const clampIntPercent = (n: number) => {
     const v = Math.round(Number(n));
     return Math.max(0, Math.min(100, v));
-};
-
-const getDeviceIcon = (type: string): LucideIcon => {
-    switch (type) {
-        case 'light':
-            return Lightbulb;
-        case 'heating':
-            return Thermometer;
-        case 'audio':
-            return Music;
-        case 'doorlock':
-            return Lock;
-        default:
-            return Settings;
-    }
 };
 
 const snapDoorToWall = (xPercent: number, yPercent: number) => {
@@ -141,7 +126,7 @@ export const FloorPlan: React.FC = () => {
     const getControlStatus = (control: Control): boolean => {
         if (control.type === 'light') return (control.value as LightControl).on_off;
         if (control.type === 'doorlock') return !(control.value as DoorLockControl).locked;
-        if (control.type === 'heating') return (control.value as TemperatureControl).temperatuur > 16;
+        if (control.type === 'heating') return (control.value as TemperatureControl).temperature > 16;
         if (control.type === 'audio') return (control.value as AudioControl).volume > 0;
         return false;
     };
@@ -249,7 +234,7 @@ export const FloorPlan: React.FC = () => {
                 const current = control.value as LightControl;
                 updatedValue = {...current, brightness: newValue[0]};
             } else if (control.type === 'heating') {
-                updatedValue = {temperatuur: newValue[0]};
+                updatedValue = {temperature: newValue[0]};
             } else if (control.type === 'audio') {
                 const current = control.value as AudioControl;
                 updatedValue = {...current, volume: newValue[0]};
@@ -424,7 +409,7 @@ export const FloorPlan: React.FC = () => {
                                                             newValue = {locked: !current.locked};
                                                         } else if (control.type === 'heating') {
                                                             const current = control.value as TemperatureControl;
-                                                            newValue = {temperatuur: current.temperatuur > 16 ? 16 : 20};
+                                                            newValue = {temperature: current.temperature > 16 ? 16 : 20};
                                                         } else if (control.type === 'audio') {
                                                             const current = control.value as AudioControl;
                                                             newValue = {
@@ -450,9 +435,9 @@ export const FloorPlan: React.FC = () => {
                                                 {control.type === 'heating' && (
                                                     <div className="space-y-2">
                                                         <label
-                                                            className="text-xs text-muted-foreground">Temperature: {(control.value as TemperatureControl).temperatuur}°C</label>
+                                                            className="text-xs text-muted-foreground">Temperature: {(control.value as TemperatureControl).temperature}°C</label>
                                                         <Slider
-                                                            value={[(control.value as TemperatureControl).temperatuur]}
+                                                            value={[(control.value as TemperatureControl).temperature]}
                                                             min={10} max={30} step={0.5}
                                                             onValueChange={(val) => handleSliderChange(control, val)}/>
                                                     </div>

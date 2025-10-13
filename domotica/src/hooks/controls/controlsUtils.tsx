@@ -22,8 +22,8 @@ export function mapFormValuesToControlValue(data: any): { defaultValue: ControlV
             } as LightControl;
             break;
         case 'heating':
-            defaultValue = {temperatuur: Math.max(10, Math.min(30, Number(data.defaultValue ?? 16)))} as TemperatureControl;
-            value = {temperatuur: Math.max(10, Math.min(30, Number(data.value ?? 16)))} as TemperatureControl;
+            defaultValue = {temperature: Math.max(10, Math.min(30, Number(data.defaultValue ?? 16)))} as TemperatureControl;
+            value = {temperature: Math.max(10, Math.min(30, Number(data.value ?? 16)))} as TemperatureControl;
             break;
         case 'audio':
             defaultValue = {
@@ -77,7 +77,7 @@ export const toggleAllLightsInRoom = (controls: Control[], roomId: number, updat
 export const setAllHeatings = (controls: Control[], temp: number, updateControl: any) => {
     const heats = controls.filter(c => c.type === 'heating');
     heats.forEach(h => {
-        const newVal = {temperatuur: Math.max(10, Math.min(30, temp))};
+        const newVal = {temperature: Math.max(10, Math.min(30, temp))};
         updateControl.mutate({
             id: h.id,
             name: h.name,

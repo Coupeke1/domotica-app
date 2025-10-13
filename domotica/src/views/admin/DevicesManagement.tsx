@@ -64,7 +64,7 @@ const getDeviceTypeColor = (type: Control['type']): string => {
 const getControlStatus = (control: Control): boolean => {
     if (control.type === 'light') return ((control.value as LightControl).on_off ?? false);
     if (control.type === 'doorlock') return !((control.value as DoorLockControl).locked ?? true);
-    if (control.type === 'heating') return ((control.value as TemperatureControl).temperatuur ?? 0) > 16;
+    if (control.type === 'heating') return ((control.value as TemperatureControl).temperature ?? 0) > 16;
     if (control.type === 'audio') return ((control.value as AudioControl).volume ?? 0) > 0;
     return false;
 };
@@ -312,7 +312,7 @@ export const DevicesManagement: React.FC = () => {
                                 editingControl.type === 'light'
                                     ? (editingControl.defaultValue as LightControl).brightness
                                     : editingControl.type === 'heating'
-                                        ? (editingControl.defaultValue as TemperatureControl).temperatuur
+                                        ? (editingControl.defaultValue as TemperatureControl).temperature
                                         : editingControl.type === 'audio'
                                             ? (editingControl.defaultValue as AudioControl).volume
                                             : (editingControl.defaultValue as DoorLockControl).locked,
@@ -320,7 +320,7 @@ export const DevicesManagement: React.FC = () => {
                                 editingControl.type === 'light'
                                     ? (editingControl.value as LightControl).brightness
                                     : editingControl.type === 'heating'
-                                        ? (editingControl.value as TemperatureControl).temperatuur
+                                        ? (editingControl.value as TemperatureControl).temperature
                                         : editingControl.type === 'audio'
                                             ? (editingControl.value as AudioControl).volume
                                             : (editingControl.value as DoorLockControl).locked,

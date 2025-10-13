@@ -4,7 +4,7 @@ export interface LightControl {
 }
 
 export interface TemperatureControl {
-    temperatuur: number;
+    temperature: number;
 }
 
 export interface AudioControl {

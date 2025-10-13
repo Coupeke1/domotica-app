@@ -152,7 +152,7 @@
         "temperature": 16
       },
       "value": {
-        "temperatuur": 20
+        "temperature": 20
       },
       "room": 1,
       "x": 10,
@@ -190,7 +190,7 @@
       },
       "room": 3,
       "x": 35,
-      "y": 15,
+      "y": 0,
       "description": "Smart lock Yale",
       "id": 5
     },
@@ -220,7 +220,7 @@
         "temperature": 16
       },
       "value": {
-        "temperatuur": 24
+        "temperature": 20
       },
       "room": 4,
       "x": 20,
