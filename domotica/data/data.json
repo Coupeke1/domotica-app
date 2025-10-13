@@ -99,17 +99,16 @@
       "id": 5,
       "name": "Storage",
       "floor": 2,
-      "width": 250,
-      "height": 200,
-      "x": 400,
-      "y": 50,
+      "width": 20,
+      "height": 30,
+      "x": 20,
+      "y": 65,
       "description": "Children’s room with play area",
       "type": "bedroom"
     }
   ],
   "controls": [
     {
-      "id": 1,
       "name": "Ceiling Lamp",
       "type": "light",
       "upcCode": "1234567890123",
@@ -119,12 +118,13 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 80
+        "brightness": 18
       },
       "room": 1,
       "x": 200,
       "y": 150,
-      "description": "Philips Hue ceiling lamp"
+      "description": "Philips Hue ceiling lamp",
+      "id": 1
     },
     {
       "id": 2,
@@ -145,7 +145,6 @@
       "description": "Standing reading lamp near armchair"
     },
     {
-      "id": 3,
       "name": "Thermostat",
       "type": "heating",
       "upcCode": "1234567890125",
@@ -153,15 +152,15 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 21
+        "temperatuur": 20
       },
       "room": 1,
       "x": 50,
       "y": 50,
-      "description": "Nest thermostat"
+      "description": "Nest thermostat",
+      "id": 3
     },
     {
-      "id": 4,
       "name": "Speakers",
       "type": "audio",
       "upcCode": "1234567890126",
@@ -170,13 +169,14 @@
         "playlist": "classic"
       },
       "value": {
-        "volume": 8,
+        "volume": 50,
         "playlist": "jazz"
       },
       "room": 1,
       "x": 300,
       "y": 50,
-      "description": "Sonos surround system"
+      "description": "Sonos surround system",
+      "id": 4
     },
     {
       "id": 5,
@@ -213,7 +213,6 @@
       "description": "LED strips under kitchen cabinets"
     },
     {
-      "id": 7,
       "name": "Bedroom Thermostat",
       "type": "heating",
       "upcCode": "1234567890129",
@@ -221,12 +220,31 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 18
+        "temperatuur": 24
       },
       "room": 4,
       "x": 250,
       "y": 50,
-      "description": "Smart bedroom thermostat"
+      "description": "Smart bedroom thermostat",
+      "id": 7
+    },
+    {
+      "name": "Ceiling Lamp",
+      "type": "light",
+      "upcCode": "1234567890124",
+      "defaultValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "room": 2,
+      "x": 10,
+      "y": 10,
+      "description": "",
+      "id": 8
     }
   ],
   "playlists": [
