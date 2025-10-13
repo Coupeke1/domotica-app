@@ -154,7 +154,7 @@ export const FloorPlan: React.FC = () => {
     if (isLoading) {
         return (
             <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
-                {/* Header Skeleton */}
+
                 <div className="flex items-center justify-between">
                     <div className="space-y-2">
                         <Skeleton className="h-8 w-32" />
@@ -166,9 +166,8 @@ export const FloorPlan: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Grid Layout Skeleton */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
-                    {/* Floor Map Skeleton */}
+
                     <div className="lg:col-span-2">
                         <Card>
                             <CardHeader>
@@ -180,7 +179,6 @@ export const FloorPlan: React.FC = () => {
                         </Card>
                     </div>
 
-                    {/* Room Controls Skeleton */}
                     <div className="space-y-4">
                         <Card>
                             <CardContent className="p-8 space-y-4">
@@ -201,7 +199,7 @@ export const FloorPlan: React.FC = () => {
 
     return (
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
-            {/* Header */}
+
             <div className="flex items-center justify-between">
                 <div>
                     <h2>Floor Plan</h2>
