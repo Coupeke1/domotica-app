@@ -4,6 +4,7 @@ import {Button} from '@/components/ui/button';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
 import {Switch} from '@/components/ui/switch';
 import {Slider} from '@/components/ui/slider';
+import {Skeleton} from '@/components/ui/skeleton';
 import {Layers, Lightbulb, Lock, Music, Plus, Settings, Thermometer} from 'lucide-react';
 import {useAuth} from '@/contexts/AuthContext';
 import {useFloors} from "@/hooks/floors/useFloor.tsx";
@@ -130,6 +131,9 @@ export const FloorPlan: React.FC = () => {
         );
     };
 
+    const [selectedFloor, setSelectedFloor] = useState('1');
+    const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+
     if (errorFloor || errorControls) {
         return (
             <div className="p-6">
@@ -147,8 +151,48 @@ export const FloorPlan: React.FC = () => {
         );
     }
 
-    const [selectedFloor, setSelectedFloor] = useState('1');
-    const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+    if (isLoading) {
+        return (
+            <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+                {/* Header Skeleton */}
+                <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                        <Skeleton className="h-8 w-32" />
+                        <Skeleton className="h-4 w-64" />
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <Skeleton className="h-4 w-4" />
+                        <Skeleton className="h-10 w-48" />
+                    </div>
+                </div>
+
+                {/* Grid Layout Skeleton */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+                    {/* Floor Map Skeleton */}
+                    <div className="lg:col-span-2">
+                        <Card>
+                            <CardHeader>
+                                <Skeleton className="h-6 w-24" />
+                            </CardHeader>
+                            <CardContent>
+                                <Skeleton className="h-64 lg:h-96 w-full rounded-lg" />
+                            </CardContent>
+                        </Card>
+                    </div>
+
+                    {/* Room Controls Skeleton */}
+                    <div className="space-y-4">
+                        <Card>
+                            <CardContent className="p-8 space-y-4">
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-3/4" />
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
 
     const handleAddDevice = () => alert('Admin: Add new device');
