@@ -5,7 +5,7 @@ import {Badge} from '@/components/ui/badge';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Input} from '@/components/ui/input';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
-import {DoorOpen, Lightbulb, Music, Settings, Thermometer, Trash2, Wifi, WifiOff} from 'lucide-react';
+import {DoorOpen, Lightbulb, Music, Settings, Thermometer, Trash2} from 'lucide-react';
 import {useControls, useDeleteControl, useUpdateControl} from '@/hooks/controls/useControls.tsx';
 import {useRooms} from '@/hooks/rooms/useRoom.tsx';
 import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
@@ -179,7 +179,6 @@ export const DevicesManagement: React.FC = () => {
                     {visibleControls.map(control => {
                         const DeviceIcon = getDeviceIcon(control.type);
                         const isActive = getControlStatus(control);
-                        const isOnline = Boolean(control.upcCode && control.upcCode.length > 0);
                         const roomName = roomMap[control.room] ?? `Ruimte ${control.room}`;
 
                         return (
@@ -198,8 +197,6 @@ export const DevicesManagement: React.FC = () => {
                                         <div className="flex flex-col items-end gap-1">
                                             <Badge
                                                 className={getDeviceTypeColor(control.type)}>{getDeviceTypeLabel(control.type)}</Badge>
-                                            {isOnline ? <Wifi className="w-4 h-4 text-green-600"/> :
-                                                <WifiOff className="w-4 h-4 text-red-600"/>}
                                         </div>
                                     </div>
                                 </CardHeader>
@@ -209,16 +206,10 @@ export const DevicesManagement: React.FC = () => {
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-muted-foreground">Status</span>
                                             <div className="flex items-center gap-2">
-                                                <Badge
-                                                    variant={isOnline ? 'default' : 'destructive'}>{isOnline ? 'Online' : 'Offline'}</Badge>
+
                                                 <Badge
                                                     variant={isActive ? 'default' : 'secondary'}>{isActive ? 'Actief' : 'Inactief'}</Badge>
                                             </div>
-                                        </div>
-
-                                        <div className="flex justify-between items-center">
-                                            <span className="text-sm text-muted-foreground">Laatst gezien</span>
-                                            <span className="text-sm">—</span>
                                         </div>
 
                                         <div className="flex gap-2 pt-2">

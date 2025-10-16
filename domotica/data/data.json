@@ -117,8 +117,8 @@
         "brightness": 100
       },
       "value": {
-        "on_off": true,
-        "brightness": 41
+        "on_off": false,
+        "brightness": 50
       },
       "room": 1,
       "x": 10,
@@ -186,7 +186,7 @@
         "locked": true
       },
       "value": {
-        "locked": true
+        "locked": false
       },
       "room": 3,
       "x": 35,
