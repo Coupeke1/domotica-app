@@ -19,10 +19,8 @@ import {
     computeDoorlockOffset,
     getDefaultValuesForType,
     getDeviceIcon,
-    isOnWall,
     mapFormValuesToControlValue,
     setAllHeatings,
-    snapDoorToWall,
     toggleAllLightsInRoom
 } from "@/components/controls/controlUtils.tsx";
 
@@ -142,24 +140,12 @@ export const FloorPlan: React.FC = () => {
         }
     };
 
-    const handlePlaceDoor = (e: React.MouseEvent, room: any) => {
+    const handleDoubleClick = (e: React.MouseEvent, room: any) => {
         const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
         const clickX = ((e.clientX - rect.left) / rect.width) * 100;
         const clickY = ((e.clientY - rect.top) / rect.height) * 100;
 
-        if (!isOnWall(clickX, clickY)) {
-            toast.error('Deur moet op een muur geplaatst worden. Klik dicht bij de rand van de kamer.');
-            return;
-        }
-
-        const existingLock = controls.find(c => c.room === room.id && c.type === 'doorlock');
-        if (existingLock) {
-            toast.error('Er is al een deurslot in deze kamer.');
-            return;
-        }
-
-        const snapped = snapDoorToWall(clickX, clickY);
-        setTempCreatePos({x: snapped.x, y: snapped.y, room: room.id});
+        setTempCreatePos({x: clampIntPercent(clickX), y: clampIntPercent(clickY), room: room.id});
         openControlCreate();
     };
 
@@ -252,7 +238,7 @@ export const FloorPlan: React.FC = () => {
                                                 height: `${room.height}%`
                                             }}
                                             onClick={(e) => handleRoomClick(e, room)}
-                                            onDoubleClick={(e) => handlePlaceDoor(e, room)}
+                                            onDoubleClick={(e) => handleDoubleClick(e, room)}
                                         >
                                             <div className="relative w-full h-full">
                                                 <div className="absolute top-1 left-1 z-10 pointer-events-none">
@@ -293,7 +279,6 @@ export const FloorPlan: React.FC = () => {
                                                                     openControlEdit?.(control);
                                                                 }}
                                                             >
-                                                                {/* visible badge behind icon so it's always readable */}
                                                                 <div
                                                                     className="w-6 h-6 flex items-center justify-center rounded-full bg-white/90 shadow-sm">
                                                                     <Icon

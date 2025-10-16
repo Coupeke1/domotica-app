@@ -5,16 +5,15 @@ import {Badge} from '@/components/ui/badge';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Input} from '@/components/ui/input';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
-import {DoorOpen, Lightbulb, Music, Plus, Settings, Thermometer, Trash2, Wifi, WifiOff} from 'lucide-react';
-import {useControls, useCreateControl, useDeleteControl, useUpdateControl} from '@/hooks/controls/useControls.tsx';
+import {DoorOpen, Lightbulb, Music, Settings, Thermometer, Trash2, Wifi, WifiOff} from 'lucide-react';
+import {useControls, useDeleteControl, useUpdateControl} from '@/hooks/controls/useControls.tsx';
 import {useRooms} from '@/hooks/rooms/useRoom.tsx';
 import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
 import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
-import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
+import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 import {confirmDelete} from '@/components/ConfirmDelete';
 import type {AudioControl, Control, DoorLockControl, LightControl, TemperatureControl} from '@/types';
-import {toast} from 'sonner';
-import {ensureUniquePerRoom, mapFormValuesToControlValue} from '@/components/controls/controlUtils.tsx';
+import {mapFormValuesToControlValue} from '@/components/controls/controlUtils.tsx';
 
 const getDeviceIcon = (type: Control['type']) => {
     switch (type) {
@@ -71,18 +70,14 @@ const getControlStatus = (control: Control): boolean => {
 
 export const DevicesManagement: React.FC = () => {
     const {data: controls = [], isLoading, error} = useControls();
-    const createControl = useCreateControl();
     const updateControl = useUpdateControl();
     const deleteControl = useDeleteControl();
     const {data: rooms = []} = useRooms();
 
     const {
-        isCreateOpen: isControlCreateOpen,
         isEditOpen: isControlEditOpen,
         editingControl,
-        openCreate: openControlCreate,
         openEdit: openControlEdit,
-        closeCreate: closeControlCreate,
         closeEdit: closeControlEdit,
     } = useControlFormStore();
 
@@ -104,26 +99,6 @@ export const DevicesManagement: React.FC = () => {
 
         });
     }, [controls, search, typeFilter, roomFilter]);
-
-    const handleCreateControl = (data: ControlFormValues) => {
-        const room = data.room;
-        if (ensureUniquePerRoom(controls, data.type, room)) {
-            toast.error(data.type === 'heating' ? 'Er is al een verwarming in deze kamer.' : 'Er is al audio in deze kamer.');
-            return;
-        }
-        const {defaultValue, value} = mapFormValuesToControlValue(data);
-        createControl.mutate({
-            name: data.name,
-            type: data.type,
-            upcCode: data.upcCode,
-            defaultValue,
-            value,
-            room: data.room,
-            x: data.x ?? 50,
-            y: data.y ?? 50,
-            description: data.description,
-        }, {onSuccess: () => closeControlCreate?.()});
-    };
 
     const handleUpdateControl = (data: ControlFormValues) => {
         if (!editingControl) return;
@@ -164,16 +139,6 @@ export const DevicesManagement: React.FC = () => {
                     <h2>Apparaten beheren</h2>
                     <p className="text-muted-foreground">Beheer van alle domotica apparaten</p>
                 </div>
-
-                <Dialog open={Boolean(isControlCreateOpen)}
-                        onOpenChange={(v) => (v ? openControlCreate() : closeControlCreate())}>
-                    <DialogTrigger asChild>
-                        <Button>
-                            <Plus className="w-4 h-4 mr-2"/>
-                            Nieuw apparaat
-                        </Button>
-                    </DialogTrigger>
-                </Dialog>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -281,19 +246,8 @@ export const DevicesManagement: React.FC = () => {
                 <div className="text-center py-12">
                     <Settings className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
                     <h3>Geen apparaten gevonden</h3>
-                    <p className="text-muted-foreground mb-4">Voeg uw eerste apparaat toe om te beginnen.</p>
-                    <Button onClick={() => openControlCreate()}>
-                        <Plus className="w-4 h-4 mr-2"/> Eerste apparaat toevoegen
-                    </Button>
                 </div>
             )}
-
-            <Dialog open={Boolean(isControlCreateOpen)} onOpenChange={(v) => !v && closeControlCreate?.()}>
-                <DialogContent>
-                    <DialogHeader><DialogTitle>Nieuw apparaat toevoegen</DialogTitle></DialogHeader>
-                    <ControlFormDialog onSubmit={handleCreateControl} isLoading={createControl.isPending}/>
-                </DialogContent>
-            </Dialog>
 
             <Dialog open={Boolean(isControlEditOpen)} onOpenChange={(v) => !v && closeControlEdit?.()}>
                 <DialogContent>
