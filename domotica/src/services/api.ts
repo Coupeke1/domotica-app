@@ -79,9 +79,11 @@ class ApiService {
     async createRoom(room: Omit<Room, 'id'>): Promise<Room> {
         return this.post<Room>(API_ENDPOINTS.ROOMS, room);
     }
+
     async updateRoom(id: number, room: Partial<Room>): Promise<Room> {
         return this.put<Room>(API_ENDPOINTS.ROOM_BY_ID(id), room);
     }
+
     async deleteRoom(id: number): Promise<void> {
         return this.delete(API_ENDPOINTS.ROOM_BY_ID(id));
     }
@@ -100,7 +102,15 @@ class ApiService {
     }
 
     async updateControlValue(id: number, value: ControlValue): Promise<Control> {
-        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), {waarde: value});
+        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), {value: value});
+    }
+
+    updateControl(id: number, Control: Omit<Partial<Control> & { id: number }, "id">) {
+        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), Control);
+    }
+
+    deleteControl(id: number) {
+        return this.delete(API_ENDPOINTS.CONTROL_BY_ID(id));
     }
 
     // Playlist API
@@ -171,27 +181,27 @@ class ApiService {
         const controls = await this.getControls();
 
         const activeDevices = controls.filter(control => {
-            if (control.type === 'licht') {
-                return (control.waarde as any).on_off;
+            if (control.type === 'light') {
+                return (control.value as any).on_off;
             }
             if (control.type === 'audio') {
-                return (control.waarde as any).volume > 0;
+                return (control.value as any).volume > 0;
             }
             return true;
         }).length;
 
-        const temperatureControls = controls.filter(c => c.type === 'verwarming');
+        const temperatureControls = controls.filter(c => c.type === 'heating');
         const averageTemperature = temperatureControls.length > 0
             ? temperatureControls.reduce((sum, control) =>
-            sum + (control.waarde as any).temperatuur, 0) / temperatureControls.length
+            sum + (control.value as any).temperatuur, 0) / temperatureControls.length
             : 20;
 
         const lightsOn = controls.filter(control =>
-            control.type === 'licht' && (control.waarde as any).on_off
+            control.type === 'light' && (control.value as any).on_off
         ).length;
 
         const doorsOpen = controls.filter(control =>
-            control.type === 'deurslot' && !(control.waarde as any).locked
+            control.type === 'doorlock' && !(control.value as any).locked
         ).length;
 
         return {

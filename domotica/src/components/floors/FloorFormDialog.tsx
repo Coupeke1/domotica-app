@@ -7,7 +7,7 @@ import React from "react";
 export interface FloorFormValues {
     name: string;
     width: number;
-    heigth: number;
+    height: number;
     x: number;
     y: number;
     description: string;
@@ -26,7 +26,7 @@ export function FloorFormDialog({
         defaultValues: initialData || {
             name: "",
             width: 800,
-            heigth: 600,
+            height: 600,
             x: 0,
             y: 0,
             description: "",
@@ -57,7 +57,7 @@ export function FloorFormDialog({
                 </div>
                 <div className="grid w-full max-w-sm items-center gap-1">
                     <Label htmlFor="hoogte" className='mt-1'>Hoogte</Label>
-                    <Input type="number" id="hoogte" {...register("heigth", {valueAsNumber: true})} />
+                    <Input type="number" id="hoogte" {...register("height", {valueAsNumber: true})} />
                 </div>
             </div>
 

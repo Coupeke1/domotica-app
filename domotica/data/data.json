@@ -55,10 +55,10 @@
       "id": 1,
       "name": "Living Room",
       "floor": 1,
-      "width": 400,
-      "height": 300,
-      "x": 50,
-      "y": 50,
+      "width": 45,
+      "height": 35,
+      "x": 20,
+      "y": 20,
       "description": "Large living room with seating area and TV",
       "type": "living"
     },
@@ -66,10 +66,10 @@
       "id": 2,
       "name": "Kitchen",
       "floor": 1,
-      "width": 250,
-      "height": 200,
-      "x": 500,
-      "y": 50,
+      "width": 30,
+      "height": 35,
+      "x": 65,
+      "y": 20,
       "description": "Modern kitchen with cooking island",
       "type": "kitchen"
     },
@@ -77,39 +77,38 @@
       "id": 3,
       "name": "Hallway",
       "floor": 1,
-      "width": 700,
-      "height": 100,
-      "x": 50,
-      "y": 400,
+      "width": 75,
+      "height": 10,
+      "x": 20,
+      "y": 55,
       "description": "Central hallway giving access to all rooms",
       "type": "other"
     },
     {
       "id": 4,
       "name": "Bedroom 1",
-      "floor": 2,
-      "width": 300,
-      "height": 250,
-      "x": 50,
-      "y": 50,
+      "floor": 1,
+      "width": 20,
+      "height": 30,
+      "x": 20,
+      "y": 65,
       "description": "Master bedroom with walk-in closet",
       "type": "bedroom"
     },
     {
       "id": 5,
-      "name": "Bedroom 2",
+      "name": "Storage",
       "floor": 2,
-      "width": 250,
-      "height": 200,
-      "x": 400,
-      "y": 50,
+      "width": 20,
+      "height": 30,
+      "x": 20,
+      "y": 65,
       "description": "Children’s room with play area",
       "type": "bedroom"
     }
   ],
   "controls": [
     {
-      "id": 1,
       "name": "Ceiling Lamp",
       "type": "light",
       "upcCode": "1234567890123",
@@ -119,15 +118,15 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 80
+        "brightness": 41
       },
       "room": 1,
-      "x": 200,
-      "y": 150,
-      "description": "Philips Hue ceiling lamp"
+      "x": 10,
+      "y": 20,
+      "description": "Philips Hue ceiling lamp",
+      "id": 1
     },
     {
-      "id": 2,
       "name": "Reading Lamp",
       "type": "light",
       "upcCode": "1234567890124",
@@ -136,16 +135,16 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
+        "on_off": true,
         "brightness": 60
       },
       "room": 1,
-      "x": 350,
-      "y": 250,
-      "description": "Standing reading lamp near armchair"
+      "x": 35,
+      "y": 25,
+      "description": "Standing reading lamp near armchair",
+      "id": 2
     },
     {
-      "id": 3,
       "name": "Thermostat",
       "type": "heating",
       "upcCode": "1234567890125",
@@ -153,15 +152,15 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 21
+        "temperature": 20
       },
       "room": 1,
-      "x": 50,
-      "y": 50,
-      "description": "Nest thermostat"
+      "x": 10,
+      "y": 90,
+      "description": "Nest thermostat",
+      "id": 3
     },
     {
-      "id": 4,
       "name": "Speakers",
       "type": "audio",
       "upcCode": "1234567890126",
@@ -170,29 +169,30 @@
         "playlist": "classic"
       },
       "value": {
-        "volume": 8,
+        "volume": 50,
         "playlist": "jazz"
       },
       "room": 1,
-      "x": 300,
+      "x": 22,
       "y": 50,
-      "description": "Sonos surround system"
+      "description": "Sonos surround system",
+      "id": 4
     },
     {
-      "id": 5,
       "name": "Front Door",
-      "type": "door_lock",
+      "type": "doorlock",
       "upcCode": "1234567890127",
       "defaultValue": {
         "locked": true
       },
       "value": {
-        "locked": false
+        "locked": true
       },
       "room": 3,
-      "x": 350,
+      "x": 35,
       "y": 0,
-      "description": "Smart lock Yale"
+      "description": "Smart lock Yale",
+      "id": 5
     },
     {
       "id": 6,
@@ -208,12 +208,11 @@
         "brightness": 90
       },
       "room": 2,
-      "x": 125,
-      "y": 100,
+      "x": 60,
+      "y": 50,
       "description": "LED strips under kitchen cabinets"
     },
     {
-      "id": 7,
       "name": "Bedroom Thermostat",
       "type": "heating",
       "upcCode": "1234567890129",
@@ -221,12 +220,31 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 18
+        "temperature": 20
       },
       "room": 4,
-      "x": 250,
+      "x": 20,
       "y": 50,
-      "description": "Smart bedroom thermostat"
+      "description": "Smart bedroom thermostat",
+      "id": 7
+    },
+    {
+      "name": "Ceiling Lamp",
+      "type": "light",
+      "upcCode": "1234567890124",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 55
+      },
+      "room": 2,
+      "x": 10,
+      "y": 10,
+      "description": "",
+      "id": 8
     }
   ],
   "playlists": [

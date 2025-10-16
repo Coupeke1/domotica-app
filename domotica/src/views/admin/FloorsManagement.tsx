@@ -24,7 +24,7 @@ export const FloorsManagement: React.FC = () => {
             {
                 name: data.name,
                 width: data.width,
-                height: data.heigth,
+                height: data.height,
                 x: data.x,
                 y: data.y,
                 description: data.description,
@@ -40,7 +40,7 @@ export const FloorsManagement: React.FC = () => {
                 id: editingFloor.id,
                 name: data.name,
                 width: data.width,
-                height: data.heigth,
+                height: data.height,
                 x: data.x,
                 y: data.y,
                 description: data.description,
@@ -157,7 +157,7 @@ export const FloorsManagement: React.FC = () => {
                                         ? {
                                             name: editingFloor.name,
                                             width: editingFloor.width,
-                                            heigth: editingFloor.height,
+                                            height: editingFloor.height,
                                             x: editingFloor.x,
                                             y: editingFloor.y,
                                             description: editingFloor.description || '',
