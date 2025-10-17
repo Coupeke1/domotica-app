@@ -117,8 +117,8 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
-        "brightness": 50
+        "on_off": true,
+        "brightness": 61
       },
       "room": 1,
       "x": 10,
@@ -245,6 +245,40 @@
       "y": 10,
       "description": "",
       "id": 8
+    },
+    {
+      "name": "dfgdsfgdfrdrhdtrhe",
+      "type": "doorlock",
+      "upcCode": "1234567890123",
+      "defaultValue": {
+        "locked": false
+      },
+      "value": {
+        "locked": false
+      },
+      "room": 2,
+      "x": 26,
+      "y": 100,
+      "description": "",
+      "id": 9
+    },
+    {
+      "name": "Ceiling Lamp",
+      "type": "light",
+      "upcCode": "1234567890127",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 0
+      },
+      "room": 1,
+      "x": 81,
+      "y": 40,
+      "description": "",
+      "id": 10
     }
   ],
   "playlists": [
