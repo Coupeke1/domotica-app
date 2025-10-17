@@ -80,7 +80,6 @@ export function SceneFormDialog({
             reset(defaultValues);
             replace([]);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initialData]);
 
     const watchedControls = watch("controls") ?? [];
@@ -183,7 +182,6 @@ export function SceneFormDialog({
     };
 
     const submit: SubmitHandler<SceneFormValues> = (data) => {
-        // basic client-side validation
         if (!data.name || data.name.trim().length === 0) {
             return;
         }
@@ -236,8 +234,7 @@ export function SceneFormDialog({
                                                     const newId = Number(v);
                                                     const newCtrl = controls.find((c) => c.id === newId);
                                                     onChange(newId);
-                                                    // set default value for changed control
-                                                    setValue(
+                                                     setValue(
                                                         `controls.${idx}.value`,
                                                         newCtrl ? (newCtrl.defaultValue as ControlValue) : ({} as ControlValue),
                                                         { shouldDirty: true, shouldTouch: true }
