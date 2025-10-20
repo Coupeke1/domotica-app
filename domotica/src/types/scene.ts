@@ -1,30 +1,27 @@
-import type { ControlValue } from './control';
-
+import type { Control, ControlValue, Room } from "@/types";
 
 export interface SceneControl {
-  controlId: number;
-  waarde: ControlValue;
+    controlId: number;
+    value: ControlValue;
 }
 
-export interface Scene {
-  id: number;
-  naam: string;
-  controls: SceneControl[];
-  image?: string | null;
-  omschrijving?: string;
-  owner: string;
+export interface BaseScene {
+    id?: number;
+    name: string;
+    controls: SceneControl[];
+    image?: string | null;
+    description?: string | null;
+    owner?: string | null;
+
+    rooms?: Array<Room | number | string>;
+
+    devices?: number | Control[];
+
+    isGlobal?: boolean;
+    active?: boolean;
 }
 
-export interface UserScene extends Scene {
-  userId: number;
-}
-
-export interface GlobalScene extends Scene {}
-
-export interface TimeSlot {
-  id: number;
-  sceneId: number;
-  startTime: string;
-  endTime: string;
-  omschrijving?: string;
+export type GlobalScene = BaseScene;
+export interface UserScene extends BaseScene {
+    userId: number;
 }

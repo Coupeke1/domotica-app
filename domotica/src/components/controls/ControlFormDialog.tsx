@@ -252,9 +252,9 @@ export function ControlFormDialog({
 
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="upcCode">UPC Code</Label>
-                <Input id="upcCode" {...register("upcCode")} />
+                <Input id="upcCode" {...register("upcCode", { required: "UPC Code is verplicht"})} />
             </div>
-
+²
             <div className="grid grid-cols-3 gap-2">
                 <div className="grid items-center gap-1">
                     <Label htmlFor="room">Kamer ID</Label>
