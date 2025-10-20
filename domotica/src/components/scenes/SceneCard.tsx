@@ -2,8 +2,8 @@ import React from "react";
 import {Card, CardContent} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
 import {Badge} from "@/components/ui/badge";
-import {Edit2, Trash2, Zap} from "lucide-react";
-import type {UserScene, GlobalScene} from "@/types";
+import {Edit2, Trash2, Users, Zap} from "lucide-react";
+import type {GlobalScene, UserScene} from "@/types";
 
 interface SceneCardProps {
     scene: UserScene | GlobalScene;
@@ -30,7 +30,11 @@ const SceneCard: React.FC<SceneCardProps> = ({
                                              }) => {
     const isGlobal = (scene as any).isGlobal || (scene as any).owner === "System";
     const isOwner = !isGlobal && (scene as any).owner === currentUserName;
-    const canEdit = isAdmin || isOwner;
+
+    // Permissions:
+    const canActivateDeactivate = true; // Everyone can activate/deactivate
+    const canEdit = isGlobal ? isAdmin : (isAdmin || isOwner);
+    const canDelete = isGlobal ? isAdmin : (isAdmin || isOwner);
 
     const getDeviceCount = (): number => {
         if (typeof scene.devices === "number") return scene.devices;
@@ -51,11 +55,19 @@ const SceneCard: React.FC<SceneCardProps> = ({
             <CardContent className="p-4">
                 <div className="flex items-start justify-between mb-2">
                     <h3 className="font-semibold text-lg">{scene.name}</h3>
-                    {isGlobal && (
-                        <Badge variant="secondary" className="ml-2">
-                            Globaal
-                        </Badge>
-                    )}
+                    <div className="flex gap-1">
+                        {isGlobal && (
+                            <Badge variant="secondary" className="flex items-center gap-1">
+                                <Users className="w-3 h-3"/>
+                                Globaal
+                            </Badge>
+                        )}
+                        {!isGlobal && (
+                            <Badge variant="outline">
+                                Persoonlijk
+                            </Badge>
+                        )}
+                    </div>
                 </div>
 
                 {scene.description && (
@@ -65,6 +77,9 @@ const SceneCard: React.FC<SceneCardProps> = ({
                 <div className="flex items-center text-sm text-muted-foreground mb-4">
                     <Zap className="w-4 h-4 mr-1"/>
                     <span>{getDeviceCount()} apparaat{getDeviceCount() !== 1 ? 'en' : ''}</span>
+                    {!isGlobal && (
+                        <span className="ml-4">Eigenaar: {(scene as any).owner}</span>
+                    )}
                 </div>
 
                 <div className="flex gap-2">
@@ -74,7 +89,7 @@ const SceneCard: React.FC<SceneCardProps> = ({
                             size="sm"
                             className="flex-1"
                             onClick={() => onDeactivate(Number(scene.id), isGlobal)}
-                            disabled={deactivating}
+                            disabled={deactivating || !canActivateDeactivate}
                         >
                             {deactivating ? "Bezig..." : "Deactiveren"}
                         </Button>
@@ -83,29 +98,30 @@ const SceneCard: React.FC<SceneCardProps> = ({
                             size="sm"
                             className="flex-1"
                             onClick={() => onActivate(Number(scene.id), isGlobal)}
-                            disabled={activating}
+                            disabled={activating || !canActivateDeactivate}
                         >
                             {activating ? "Bezig..." : "Activeren"}
                         </Button>
                     )}
 
                     {canEdit && (
-                        <>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => onEdit(scene)}
-                            >
-                                <Edit2 className="w-4 h-4"/>
-                            </Button>
-                            <Button
-                                variant="destructive"
-                                size="sm"
-                                onClick={() => onDelete(Number(scene.id), isGlobal)}
-                            >
-                                <Trash2 className="w-4 h-4"/>
-                            </Button>
-                        </>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => onEdit(scene)}
+                        >
+                            <Edit2 className="w-4 h-4"/>
+                        </Button>
+                    )}
+
+                    {canDelete && (
+                        <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => onDelete(Number(scene.id), isGlobal)}
+                        >
+                            <Trash2 className="w-4 h-4"/>
+                        </Button>
                     )}
                 </div>
             </CardContent>

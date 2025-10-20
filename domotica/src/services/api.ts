@@ -179,11 +179,11 @@ class ApiService {
 
         const deactivationPromises = [
             ...userScenes
-                .filter(scene => scene.active && scene.id !== undefined)
-                .map(scene => this.updateUserScene(scene.id!, {...scene, active: false})),
+                .filter(s => s.active && s.id !== undefined)
+                .map(s => this.updateUserScene(s.id!, {...s, active: false})),
             ...globalScenes
-                .filter(scene => scene.active && scene.id !== undefined)
-                .map(scene => this.updateGlobalScene(scene.id!, {...scene, active: false}))
+                .filter(s => s.active && s.id !== undefined)
+                .map(s => this.updateGlobalScene(s.id!, {...s, active: false}))
         ];
 
         await Promise.all(deactivationPromises);

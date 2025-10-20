@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from "react";
 import {Card, CardContent} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
-import {Dialog, DialogContent, DialogHeader, DialogTitle} from "@/components/ui/dialog";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
 import {useAuth} from "@/contexts/AuthContext";
 import {Palette, Plus, Settings} from "lucide-react";
 import SceneCard from "@/components/scenes/SceneCard";
@@ -27,7 +27,7 @@ export const Scenes: React.FC = () => {
         data: userScenes = [],
         isLoading: isLoadingUserScenes,
         error: errorUserScenes,
-    } = useUserScenes(user?.id);
+    } = useUserScenes(isAdmin ? undefined : user?.id);
 
     const {
         data: globalScenes = [],
@@ -56,8 +56,8 @@ export const Scenes: React.FC = () => {
     const [deactivatingSceneId, setDeactivatingSceneId] = useState<number | null>(null);
 
     const allScenes = useMemo(
-        () => [...userScenes, ...(isAdmin ? globalScenes : [])] as Array<UserScene | GlobalScene>,
-        [userScenes, globalScenes, isAdmin]
+        () => [...userScenes, ...globalScenes] as Array<UserScene | GlobalScene>,
+        [userScenes, globalScenes]
     );
 
     const getDeviceCount = (scene: BaseScene): number => {
@@ -150,7 +150,7 @@ export const Scenes: React.FC = () => {
         );
     }
 
-    if (isLoadingUserScenes || (isAdmin && isLoadingGlobalScenes)) {
+    if (isLoadingUserScenes || isLoadingGlobalScenes) {
         return (
             <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
                 <div className="h-8 w-32 bg-gray-200 rounded animate-pulse"/>
@@ -160,6 +160,13 @@ export const Scenes: React.FC = () => {
     }
 
     const activeScene = allScenes.find((s) => !!s.active);
+
+    const displayUserScenes = isAdmin
+        ? userScenes
+        : userScenes.filter(scene => (scene as any).userId === user?.id);
+
+    const hasUserScenes = displayUserScenes.length > 0;
+    const hasGlobalScenes = globalScenes.length > 0;
 
     return (
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
@@ -202,31 +209,35 @@ export const Scenes: React.FC = () => {
                 </Card>
             )}
 
-            <div>
-                <h3 className="mb-4">Mijn scènes</h3>
-                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-                    {userScenes.map((scene, i) => (
-                        <SceneCard
-                            key={scene.id ?? `user-${i}`}
-                            scene={scene}
-                            currentUserName={user?.username}
-                            isAdmin={isAdmin}
-                            activating={activatingSceneId === Number(scene.id ?? -1)}
-                            deactivating={deactivatingSceneId === Number(scene.id ?? -1)}
-                            onEdit={(s) => openEdit(s)}
-                            onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
-                            onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
-                            onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
-                        />
-                    ))}
+            {hasUserScenes && (
+                <div>
+                    <h3 className="mb-4">
+                        {isAdmin ? "Alle persoonlijke scènes" : "Mijn scènes"}
+                    </h3>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                        {displayUserScenes.map((scene, i) => (
+                            <SceneCard
+                                key={scene.id ?? `user-${i}`}
+                                scene={scene}
+                                currentUserName={user?.username}
+                                isAdmin={isAdmin}
+                                activating={activatingSceneId === Number(scene.id ?? -1)}
+                                deactivating={deactivatingSceneId === Number(scene.id ?? -1)}
+                                onEdit={(s) => openEdit(s)}
+                                onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
+                                onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
+                                onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
+                            />
+                        ))}
+                    </div>
                 </div>
-            </div>
+            )}
 
-            {isAdmin && globalScenes.length > 0 && (
+            {hasGlobalScenes && (
                 <div>
                     <h3 className="mb-4 flex items-center gap-2">
                         <Settings className="w-4 h-4"/>
-                        Globale scènes
+                        Globale scènes (voor iedereen)
                     </h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
                         {globalScenes.map((scene, i) => (
@@ -265,9 +276,12 @@ export const Scenes: React.FC = () => {
             )}
 
             <Dialog open={isCreateOpen} onOpenChange={(open) => !open && closeCreate()}>
-                <DialogContent className="max-w-2xl">
+                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle>Nieuwe scène maken</DialogTitle>
+                        <DialogDescription>
+                            Maak een nieuwe scène aan om meerdere apparaten tegelijk te bedienen.
+                        </DialogDescription>
                     </DialogHeader>
 
                     <SceneFormDialog
@@ -279,9 +293,12 @@ export const Scenes: React.FC = () => {
             </Dialog>
 
             <Dialog open={isEditOpen} onOpenChange={(open) => !open && closeEdit()}>
-                <DialogContent className="max-w-2xl">
+                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle>Scène bewerken</DialogTitle>
+                        <DialogDescription>
+                            Pas de instellingen van deze scène aan.
+                        </DialogDescription>
                     </DialogHeader>
 
                     <SceneFormDialog

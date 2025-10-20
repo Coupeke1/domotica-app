@@ -8,7 +8,9 @@ export const useUserScenes = (userId?: number) => {
     return useQuery({
         queryKey: userId ? QUERY_KEYS.USER_SCENES(userId) : QUERY_KEYS.USER_SCENES_ALL,
         queryFn: () => apiService.getUserScenes(),
-        select: (all: UserScene[]) => (userId ? all.filter(s => (s as any).userId === userId) : all),
+        select: (all: UserScene[]) => {
+            return userId ? all.filter(s => (s as any).userId === userId) : all;
+        },
     });
 };
 
@@ -84,7 +86,7 @@ export const useDeleteScene = () => {
                 return apiService.deleteUserScene(id);
             }
         },
-        onSuccess: () => {
+            onSuccess: () => {
             void qc.invalidateQueries({queryKey: QUERY_KEYS.USER_SCENES_ALL});
             void qc.invalidateQueries({queryKey: QUERY_KEYS.GLOBAL_SCENES});
             toast.success("Scène succesvol verwijderd");

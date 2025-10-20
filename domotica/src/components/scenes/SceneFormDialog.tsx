@@ -4,9 +4,10 @@ import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {Checkbox} from "@/components/ui/checkbox";
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {useControls} from "@/hooks/controls/useControls.tsx";
-import type {ControlValue, GlobalScene, UserScene,} from "@/types";
+import type {ControlValue, GlobalScene, UserScene} from "@/types";
+import {Switch} from "@/components/ui/switch.tsx";
 
 export interface SceneControlForm {
     controlId: number;
@@ -101,26 +102,29 @@ export function SceneFormDialog({
         value: ControlValue;
         onChange: (val: ControlValue) => void;
     }> = React.memo(({controlId, value, onChange}) => {
-        const ctrl = useMemo(() => controls.find((c) => c.id === controlId) ?? null, [controls, controlId]);
+        const ctrl = useMemo(() => controls.find((c) => c.id === controlId) ?? null, [controlId]);
 
         if (!ctrl) return <div className="text-sm text-muted-foreground">Selecteer een apparaat</div>;
 
-        // Use the value directly without transformation
         const [local, setLocal] = useState<any>(value || {});
+        const debounceRef = useRef<number | null>(null);
 
         useEffect(() => {
             setLocal(value || {});
         }, [value, controlId]);
 
-        const debounceRef = useRef<number | null>(null);
-
         const pushChange = (nextObj: any) => {
             if (debounceRef.current) window.clearTimeout(debounceRef.current);
             debounceRef.current = window.setTimeout(() => {
-                // Send the value directly without transformation
                 onChange(nextObj as ControlValue);
                 debounceRef.current = null;
             }, 250);
+        };
+
+        const pushImmediate = (nextObj: any) => {
+            if (debounceRef.current) window.clearTimeout(debounceRef.current);
+            debounceRef.current = null;
+            onChange(nextObj as ControlValue);
         };
 
         const setAndPush = (patch: any) => {
@@ -131,34 +135,30 @@ export function SceneFormDialog({
             });
         };
 
-        const pushImmediate = (nextObj: any) => {
-            if (debounceRef.current) window.clearTimeout(debounceRef.current);
-            debounceRef.current = null;
-            onChange(nextObj as ControlValue);
-        };
-
         if (ctrl.type === "light") {
             return (
-                <div className="grid grid-cols-2 gap-2 mt-2">
-                    <div className="flex items-center gap-2">
-                        <Checkbox
-                            checked={!!local.on_off}
-                            onCheckedChange={(v: any) => {
-                                const next = {...local, on_off: !!v};
-                                setLocal(next);
-                                pushImmediate(next);
-                            }}
-                        />
-                        <Label>Aan</Label>
-                    </div>
-                    <div>
-                        <Label>Brightness</Label>
+                <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-1 text-sm">
+                        <Label className="font-medium">Helderheid (%)</Label>
                         <Input
                             type="number"
                             value={String(local.brightness ?? 100)}
-                            onChange={(e) => setAndPush({brightness: Number(e.target.value)})}
+                            onChange={(e) => setLocal((p: any) => ({...p, brightness: Number(e.target.value)}))}
+                            onBlur={() => pushChange(local)}
                             min={0}
                             max={100}
+                            className="w-24"
+                        />
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Label className="text-sm">Ingeschakeld</Label>
+                        <Switch
+                            checked={!!local.on_off}
+                            onCheckedChange={(v: boolean) => {
+                                const next = {...local, on_off: v};
+                                setLocal(next);
+                                pushImmediate(next);
+                            }}
                         />
                     </div>
                 </div>
@@ -167,35 +167,45 @@ export function SceneFormDialog({
 
         if (ctrl.type === "heating") {
             return (
-                <div className="mt-2">
-                    <Label>Temperatuur (°C)</Label>
+                <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Temperatuur (°C)</Label>
                     <Input
                         type="number"
                         value={String(local.temperature ?? 20)}
-                        onChange={(e) => setAndPush({temperature: Number(e.target.value)})}
+                        onChange={(e) => setLocal((p: any) => ({...p, temperature: Number(e.target.value)}))}
+                        onBlur={() => pushChange(local)}
+                        min={5}
+                        max={30}
+                        step={0.5}
+                        className="w-24"
                     />
                 </div>
             );
         }
 
+        //TODO echte sounds en playlisten ophalen
         if (ctrl.type === "audio") {
             return (
-                <div className="grid grid-cols-2 gap-2 mt-2">
-                    <div>
-                        <Label>Volume</Label>
+                <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                        <Label className="text-sm font-medium">Volume (%)</Label>
                         <Input
                             type="number"
-                            value={String(local.volume ?? 0)}
-                            onChange={(e) => setAndPush({volume: Number(e.target.value)})}
+                            value={String(local.volume ?? 50)}
+                            onChange={(e) => setLocal((p: any) => ({...p, volume: Number(e.target.value)}))}
+                            onBlur={() => pushChange(local)}
                             min={0}
                             max={100}
+                            className="w-24"
                         />
                     </div>
-                    <div>
-                        <Label>Playlist</Label>
+                    <div className="flex items-center justify-between">
+                        <Label className="text-sm font-medium">Playlist</Label>
                         <Input
                             value={local.playlist ?? ""}
                             onChange={(e) => setAndPush({playlist: e.target.value})}
+                            placeholder="Naam playlist"
+                            className="w-48"
                         />
                     </div>
                 </div>
@@ -204,23 +214,24 @@ export function SceneFormDialog({
 
         if (ctrl.type === "doorlock") {
             return (
-                <div className="mt-2 flex items-center gap-2">
-                    <Checkbox
+                <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Vergrendeld</Label>
+                    <Switch
                         checked={!!local.locked}
-                        onCheckedChange={(v: any) => {
-                            const next = {...local, locked: !!v};
+                        onCheckedChange={(v: boolean) => {
+                            const next = {...local, locked: v};
                             setLocal(next);
                             pushImmediate(next);
                         }}
                     />
-                    <Label>Locked</Label>
                 </div>
             );
         }
 
-        return null;
+        return <div className="text-sm text-muted-foreground">Geen instelbare waarden voor dit type.</div>;
     });
     ValueEditor.displayName = "ValueEditor";
+
 
     const submit: SubmitHandler<SceneFormValues> = (data) => {
         if (!data.name || data.name.trim().length === 0) return;
@@ -229,37 +240,51 @@ export function SceneFormDialog({
     };
 
     return (
-        <form onSubmit={handleSubmit(submit)} className="space-y-4">
-            <div className="grid w-full max-w-lg items-center gap-1">
-                <Label htmlFor="name">Naam *</Label>
+        <form onSubmit={handleSubmit(submit)} className="space-y-5">
+            <div className="grid w-full max-w-lg gap-1">
+                <Label htmlFor="name" className="text-sm font-medium">Naam *</Label>
                 <Input id="name" {...register("name", {required: "Naam is verplicht"})} />
-                {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
+                {errors.name && <p className="text-red-500 text-xs">{errors.name.message}</p>}
             </div>
 
-            <div className="grid w-full max-w-lg items-center gap-1">
-                <Label htmlFor="description">Omschrijving</Label>
-                <Input id="description" {...register("description")} />
+            <div className="grid w-full max-w-lg gap-1">
+                <Label htmlFor="description" className="text-sm font-medium">Omschrijving</Label>
+                <Input id="description" {...register("description")} placeholder="Optioneel"/>
             </div>
 
-            <div className="grid w-full max-w-lg items-center gap-1">
-                <Label htmlFor="image">Image (URL)</Label>
-                <Input id="image" {...register("image")} />
+            <div className="grid w-full max-w-lg gap-1">
+                <Label htmlFor="image" className="text-sm font-medium">Afbeelding (URL)</Label>
+                <Input id="image" {...register("image")} placeholder="https://..."/>
             </div>
 
-            <div>
-                <div className="flex items-center justify-between">
-                    <Label>Controls *</Label>
-                    <Button type="button" variant="ghost" onClick={addControl}>
-                        + Control toevoegen
+            <div className="flex items-center gap-2 pt-1">
+                <Controller
+                    control={control}
+                    name="isGlobal"
+                    render={({field: {value, onChange}}) => (
+                        <Checkbox checked={!!value} onCheckedChange={(v: any) => onChange(!!v)}/>
+                    )}
+                />
+                <Label className="text-sm">Globale scène</Label>
+            </div>
+
+            <div className="pt-3">
+                <div className="flex items-center justify-between mb-2">
+                    <Label className="text-sm font-medium">Apparaten *</Label>
+                    <Button type="button" variant="ghost" size="sm" onClick={addControl}>
+                        + Toevoegen
                     </Button>
                 </div>
 
-                <div className="space-y-3 mt-2">
+                <div className="space-y-3">
                     {fields.map((f, idx) => {
                         const selectedControlId = Number(watchedControls?.[idx]?.controlId ?? f.controlId ?? controls[0]?.id ?? 0);
 
                         return (
-                            <div key={f.id} className="border p-3 rounded">
+                            <div
+                                key={f.id}
+                                className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-2"
+                            >
                                 <div className="flex items-center gap-2">
                                     <Controller
                                         control={control}
@@ -278,7 +303,7 @@ export function SceneFormDialog({
                                                     );
                                                 }}
                                             >
-                                                <SelectTrigger className="min-w-[220px]">
+                                                <SelectTrigger className="w-full">
                                                     <SelectValue placeholder="Selecteer apparaat"/>
                                                 </SelectTrigger>
                                                 <SelectContent>
@@ -292,44 +317,48 @@ export function SceneFormDialog({
                                         )}
                                     />
 
-                                    <div className="ml-auto flex gap-2">
-                                        <Button type="button" variant="outline" onClick={() => remove(idx)}>
-                                            Verwijder
-                                        </Button>
-                                    </div>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        className="shrink-0"
+                                        onClick={() => remove(idx)}
+                                    >
+                                        Verwijder
+                                    </Button>
                                 </div>
 
-                                <div className="mt-2">
-                                    <Controller
-                                        control={control}
-                                        name={`controls.${idx}.value`}
-                                        render={({field: {value, onChange}}) => (
-                                            <ValueEditor controlId={selectedControlId} value={value as ControlValue}
-                                                         onChange={onChange}/>
-                                        )}
-                                    />
-                                </div>
+                                <Controller
+                                    control={control}
+                                    name={`controls.${idx}.value`}
+                                    render={({field: {value, onChange}}) => (
+                                        <div className="pl-1 bg-muted/20 p-2 rounded-md shadow-sm">
+                                            <ValueEditor
+                                                controlId={selectedControlId}
+                                                value={value as ControlValue}
+                                                onChange={onChange}
+                                            />
+                                        </div>
+                                    )}
+                                />
                             </div>
                         );
                     })}
                 </div>
 
-                {fields.length === 0 &&
-                    <p className="text-sm text-muted-foreground mt-2">Voeg minstens één control toe.</p>}
+                {fields.length === 0 && (
+                    <p className="text-xs text-muted-foreground mt-2">
+                        Voeg minstens één apparaat toe om de scène te kunnen opslaan.
+                    </p>
+                )}
             </div>
 
-            <div className="flex items-center gap-2">
-                <Controller
-                    control={control}
-                    name="isGlobal"
-                    render={({field: {value, onChange}}) => <Checkbox checked={!!value}
-                                                                      onCheckedChange={(v: any) => onChange(!!v)}/>}
-                />
-                <Label>Globale scène</Label>
-            </div>
-
-            <div className="flex gap-1 pt-4">
-                <Button type="submit" className="flex-1" disabled={isSubmitting || isLoading || fields.length === 0}>
+            <div className="flex gap-2 pt-3">
+                <Button
+                    type="submit"
+                    className="flex-1"
+                    disabled={isSubmitting || isLoading || fields.length === 0}
+                >
                     {isSubmitting || isLoading ? "Bezig..." : initialData ? "Opslaan" : "Aanmaken"}
                 </Button>
             </div>
