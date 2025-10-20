@@ -152,7 +152,7 @@ export const Scenes: React.FC = () => {
 
     if (isLoadingUserScenes || isLoadingGlobalScenes) {
         return (
-            <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+            <div className="p-4 lg:p-6 space-y-4">
                 <div className="h-8 w-32 bg-gray-200 rounded animate-pulse"/>
                 <div className="h-40 w-full rounded-lg bg-gray-200 animate-pulse"/>
             </div>
@@ -169,7 +169,7 @@ export const Scenes: React.FC = () => {
     const hasGlobalScenes = globalScenes.length > 0;
 
     return (
-        <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+        <div className="p-4 lg:p-6 space-y-4">
             <div className="flex items-center justify-between">
                 <div>
                     <h2>Scènes</h2>
@@ -211,10 +211,10 @@ export const Scenes: React.FC = () => {
 
             {hasUserScenes && (
                 <div>
-                    <h3 className="mb-4">
+                    <h3 className="mb-3">
                         {isAdmin ? "Alle persoonlijke scènes" : "Mijn scènes"}
                     </h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
                         {displayUserScenes.map((scene, i) => (
                             <SceneCard
                                 key={scene.id ?? `user-${i}`}
@@ -235,11 +235,11 @@ export const Scenes: React.FC = () => {
 
             {hasGlobalScenes && (
                 <div>
-                    <h3 className="mb-4 flex items-center gap-2">
+                    <h3 className="mb-3 flex items-center gap-2">
                         <Settings className="w-4 h-4"/>
-                        Globale scènes (voor iedereen)
+                        Globale scènes
                     </h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
                         {globalScenes.map((scene, i) => (
                             <SceneCard
                                 key={scene.id ?? `global-${i}`}

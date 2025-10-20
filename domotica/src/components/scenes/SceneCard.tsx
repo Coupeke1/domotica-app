@@ -31,8 +31,7 @@ const SceneCard: React.FC<SceneCardProps> = ({
     const isGlobal = (scene as any).isGlobal || (scene as any).owner === "System";
     const isOwner = !isGlobal && (scene as any).owner === currentUserName;
 
-    // Permissions:
-    const canActivateDeactivate = true; // Everyone can activate/deactivate
+    const canActivateDeactivate = true;
     const canEdit = isGlobal ? isAdmin : (isAdmin || isOwner);
     const canDelete = isGlobal ? isAdmin : (isAdmin || isOwner);
 
@@ -52,8 +51,8 @@ const SceneCard: React.FC<SceneCardProps> = ({
                 </div>
             )}
 
-            <CardContent className="p-4">
-                <div className="flex items-start justify-between mb-2">
+            <CardContent>
+                <div className="flex items-start justify-between mb-1">
                     <h3 className="font-semibold text-lg">{scene.name}</h3>
                     <div className="flex gap-1">
                         {isGlobal && (
@@ -74,7 +73,7 @@ const SceneCard: React.FC<SceneCardProps> = ({
                     <p className="text-sm text-muted-foreground mb-3">{scene.description}</p>
                 )}
 
-                <div className="flex items-center text-sm text-muted-foreground mb-4">
+                <div className="flex items-center text-sm text-muted-foreground mb-3">
                     <Zap className="w-4 h-4 mr-1"/>
                     <span>{getDeviceCount()} apparaat{getDeviceCount() !== 1 ? 'en' : ''}</span>
                     {!isGlobal && (
@@ -116,7 +115,7 @@ const SceneCard: React.FC<SceneCardProps> = ({
 
                     {canDelete && (
                         <Button
-                            variant="destructive"
+                            variant="outline"
                             size="sm"
                             onClick={() => onDelete(Number(scene.id), isGlobal)}
                         >
