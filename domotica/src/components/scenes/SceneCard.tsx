@@ -75,7 +75,7 @@ const SceneCard: React.FC<SceneCardProps> = ({
 
                 <div className="flex items-center text-sm text-muted-foreground mb-3">
                     <Zap className="w-4 h-4 mr-1"/>
-                    <span>{getDeviceCount()} apparaat{getDeviceCount() !== 1 ? 'en' : ''}</span>
+                    <span>{getDeviceCount()} {getDeviceCount() === 1 ? 'apparaat' : 'apparaten'}</span>
                     {!isGlobal && (
                         <span className="ml-4">Eigenaar: {(scene as any).owner}</span>
                     )}

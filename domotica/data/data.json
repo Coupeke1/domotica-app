@@ -24,92 +24,148 @@
   "floors": [
     {
       "id": 1,
-      "name": "Ground Floor",
+      "name": "Begane grond",
+      "width": 1200,
+      "height": 800,
+      "x": 0,
+      "y": 0,
+      "description": "Woonkamer, keuken, toilet en hal"
+    },
+    {
+      "id": 2,
+      "name": "Eerste verdieping",
+      "width": 1200,
+      "height": 800,
+      "x": 0,
+      "y": 0,
+      "description": "Slaapkamers en badkamer"
+    },
+    {
+      "id": 3,
+      "name": "Kelder",
       "width": 800,
       "height": 600,
       "x": 0,
       "y": 0,
-      "description": "Living room, kitchen, and bathroom"
-    },
-    {
-      "name": "Eerste verdieping",
-      "width": 800,
-      "height": 500,
-      "x": 0,
-      "y": 0,
-      "description": "Bedrooms and bathroom",
-      "id": 2
-    },
-    {
-      "id": 3,
-      "name": "Basement",
-      "width": 600,
-      "height": 400,
-      "x": 0,
-      "y": 0,
-      "description": "Flooded up to ankle height and contains a submersible pump"
+      "description": "Berging en wasruimte"
     }
   ],
   "rooms": [
     {
       "id": 1,
-      "name": "Living Room",
+      "name": "Woonkamer",
       "floor": 1,
-      "width": 45,
-      "height": 35,
-      "x": 20,
-      "y": 20,
-      "description": "Large living room with seating area and TV",
+      "width": 50,
+      "height": 40,
+      "x": 10,
+      "y": 10,
+      "description": "Grote woonkamer met zithoek en tv-meubel",
       "type": "living"
     },
     {
       "id": 2,
-      "name": "Kitchen",
+      "name": "Keuken",
       "floor": 1,
-      "width": 30,
-      "height": 35,
-      "x": 65,
-      "y": 20,
-      "description": "Modern kitchen with cooking island",
+      "width": 40,
+      "height": 40,
+      "x": 60,
+      "y": 10,
+      "description": "Moderne keuken met kookeiland",
       "type": "kitchen"
     },
     {
       "id": 3,
-      "name": "Hallway",
+      "name": "Gang",
       "floor": 1,
-      "width": 75,
-      "height": 10,
-      "x": 20,
-      "y": 55,
-      "description": "Central hallway giving access to all rooms",
+      "width": 90,
+      "height": 15,
+      "x": 10,
+      "y": 50,
+      "description": "Centrale gang met toegang tot alle kamers",
       "type": "other"
     },
     {
       "id": 4,
-      "name": "Bedroom 1",
+      "name": "Toilet",
       "floor": 1,
-      "width": 20,
-      "height": 30,
-      "x": 20,
+      "width": 15,
+      "height": 20,
+      "x": 10,
       "y": 65,
-      "description": "Master bedroom with walk-in closet",
-      "type": "bedroom"
+      "description": "Toilet beneden",
+      "type": "bathroom"
     },
     {
       "id": 5,
-      "name": "Storage",
+      "name": "Master bedroom",
+      "floor": 2,
+      "width": 45,
+      "height": 40,
+      "x": 10,
+      "y": 10,
+      "description": "Hoofdslaapkamer met inloopkast",
+      "type": "bedroom"
+    },
+    {
+      "id": 6,
+      "name": "Kinderkamer",
+      "floor": 2,
+      "width": 35,
+      "height": 40,
+      "x": 55,
+      "y": 10,
+      "description": "Kinderkamer met speelhoek",
+      "type": "bedroom"
+    },
+    {
+      "id": 7,
+      "name": "Badkamer",
       "floor": 2,
       "width": 20,
       "height": 30,
-      "x": 20,
-      "y": 65,
-      "description": "Children’s room with play area",
-      "type": "bedroom"
+      "x": 10,
+      "y": 50,
+      "description": "Badkamer met douche en bad",
+      "type": "bathroom"
+    },
+    {
+      "id": 8,
+      "name": "Werkkamer",
+      "floor": 2,
+      "width": 60,
+      "height": 30,
+      "x": 30,
+      "y": 50,
+      "description": "Thuiskantoor",
+      "type": "office"
+    },
+    {
+      "id": 9,
+      "name": "Berging",
+      "floor": 3,
+      "width": 35,
+      "height": 30,
+      "x": 10,
+      "y": 10,
+      "description": "Opslagruimte",
+      "type": "other"
+    },
+    {
+      "id": 10,
+      "name": "Wasruimte",
+      "floor": 3,
+      "width": 30,
+      "height": 25,
+      "x": 45,
+      "y": 10,
+      "description": "Wasruimte met wasmachine en droger",
+      "type": "other"
     }
   ],
   "controls": [
     {
-      "name": "Speakers",
+      "id": 1,
+      "name": "Woonkamer speakers",
       "type": "audio",
       "upcCode": "1234567890126",
       "defaultValue": {
@@ -117,18 +173,17 @@
         "playlist": "classic"
       },
       "value": {
-        "volume": 50,
+        "volume": 12,
         "playlist": "jazz"
       },
       "room": 1,
-      "x": 22,
-      "y": 50,
-      "description": "Sonos surround system",
-      "id": 1
+      "x": 30,
+      "y": 25,
+      "description": "Sonos surround systeem"
     },
     {
       "id": 2,
-      "name": "Kitchen Lighting",
+      "name": "Keuken verlichting",
       "type": "light",
       "upcCode": "1234567890128",
       "defaultValue": {
@@ -140,12 +195,13 @@
         "brightness": 90
       },
       "room": 2,
-      "x": 60,
-      "y": 50,
-      "description": "LED strips under kitchen cabinets"
+      "x": 80,
+      "y": 27,
+      "description": "LED strips onder keukenkastjes"
     },
     {
-      "name": "front-door",
+      "id": 3,
+      "name": "Voordeur slot",
       "type": "doorlock",
       "upcCode": "1234567890123",
       "defaultValue": {
@@ -154,11 +210,266 @@
       "value": {
         "locked": false
       },
+      "room": 3,
+      "x": 10,
+      "y": 50,
+      "description": "Smart deurslot voordeur"
+    },
+    {
+      "id": 4,
+      "name": "Woonkamer plafondlamp",
+      "type": "light",
+      "upcCode": "1234567890129",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 75
+      },
+      "room": 1,
+      "x": 35,
+      "y": 30,
+      "description": "Philips Hue plafondlamp"
+    },
+    {
+      "id": 5,
+      "name": "Woonkamer staande lamp",
+      "type": "light",
+      "upcCode": "1234567890130",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 60
+      },
+      "room": 1,
+      "x": 20,
+      "y": 40,
+      "description": "Dimbare staande lamp"
+    },
+    {
+      "id": 6,
+      "name": "Woonkamer verwarming",
+      "type": "heating",
+      "upcCode": "1234567890131",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 21
+      },
+      "room": 1,
+      "x": 50,
+      "y": 15,
+      "description": "Nest thermostaat"
+    },
+    {
+      "id": 7,
+      "name": "Keuken verwarming",
+      "type": "heating",
+      "upcCode": "1234567890132",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 20
+      },
       "room": 2,
-      "x": 26,
-      "y": 100,
-      "description": "",
-      "id": 3
+      "x": 90,
+      "y": 20,
+      "description": "Slimme radiator thermostaat"
+    },
+    {
+      "id": 8,
+      "name": "Slaapkamer verlichting",
+      "type": "light",
+      "upcCode": "1234567890133",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 40
+      },
+      "room": 5,
+      "x": 32,
+      "y": 30,
+      "description": "Bedlampjes dimbaar"
+    },
+    {
+      "id": 9,
+      "name": "Slaapkamer verwarming",
+      "type": "heating",
+      "upcCode": "1234567890134",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 19
+      },
+      "room": 5,
+      "x": 45,
+      "y": 15,
+      "description": "Thermostaat hoofdslaapkamer"
+    },
+    {
+      "id": 10,
+      "name": "Kinderkamer verlichting",
+      "type": "light",
+      "upcCode": "1234567890135",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "room": 6,
+      "x": 72,
+      "y": 27,
+      "description": "Gekleurde LED lamp"
+    },
+    {
+      "id": 11,
+      "name": "Kinderkamer verwarming",
+      "type": "heating",
+      "upcCode": "1234567890136",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 21
+      },
+      "room": 6,
+      "x": 80,
+      "y": 15,
+      "description": "Radiator thermostaat"
+    },
+    {
+      "id": 12,
+      "name": "Badkamer verlichting",
+      "type": "light",
+      "upcCode": "1234567890137",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "room": 7,
+      "x": 27,
+      "y": 65,
+      "description": "Spiegelverlichting"
+    },
+    {
+      "id": 13,
+      "name": "Badkamer verwarming",
+      "type": "heating",
+      "upcCode": "1234567890138",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 23
+      },
+      "room": 7,
+      "x": 35,
+      "y": 70,
+      "description": "Vloerverwarming thermostaat"
+    },
+    {
+      "id": 14,
+      "name": "Werkkamer verlichting",
+      "type": "light",
+      "upcCode": "1234567890139",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": false,
+        "brightness": 85
+      },
+      "room": 8,
+      "x": 75,
+      "y": 62,
+      "description": "Bureau LED lamp"
+    },
+    {
+      "id": 15,
+      "name": "Werkkamer verwarming",
+      "type": "heating",
+      "upcCode": "1234567890140",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 21
+      },
+      "room": 8,
+      "x": 82,
+      "y": 58,
+      "description": "Thermostaat thuiskantoor"
+    },
+    {
+      "id": 16,
+      "name": "Gang verlichting",
+      "type": "light",
+      "upcCode": "1234567890141",
+      "defaultValue": {
+        "on_off": false,
+        "brightness": 100
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 70
+      },
+      "room": 3,
+      "x": 55,
+      "y": 57,
+      "description": "Gang spots"
+    },
+    {
+      "name": "Achterdeur slot",
+      "type": "doorlock",
+      "upcCode": "1234567890142",
+      "defaultValue": {
+        "locked": false
+      },
+      "value": {
+        "locked": true
+      },
+      "room": 2,
+      "x": 100,
+      "y": 35,
+      "description": "Smart slot achterdeur",
+      "id": 17
+    },
+    {
+      "id": 18,
+      "name": "Keuken speakers",
+      "type": "audio",
+      "upcCode": "1234567890143",
+      "defaultValue": {
+        "volume": 0,
+        "playlist": "pop"
+      },
+      "value": {
+        "volume": 8,
+        "playlist": "rock"
+      },
+      "room": 2,
+      "x": 70,
+      "y": 35,
+      "description": "Bluetooth speaker"
     }
   ],
   "playlists": [
@@ -185,64 +496,125 @@
   ],
   "globalScenes": [
     {
-      "name": "Morning",
-      "description": "Gentle start of the day",
+      "id": 1,
+      "name": "Ochtend",
+      "description": "Zachte start van de dag",
       "image": "",
       "isGlobal": true,
+      "active": false,
       "controls": [
         {
-          "controlId": 5,
+          "controlId": 3,
           "value": {
             "locked": false
           }
         },
         {
-          "controlId": 7,
+          "controlId": 6,
+          "value": {
+            "temperature": 21
+          }
+        },
+        {
+          "controlId": 9,
           "value": {
             "temperature": 20
+          }
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": true,
+            "brightness": 60
           }
         },
         {
           "controlId": 8,
           "value": {
             "on_off": true,
-            "brightness": 60
+            "brightness": 40
           }
         }
-      ],
-      "id": 1,
-      "active": false
+      ]
     },
     {
-      "name": "movie night",
-      "description": "movie night",
-      "image": "https://www.google.com/imgres?q=netflix&imgurl=https%3A%2F%2Fyt3.googleusercontent.com%2Fytc%2FAIdro_kr0tN_lUF6Uwhgw8R5VH6_bu2oHA0aT1xS_NrD1y7rUwU%3Ds900-c-k-c0x00ffffff-no-rj&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fuser%2Fnetflixbenelux&docid=kgzKSeTCePDFdM&tbnid=gBOd7c-MBVvWKM&vet=12ahUKEwiL-p-3v7OQAxWwRaQEHb7XM-0QM3oECBgQAA..i&w=900&h=900&hcb=2&ved=2ahUKEwiL-p-3v7OQAxWwRaQEHb7XM-0QM3oECBgQAA",
+      "id": 2,
+      "name": "Filmavond",
+      "description": "Perfecte sfeer voor een film",
+      "image": "",
       "isGlobal": true,
+      "active": false,
       "controls": [
         {
-          "controlId": 5,
+          "controlId": 3,
           "value": {
             "locked": true
           }
         },
         {
-          "controlId": 7,
+          "controlId": 17,
           "value": {
-            "temperature": 16
+            "locked": true
           }
-        }
-      ],
-      "id": 2
-    }
-  ],
-  "userScenes": [
-    {
-      "id": 3,
-      "name": "Away",
-      "userId": 3,
-      "controls": [
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": true,
+            "brightness": 20
+          }
+        },
+        {
+          "controlId": 5,
+          "value": {
+            "on_off": true,
+            "brightness": 15
+          }
+        },
         {
           "controlId": 1,
+          "value": {
+            "volume": 15,
+            "playlist": "ambient"
+          }
+        },
+        {
+          "controlId": 6,
+          "value": {
+            "temperature": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Afwezig",
+      "description": "Energiebesparing en beveiliging",
+      "image": "",
+      "isGlobal": true,
+      "active": false,
+      "controls": [
+        {
+          "controlId": 3,
+          "value": {
+            "locked": true
+          }
+        },
+        {
+          "controlId": 17,
+          "value": {
+            "locked": true
+          }
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 5,
           "value": {
             "on_off": false,
             "brightness": 0
@@ -256,15 +628,240 @@
           }
         },
         {
-          "controlId": 5,
+          "controlId": 8,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 10,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 6,
+          "value": {
+            "temperature": 16
+          }
+        },
+        {
+          "controlId": 9,
+          "value": {
+            "temperature": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Thuiskomen",
+      "description": "Welkom thuis configuratie",
+      "image": "",
+      "isGlobal": true,
+      "active": false,
+      "controls": [
+        {
+          "controlId": 3,
+          "value": {
+            "locked": false
+          }
+        },
+        {
+          "controlId": 16,
+          "value": {
+            "on_off": true,
+            "brightness": 80
+          }
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": true,
+            "brightness": 70
+          }
+        },
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": true,
+            "brightness": 85
+          }
+        },
+        {
+          "controlId": 6,
+          "value": {
+            "temperature": 21
+          }
+        },
+        {
+          "controlId": 1,
+          "value": {
+            "volume": 10,
+            "playlist": "jazz"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Slaaptijd",
+      "description": "Alles klaar voor de nacht",
+      "image": "",
+      "isGlobal": true,
+      "active": false,
+      "controls": [
+        {
+          "controlId": 3,
           "value": {
             "locked": true
           }
+        },
+        {
+          "controlId": 17,
+          "value": {
+            "locked": true
+          }
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 5,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 16,
+          "value": {
+            "on_off": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": 8,
+          "value": {
+            "on_off": true,
+            "brightness": 10
+          }
+        },
+        {
+          "controlId": 9,
+          "value": {
+            "temperature": 18
+          }
         }
-      ],
+      ]
+    }
+  ],
+  "userScenes": [
+    {
+      "id": 1,
+      "name": "Werkdag",
+      "userId": 1,
+      "owner": "Mathias Meeus",
+      "active": false,
+      "description": "Perfecte werksfeer",
       "image": null,
-      "description": "Energy saving and security mode",
-      "owner": "Jan Peters"
+      "controls": [
+        {
+          "controlId": 14,
+          "value": {
+            "on_off": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": 15,
+          "value": {
+            "temperature": 21
+          }
+        },
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": true,
+            "brightness": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Weekend ontspanning",
+      "userId": 2,
+      "owner": "Lee Coppens",
+      "active": false,
+      "description": "Relaxte weekend vibes",
+      "image": null,
+      "controls": [
+        {
+          "controlId": 1,
+          "value": {
+            "volume": 12,
+            "playlist": "jazz"
+          }
+        },
+        {
+          "controlId": 4,
+          "value": {
+            "on_off": true,
+            "brightness": 60
+          }
+        },
+        {
+          "controlId": 6,
+          "value": {
+            "temperature": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Koken",
+      "userId": 3,
+      "owner": "Jan Peters",
+      "active": false,
+      "description": "Optimale kookverlichting en muziek",
+      "image": null,
+      "controls": [
+        {
+          "controlId": 2,
+          "value": {
+            "on_off": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": 18,
+          "value": {
+            "volume": 11,
+            "playlist": "pop"
+          }
+        },
+        {
+          "controlId": 7,
+          "value": {
+            "temperature": 20
+          }
+        }
+      ]
     }
   ],
   "timeSlots": [
@@ -272,17 +869,24 @@
       "id": 1,
       "sceneId": 1,
       "startTime": "07:00",
-      "endTime": "10:00",
-      "description": "Morning routine"
+      "endTime": "09:00",
+      "description": "Ochtend routine"
+    },
+    {
+      "id": 2,
+      "sceneId": 5,
+      "startTime": "22:30",
+      "endTime": "23:00",
+      "description": "Avond routine"
     }
   ],
   "logs": [
     {
       "id": 1,
       "timestamp": "2024-01-15T14:23:00Z",
-      "action": "Living room light turned on",
+      "action": "Woonkamer verlichting aangezet",
       "user": "Jan Peters",
-      "controlId": 1,
+      "controlId": 4,
       "oldValue": {
         "on_off": false,
         "brightness": 80
@@ -295,9 +899,9 @@
     {
       "id": 2,
       "timestamp": "2024-01-15T14:15:00Z",
-      "action": "Bedroom temperature increased to 22°C",
+      "action": "Slaapkamer temperatuur verhoogd naar 22°C",
       "user": "Maria van der Berg",
-      "controlId": 7,
+      "controlId": 9,
       "oldValue": {
         "temperature": 18
       },
@@ -308,9 +912,9 @@
     {
       "id": 3,
       "timestamp": "2024-01-15T13:45:00Z",
-      "action": "Front door opened",
+      "action": "Voordeur geopend",
       "user": "Jan Peters",
-      "controlId": 5,
+      "controlId": 3,
       "oldValue": {
         "locked": true
       },
@@ -321,142 +925,25 @@
     {
       "id": 4,
       "timestamp": "2024-01-15T13:30:00Z",
-      "action": "Music scene 'Relaxation' activated",
-      "user": "Jan Peters",
-      "controlId": 4,
+      "action": "Scene 'Weekend ontspanning' geactiveerd",
+      "user": "Lee Coppens",
+      "controlId": 1,
       "oldValue": {
         "volume": 0,
         "playlist": "classic"
       },
       "newValue": {
-        "volume": 8,
+        "volume": 50,
         "playlist": "jazz"
       }
-    },
-    {
-      "timestamp": "2025-10-20T16:54:49.325Z",
-      "action": "Scene 'Home' activated",
-      "user": "Jan Peters",
-      "controlId": 1,
-      "oldValue": {},
-      "newValue": {},
-      "id": 5
-    },
-    {
-      "timestamp": "2025-10-20T18:05:38.791Z",
-      "action": "Scene 'Home' activated",
-      "user": "Jan Peters",
-      "controlId": 1,
-      "oldValue": {},
-      "newValue": {},
-      "id": 6
-    },
-    {
-      "timestamp": "2025-10-20T18:06:08.322Z",
-      "action": "Scene 'nieuwe test scene' activated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 7
-    },
-    {
-      "timestamp": "2025-10-20T18:22:25.283Z",
-      "action": "Scene 'nieuwe test scene' activated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 8
-    },
-    {
-      "timestamp": "2025-10-20T18:22:31.592Z",
-      "action": "Scene 'nieuwe test scene' deactivated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 9
-    },
-    {
-      "timestamp": "2025-10-20T18:22:32.906Z",
-      "action": "Scene 'Evening' activated",
-      "user": "Jan Peters",
-      "controlId": 1,
-      "oldValue": {},
-      "newValue": {},
-      "id": 10
-    },
-    {
-      "timestamp": "2025-10-20T18:22:32.906Z",
-      "action": "Scene 'Evening' activated",
-      "user": "Jan Peters",
-      "controlId": 1,
-      "oldValue": {},
-      "newValue": {},
-      "id": 11
-    },
-    {
-      "timestamp": "2025-10-20T18:24:20.305Z",
-      "action": "Scene 'nieuwe test scene' activated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 12
-    },
-    {
-      "timestamp": "2025-10-20T18:24:21.862Z",
-      "action": "Scene 'nieuwe test scene' deactivated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 13
-    },
-    {
-      "timestamp": "2025-10-20T19:06:26.760Z",
-      "action": "Scene 'nieuwe test scene' activated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 14
-    },
-    {
-      "timestamp": "2025-10-20T19:06:28.299Z",
-      "action": "Scene 'nieuwe test scene' deactivated",
-      "user": "Mathias Meeus",
-      "controlId": 10,
-      "oldValue": {},
-      "newValue": {},
-      "id": 15
-    },
-    {
-      "timestamp": "2025-10-20T19:44:22.393Z",
-      "action": "Scene 'Morning' activated",
-      "user": "Unknown",
-      "controlId": 5,
-      "oldValue": {},
-      "newValue": {},
-      "id": 16
-    },
-    {
-      "timestamp": "2025-10-20T19:44:24.879Z",
-      "action": "Scene 'Morning' deactivated",
-      "user": "Unknown",
-      "controlId": 5,
-      "oldValue": {},
-      "newValue": {},
-      "id": 17
     }
   ],
   "settings": [
     {
       "id": "1",
-      "buildingName": "Smart Home System",
+      "buildingName": "Smart Home Systeem",
       "timezone": "Europe/Amsterdam",
-      "language": "en",
+      "language": "nl",
       "darkMode": false,
       "notifications": {
         "email": true,
