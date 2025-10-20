@@ -1,10 +1,11 @@
 import React from "react";
-import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@/components/ui/card";
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
 import {Badge} from "@/components/ui/badge";
 import {Edit2, Home, Play, Trash2} from "lucide-react";
 import type {GlobalScene, UserScene} from "@/types";
-import {confirmDelete} from "@/components/ConfirmDelete.tsx";
+import {confirmDelete} from "@/components/ConfirmDelete";
+import {getDeviceCount, getRoomsDisplay} from "@/helpers/sceneUtils";
 
 export interface SceneCardProps {
     scene: UserScene | GlobalScene;
@@ -26,14 +27,16 @@ export const SceneCard: React.FC<SceneCardProps> = ({
                                                         onActivate,
                                                     }) => {
     const Icon = (scene as any).icon ?? Home;
-    const idNum = Number((scene as any).id);
-    const isActive = !!(scene as any).active;
-    const isGlobal = ((scene as any).isGlobal || (scene as any).owner === "System");
+    const idNum = Number(scene.id ?? 0);
+    const isActive = !!scene.active;
+    const isGlobal = !!scene.isGlobal || scene.owner === "System";
+    const canManage = scene.owner === currentUserName || !!isAdmin;
 
-    const canManage = (scene as any).owner === currentUserName || !!isAdmin;
+    const devicesCount = getDeviceCount(scene);
+    const roomsText = getRoomsDisplay(scene);
 
     const handleDeleteClick = () => {
-        confirmDelete(`Weet je zeker dat je scène "${(scene as any).name}" wilt verwijderen?`, () => {
+        confirmDelete(`Weet je zeker dat je scène "${scene.name}" wilt verwijderen?`, () => {
             onDelete(idNum, isGlobal);
         });
     };
@@ -44,12 +47,11 @@ export const SceneCard: React.FC<SceneCardProps> = ({
                 <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                         <div className={`p-2 rounded-lg ${isActive ? "bg-blue-100 text-blue-600" : "bg-gray-100"}`}>
-                            {/* Icon is a React component */}
                             <Icon className="w-5 h-5"/>
                         </div>
                         <div>
-                            <CardTitle className="text-lg">{(scene as any).name}</CardTitle>
-                            <CardDescription>{(scene as any).description}</CardDescription>
+                            <CardTitle className="text-lg">{scene.name}</CardTitle>
+                            <CardDescription>{scene.description}</CardDescription>
                         </div>
                     </div>
 
@@ -65,15 +67,15 @@ export const SceneCard: React.FC<SceneCardProps> = ({
                     <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p className="text-muted-foreground">Ruimten</p>
-                            <p>{((scene as any).rooms ?? []).length ? ((scene as any).rooms ?? []).join(", ") : "—"}</p>
+                            <p>{roomsText}</p>
                         </div>
                         <div>
                             <p className="text-muted-foreground">Apparaten</p>
-                            <p>{((scene as any).devices ?? 0)} apparaten</p>
+                            <p>{devicesCount} apparaten</p>
                         </div>
                         <div>
                             <p className="text-muted-foreground">Eigenaar</p>
-                            <p>{(scene as any).owner ?? "—"}</p>
+                            <p>{scene.owner ?? "—"}</p>
                         </div>
                     </div>
 

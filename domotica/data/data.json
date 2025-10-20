@@ -109,21 +109,10 @@
   ],
   "controls": [
     {
-      "name": "Ceiling Lamp",
-      "type": "light",
-      "upcCode": "1234567890123",
-      "defaultValue": {
-        "on_off": false,
-        "brightness": 100
-      },
       "value": {
         "on_off": true,
-        "brightness": 61
+        "brightness": 80
       },
-      "room": 1,
-      "x": 10,
-      "y": 20,
-      "description": "Philips Hue ceiling lamp",
       "id": 1
     },
     {
@@ -145,19 +134,9 @@
       "id": 2
     },
     {
-      "name": "Thermostat",
-      "type": "heating",
-      "upcCode": "1234567890125",
-      "defaultValue": {
-        "temperature": 16
-      },
       "value": {
-        "temperature": 20
+        "temperature": 21
       },
-      "room": 1,
-      "x": 10,
-      "y": 90,
-      "description": "Nest thermostat",
       "id": 3
     },
     {
@@ -272,7 +251,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 0
+        "brightness": 66
       },
       "room": 1,
       "x": 81,
@@ -305,8 +284,10 @@
   ],
   "globalScenes": [
     {
-      "id": 1,
       "name": "Morning",
+      "description": "Gentle start of the day",
+      "image": null,
+      "isGlobal": false,
       "controls": [
         {
           "controlId": 1,
@@ -329,9 +310,7 @@
           }
         }
       ],
-      "image": null,
-      "description": "Gentle start of the day",
-      "owner": "System"
+      "id": 1
     },
     {
       "id": 2,
@@ -508,6 +487,15 @@
         "volume": 8,
         "playlist": "jazz"
       }
+    },
+    {
+      "timestamp": "2025-10-20T16:54:49.325Z",
+      "action": "Scene 'Home' activated",
+      "user": "Jan Peters",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 5
     }
   ],
   "settings": [

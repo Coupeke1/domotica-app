@@ -1,4 +1,4 @@
-import {type ControlValue} from '@/types';
+import type { Control, ControlValue, Room } from "@/types";
 
 export interface SceneControl {
     controlId: number;
@@ -12,9 +12,16 @@ export interface BaseScene {
     image?: string | null;
     description?: string | null;
     owner?: string | null;
+
+    rooms?: Array<Room | number | string>;
+
+    devices?: number | Control[];
+
+    isGlobal?: boolean;
+    active?: boolean;
 }
 
-export type GlobalScene = BaseScene; // owner zal bvb "System" of username zijn
+export type GlobalScene = BaseScene;
 export interface UserScene extends BaseScene {
     userId: number;
 }
