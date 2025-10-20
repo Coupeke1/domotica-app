@@ -85,7 +85,21 @@ export const Scenes: React.FC = () => {
         if (!editingScene) return;
         try {
             const isGlobal = !!data.isGlobal || (editingScene as any).isGlobal || (editingScene as any).owner === "System";
-            await updateScene.mutateAsync({id: Number((editingScene as any).id), scene: data, isGlobal});
+
+            const updateData = {
+                ...data,
+                id: (editingScene as any).id,
+                ...(!isGlobal && {
+                    userId: (editingScene as any).userId,
+                    owner: (editingScene as any).owner
+                })
+            };
+
+            await updateScene.mutateAsync({
+                id: Number((editingScene as any).id),
+                scene: updateData,
+                isGlobal
+            });
             closeEdit();
         } catch (err) {
             console.error("Failed to update scene", err);

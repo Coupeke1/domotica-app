@@ -1,26 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useForm, useFieldArray, Controller, type SubmitHandler } from "react-hook-form";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
-import { useControls } from "@/hooks/controls/useControls.tsx";
-import type {
-    ControlValue,
-    GlobalScene,
-    UserScene,
-    LightControl,
-    TemperatureControl,
-    AudioControl,
-    DoorLockControl,
-} from "@/types";
+import React, {useEffect, useMemo, useRef, useState} from "react";
+import {Controller, type SubmitHandler, useFieldArray, useForm} from "react-hook-form";
+import {Button} from "@/components/ui/button";
+import {Input} from "@/components/ui/input";
+import {Label} from "@/components/ui/label";
+import {Checkbox} from "@/components/ui/checkbox";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+import {useControls} from "@/hooks/controls/useControls.tsx";
+import type {ControlValue, GlobalScene, UserScene,} from "@/types";
 
 export interface SceneControlForm {
     controlId: number;
@@ -44,7 +30,7 @@ export function SceneFormDialog({
     onSubmit: (data: SceneFormValues) => void;
     isLoading?: boolean;
 }) {
-    const { data: controls = [] } = useControls();
+    const {data: controls = []} = useControls();
 
     const defaultValues: SceneFormValues = {
         name: "",
@@ -61,10 +47,10 @@ export function SceneFormDialog({
         reset,
         setValue,
         watch,
-        formState: { errors, isSubmitting },
-    } = useForm<SceneFormValues>({ defaultValues });
+        formState: {errors, isSubmitting},
+    } = useForm<SceneFormValues>({defaultValues});
 
-    const { fields, append, remove, replace } = useFieldArray({
+    const {fields, append, remove, replace} = useFieldArray({
         control,
         name: "controls",
     });
@@ -114,98 +100,32 @@ export function SceneFormDialog({
         controlId: number;
         value: ControlValue;
         onChange: (val: ControlValue) => void;
-    }> = React.memo(({ controlId, value, onChange }) => {
+    }> = React.memo(({controlId, value, onChange}) => {
         const ctrl = useMemo(() => controls.find((c) => c.id === controlId) ?? null, [controls, controlId]);
-        if (!ctrl) return <div className="text-sm text-muted-foreground">Selecteer een apparaat</div>;
-        const defaultVal = (ctrl.defaultValue ?? {}) as any;
-        const makeLocal = (v: any) => {
-            const val = v ?? defaultVal;
-            switch (ctrl.type) {
-                case "light": {
-                    const vv = val as LightControl;
-                    return {
-                        on_off: vv.on_off,
-                        brightness: vv.brightness ?? (defaultVal.brightness ?? 100),
-                        temperature: (defaultVal.temperature ?? 20),
-                        volume: (defaultVal.volume ?? 0),
-                        playlist: (defaultVal.playlist ?? ""),
-                        locked: !!(vv as any).locked,
-                    };
-                }
-                case "heating": {
-                    const vv = val as TemperatureControl;
-                    return {
-                        on_off: false,
-                        brightness: (defaultVal.brightness ?? 100),
-                        temperature: vv.temperature ?? (defaultVal.temperature ?? 20),
-                        volume: (defaultVal.volume ?? 0),
-                        playlist: (defaultVal.playlist ?? ""),
-                        locked: false,
-                    };
-                }
-                case "audio": {
-                    const vv = val as AudioControl;
-                    return {
-                        on_off: false,
-                        brightness: (defaultVal.brightness ?? 100),
-                        temperature: (defaultVal.temperature ?? 20),
-                        volume: vv.volume ?? (defaultVal.volume ?? 0),
-                        playlist: vv.playlist ?? (defaultVal.playlist ?? ""),
-                        locked: false,
-                    };
-                }
-                case "doorlock": {
-                    const vv = val as DoorLockControl;
-                    return {
-                        on_off: false,
-                        brightness: (defaultVal.brightness ?? 100),
-                        temperature: (defaultVal.temperature ?? 20),
-                        volume: (defaultVal.volume ?? 0),
-                        playlist: (defaultVal.playlist ?? ""),
-                        locked: vv.locked,
-                    };
-                }
-                default:
-                    return {
-                        on_off: false,
-                        brightness: (defaultVal.brightness ?? 100),
-                        temperature: (defaultVal.temperature ?? 20),
-                        volume: (defaultVal.volume ?? 0),
-                        playlist: (defaultVal.playlist ?? ""),
-                        locked: false,
-                    };
-            }
-        };
 
-        const [local, setLocal] = useState<any>(() => makeLocal(value));
+        if (!ctrl) return <div className="text-sm text-muted-foreground">Selecteer een apparaat</div>;
+
+        // Use the value directly without transformation
+        const [local, setLocal] = useState<any>(value || {});
 
         useEffect(() => {
-            setLocal(makeLocal(value));
-        }, [value, controlId, ctrl?.id]);
+            setLocal(value || {});
+        }, [value, controlId]);
 
         const debounceRef = useRef<number | null>(null);
 
         const pushChange = (nextObj: any) => {
             if (debounceRef.current) window.clearTimeout(debounceRef.current);
             debounceRef.current = window.setTimeout(() => {
-                if (ctrl.type === "light") {
-                    onChange({ on_off: !!nextObj.on_off, brightness: Number(nextObj.brightness ?? 100) } as LightControl);
-                } else if (ctrl.type === "heating") {
-                    onChange({ temperature: Number(nextObj.temperature ?? 20) } as TemperatureControl);
-                } else if (ctrl.type === "audio") {
-                    onChange({ volume: Number(nextObj.volume ?? 0), playlist: nextObj.playlist ?? "" } as AudioControl);
-                } else if (ctrl.type === "doorlock") {
-                    onChange({ locked: !!nextObj.locked } as DoorLockControl);
-                } else {
-                    onChange(nextObj as ControlValue);
-                }
+                // Send the value directly without transformation
+                onChange(nextObj as ControlValue);
                 debounceRef.current = null;
             }, 250);
         };
 
         const setAndPush = (patch: any) => {
             setLocal((prev: any) => {
-                const next = { ...prev, ...patch };
+                const next = {...prev, ...patch};
                 pushChange(next);
                 return next;
             });
@@ -214,13 +134,7 @@ export function SceneFormDialog({
         const pushImmediate = (nextObj: any) => {
             if (debounceRef.current) window.clearTimeout(debounceRef.current);
             debounceRef.current = null;
-            if (ctrl.type === "light") {
-                onChange({ on_off: !!nextObj.on_off, brightness: Number(nextObj.brightness ?? 100) } as LightControl);
-            } else if (ctrl.type === "doorlock") {
-                onChange({ locked: !!nextObj.locked } as DoorLockControl);
-            } else {
-                onChange(nextObj as ControlValue);
-            }
+            onChange(nextObj as ControlValue);
         };
 
         if (ctrl.type === "light") {
@@ -230,8 +144,9 @@ export function SceneFormDialog({
                         <Checkbox
                             checked={!!local.on_off}
                             onCheckedChange={(v: any) => {
-                                setLocal((prev: any) => ({ ...prev, on_off: !!v }));
-                                pushImmediate({ ...local, on_off: !!v });
+                                const next = {...local, on_off: !!v};
+                                setLocal(next);
+                                pushImmediate(next);
                             }}
                         />
                         <Label>Aan</Label>
@@ -241,8 +156,7 @@ export function SceneFormDialog({
                         <Input
                             type="number"
                             value={String(local.brightness ?? 100)}
-                            onChange={(e) => setAndPush({ brightness: e.target.value })}
-                            onBlur={() => pushChange({ ...local, brightness: Number(local.brightness) })}
+                            onChange={(e) => setAndPush({brightness: Number(e.target.value)})}
                             min={0}
                             max={100}
                         />
@@ -258,8 +172,7 @@ export function SceneFormDialog({
                     <Input
                         type="number"
                         value={String(local.temperature ?? 20)}
-                        onChange={(e) => setAndPush({ temperature: e.target.value })}
-                        onBlur={() => pushChange({ ...local, temperature: Number(local.temperature) })}
+                        onChange={(e) => setAndPush({temperature: Number(e.target.value)})}
                     />
                 </div>
             );
@@ -273,8 +186,7 @@ export function SceneFormDialog({
                         <Input
                             type="number"
                             value={String(local.volume ?? 0)}
-                            onChange={(e) => setAndPush({ volume: e.target.value })}
-                            onBlur={() => pushChange({ ...local, volume: Number(local.volume) })}
+                            onChange={(e) => setAndPush({volume: Number(e.target.value)})}
                             min={0}
                             max={100}
                         />
@@ -283,8 +195,7 @@ export function SceneFormDialog({
                         <Label>Playlist</Label>
                         <Input
                             value={local.playlist ?? ""}
-                            onChange={(e) => setAndPush({ playlist: e.target.value })}
-                            onBlur={() => pushChange({ ...local })}
+                            onChange={(e) => setAndPush({playlist: e.target.value})}
                         />
                     </div>
                 </div>
@@ -297,7 +208,7 @@ export function SceneFormDialog({
                     <Checkbox
                         checked={!!local.locked}
                         onCheckedChange={(v: any) => {
-                            const next = { ...local, locked: !!v };
+                            const next = {...local, locked: !!v};
                             setLocal(next);
                             pushImmediate(next);
                         }}
@@ -321,7 +232,7 @@ export function SceneFormDialog({
         <form onSubmit={handleSubmit(submit)} className="space-y-4">
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="name">Naam *</Label>
-                <Input id="name" {...register("name", { required: "Naam is verplicht" })} />
+                <Input id="name" {...register("name", {required: "Naam is verplicht"})} />
                 {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
             </div>
 
@@ -353,7 +264,7 @@ export function SceneFormDialog({
                                     <Controller
                                         control={control}
                                         name={`controls.${idx}.controlId`}
-                                        render={({ field: { value, onChange } }) => (
+                                        render={({field: {value, onChange}}) => (
                                             <Select
                                                 value={String(value ?? selectedControlId)}
                                                 onValueChange={(v) => {
@@ -363,12 +274,12 @@ export function SceneFormDialog({
                                                     setValue(
                                                         `controls.${idx}.value`,
                                                         newCtrl ? (newCtrl.defaultValue as ControlValue) : ({} as ControlValue),
-                                                        { shouldDirty: true, shouldTouch: true }
+                                                        {shouldDirty: true, shouldTouch: true}
                                                     );
                                                 }}
                                             >
                                                 <SelectTrigger className="min-w-[220px]">
-                                                    <SelectValue placeholder="Selecteer apparaat" />
+                                                    <SelectValue placeholder="Selecteer apparaat"/>
                                                 </SelectTrigger>
                                                 <SelectContent>
                                                     {controls.map((c) => (
@@ -392,8 +303,9 @@ export function SceneFormDialog({
                                     <Controller
                                         control={control}
                                         name={`controls.${idx}.value`}
-                                        render={({ field: { value, onChange } }) => (
-                                            <ValueEditor controlId={selectedControlId} value={value as ControlValue} onChange={onChange} />
+                                        render={({field: {value, onChange}}) => (
+                                            <ValueEditor controlId={selectedControlId} value={value as ControlValue}
+                                                         onChange={onChange}/>
                                         )}
                                     />
                                 </div>
@@ -402,14 +314,16 @@ export function SceneFormDialog({
                     })}
                 </div>
 
-                {fields.length === 0 && <p className="text-sm text-muted-foreground mt-2">Voeg minstens één control toe.</p>}
+                {fields.length === 0 &&
+                    <p className="text-sm text-muted-foreground mt-2">Voeg minstens één control toe.</p>}
             </div>
 
             <div className="flex items-center gap-2">
                 <Controller
                     control={control}
                     name="isGlobal"
-                    render={({ field: { value, onChange } }) => <Checkbox checked={!!value} onCheckedChange={(v: any) => onChange(!!v)} />}
+                    render={({field: {value, onChange}}) => <Checkbox checked={!!value}
+                                                                      onCheckedChange={(v: any) => onChange(!!v)}/>}
                 />
                 <Label>Globale scène</Label>
             </div>

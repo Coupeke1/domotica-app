@@ -148,11 +148,15 @@ class ApiService {
     }
 
     async updateUserScene(id: number, scene: Partial<UserScene>): Promise<UserScene> {
-        return this.put<UserScene>(API_ENDPOINTS.SCENE_BY_ID(id, false), scene);
+        const existingScene = await this.getUserSceneById(id);
+        const updatedScene = {...existingScene, ...scene};
+        return this.put<UserScene>(API_ENDPOINTS.SCENE_BY_ID(id, false), updatedScene);
     }
 
     async updateGlobalScene(id: number, scene: Partial<GlobalScene>): Promise<GlobalScene> {
-        return this.put<GlobalScene>(API_ENDPOINTS.SCENE_BY_ID(id, true), scene);
+        const existingScene = await this.getGlobalSceneById(id);
+        const updatedScene = {...existingScene, ...scene};
+        return this.put<GlobalScene>(API_ENDPOINTS.SCENE_BY_ID(id, true), updatedScene);
     }
 
     async deleteUserScene(id: number): Promise<void> {
@@ -168,9 +172,17 @@ class ApiService {
             ? await this.get<GlobalScene>(`${API_ENDPOINTS.GLOBAL_SCENES}/${sceneId}`)
             : await this.get<UserScene>(`${API_ENDPOINTS.USER_SCENES}/${sceneId}`);
 
-        const updatePromises = scene.controls.map(({ controlId, value }) =>
-            this.updateControlValue(controlId, value as any)
-        );
+        // Update each control with the scene values
+        const updatePromises = scene.controls.map(({controlId, value}) => {
+            return this.get<Control>(`${API_ENDPOINTS.CONTROLS}/${controlId}`)
+                .then(currentControl => {
+                    const updatedControl = {
+                        ...currentControl,
+                        value: value
+                    };
+                    return this.put<Control>(`${API_ENDPOINTS.CONTROLS}/${controlId}`, updatedControl);
+                });
+        });
 
         await Promise.all(updatePromises);
 
