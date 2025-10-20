@@ -10,6 +10,7 @@ import {
     useActivateScene,
     useCreateGlobalScene,
     useCreateUserScene,
+    useDeactivateScene,
     useDeleteScene,
     useGlobalScenes,
     useUpdateScene,
@@ -39,6 +40,7 @@ export const Scenes: React.FC = () => {
     const updateScene = useUpdateScene();
     const deleteScene = useDeleteScene();
     const activateScene = useActivateScene();
+    const deactivateScene = useDeactivateScene();
 
     const {
         isCreateOpen,
@@ -51,6 +53,7 @@ export const Scenes: React.FC = () => {
     } = useSceneFormStore();
 
     const [activatingSceneId, setActivatingSceneId] = useState<number | null>(null);
+    const [deactivatingSceneId, setDeactivatingSceneId] = useState<number | null>(null);
 
     const allScenes = useMemo(
         () => [...userScenes, ...(isAdmin ? globalScenes : [])] as Array<UserScene | GlobalScene>,
@@ -125,6 +128,17 @@ export const Scenes: React.FC = () => {
         }
     };
 
+    const handleDeactivate = async (id: number, isGlobal?: boolean) => {
+        setDeactivatingSceneId(id);
+        try {
+            await deactivateScene.mutateAsync({id, isGlobal: !!isGlobal});
+        } catch (err) {
+            console.error("Failed to deactivate", err);
+        } finally {
+            setTimeout(() => setDeactivatingSceneId(null), 800);
+        }
+    };
+
     if (errorUserScenes || errorGlobalScenes) {
         return (
             <div className="p-6 text-center">
@@ -171,8 +185,17 @@ export const Scenes: React.FC = () => {
                                 <p className="text-sm text-blue-600">{getDeviceCount(activeScene)} apparaten worden
                                     beheerd</p>
                             </div>
-                            <Button variant="outline" size="sm" className="ml-auto">
-                                Deactiveren
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="ml-auto"
+                                onClick={() => handleDeactivate(
+                                    Number(activeScene.id),
+                                    (activeScene as any).isGlobal || (activeScene as any).owner === "System"
+                                )}
+                                disabled={deactivatingSceneId === Number(activeScene.id)}
+                            >
+                                {deactivatingSceneId === Number(activeScene.id) ? "Bezig..." : "Deactiveren"}
                             </Button>
                         </div>
                     </CardContent>
@@ -189,9 +212,11 @@ export const Scenes: React.FC = () => {
                             currentUserName={user?.username}
                             isAdmin={isAdmin}
                             activating={activatingSceneId === Number(scene.id ?? -1)}
+                            deactivating={deactivatingSceneId === Number(scene.id ?? -1)}
                             onEdit={(s) => openEdit(s)}
                             onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
                             onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
+                            onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
                         />
                     ))}
                 </div>
@@ -211,9 +236,11 @@ export const Scenes: React.FC = () => {
                                 currentUserName={user?.username}
                                 isAdmin={isAdmin}
                                 activating={activatingSceneId === Number(scene.id ?? -1)}
+                                deactivating={deactivatingSceneId === Number(scene.id ?? -1)}
                                 onEdit={(s) => openEdit(s)}
                                 onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
                                 onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
+                                onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
                             />
                         ))}
                     </div>
@@ -237,7 +264,6 @@ export const Scenes: React.FC = () => {
                 </Card>
             )}
 
-            {/* Create Dialog */}
             <Dialog open={isCreateOpen} onOpenChange={(open) => !open && closeCreate()}>
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>
@@ -252,7 +278,6 @@ export const Scenes: React.FC = () => {
                 </DialogContent>
             </Dialog>
 
-            {/* Edit Dialog */}
             <Dialog open={isEditOpen} onOpenChange={(open) => !open && closeEdit()}>
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>

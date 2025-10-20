@@ -172,16 +172,30 @@ class ApiService {
             ? await this.get<GlobalScene>(`${API_ENDPOINTS.GLOBAL_SCENES}/${sceneId}`)
             : await this.get<UserScene>(`${API_ENDPOINTS.USER_SCENES}/${sceneId}`);
 
-        // Update each control with the scene values
+        const [userScenes, globalScenes] = await Promise.all([
+            this.getUserScenes(),
+            this.getGlobalScenes()
+        ]);
+
+        const deactivationPromises = [
+            ...userScenes
+                .filter(scene => scene.active && scene.id !== undefined)
+                .map(scene => this.updateUserScene(scene.id!, {...scene, active: false})),
+            ...globalScenes
+                .filter(scene => scene.active && scene.id !== undefined)
+                .map(scene => this.updateGlobalScene(scene.id!, {...scene, active: false}))
+        ];
+
+        await Promise.all(deactivationPromises);
+
+        if (isGlobal) {
+            await this.updateGlobalScene(sceneId, {...scene, active: true});
+        } else {
+            await this.updateUserScene(sceneId, {...scene, active: true});
+        }
+
         const updatePromises = scene.controls.map(({controlId, value}) => {
-            return this.get<Control>(`${API_ENDPOINTS.CONTROLS}/${controlId}`)
-                .then(currentControl => {
-                    const updatedControl = {
-                        ...currentControl,
-                        value: value
-                    };
-                    return this.put<Control>(`${API_ENDPOINTS.CONTROLS}/${controlId}`, updatedControl);
-                });
+            return this.updateControlValue(controlId, value as any);
         });
 
         await Promise.all(updatePromises);
@@ -189,6 +203,27 @@ class ApiService {
         await this.createLog({
             timestamp: new Date().toISOString(),
             action: `Scene '${scene.name ?? scene.id}' activated`,
+            user: scene.owner ?? 'Unknown',
+            controlId: scene.controls[0]?.controlId || 0,
+            oldValue: {} as any,
+            newValue: {} as any,
+        });
+    }
+
+    async deactivateScene(sceneId: number, isGlobal: boolean): Promise<void> {
+        const scene = isGlobal
+            ? await this.get<GlobalScene>(`${API_ENDPOINTS.GLOBAL_SCENES}/${sceneId}`)
+            : await this.get<UserScene>(`${API_ENDPOINTS.USER_SCENES}/${sceneId}`);
+
+        if (isGlobal) {
+            await this.updateGlobalScene(sceneId, {...scene, active: false});
+        } else {
+            await this.updateUserScene(sceneId, {...scene, active: false});
+        }
+
+        await this.createLog({
+            timestamp: new Date().toISOString(),
+            action: `Scene '${scene.name ?? scene.id}' deactivated`,
             user: scene.owner ?? 'Unknown',
             controlId: scene.controls[0]?.controlId || 0,
             oldValue: {} as any,

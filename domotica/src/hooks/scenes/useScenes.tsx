@@ -112,3 +112,21 @@ export const useActivateScene = () => {
         },
     });
 };
+
+export const useDeactivateScene = () => {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: async ({ id, isGlobal }: { id: number; isGlobal: boolean }) => {
+            return apiService.deactivateScene(id, isGlobal);
+        },
+        onSuccess: () => {
+            void qc.invalidateQueries({ queryKey: QUERY_KEYS.CONTROLS });
+            void qc.invalidateQueries({ queryKey: QUERY_KEYS.USER_SCENES_ALL });
+            void qc.invalidateQueries({ queryKey: QUERY_KEYS.GLOBAL_SCENES });
+            toast.success("Scène gedeactiveerd");
+        },
+        onError: (error: any) => {
+            toast.error(error?.message || "Fout bij deactiveren scène");
+        },
+    });
+};

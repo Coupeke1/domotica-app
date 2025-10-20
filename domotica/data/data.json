@@ -111,26 +111,15 @@
     {
       "value": {
         "on_off": true,
-        "brightness": 80
+        "brightness": 40
       },
       "id": 1
     },
     {
-      "name": "Reading Lamp",
-      "type": "light",
-      "upcCode": "1234567890124",
-      "defaultValue": {
-        "on_off": false,
-        "brightness": 100
-      },
       "value": {
         "on_off": true,
         "brightness": 60
       },
-      "room": 1,
-      "x": 35,
-      "y": 25,
-      "description": "Standing reading lamp near armchair",
       "id": 2
     },
     {
@@ -242,21 +231,10 @@
       "id": 9
     },
     {
-      "name": "Ceiling Lamp",
-      "type": "light",
-      "upcCode": "1234567890127",
-      "defaultValue": {
-        "on_off": false,
-        "brightness": 0
-      },
       "value": {
         "on_off": true,
-        "brightness": 66
+        "brightness": 50
       },
-      "room": 1,
-      "x": 81,
-      "y": 40,
-      "description": "",
       "id": 10
     }
   ],
@@ -345,53 +323,6 @@
   ],
   "userScenes": [
     {
-      "id": 1,
-      "name": "Home",
-      "userId": 3,
-      "controls": [
-        {
-          "controlId": 1,
-          "value": {
-            "on_off": true,
-            "brightness": 80
-          }
-        },
-        {
-          "controlId": 3,
-          "value": {
-            "temperature": 21
-          }
-        }
-      ],
-      "image": null,
-      "description": "Normal lighting and temperature",
-      "owner": "Jan Peters"
-    },
-    {
-      "id": 2,
-      "name": "Evening",
-      "userId": 3,
-      "controls": [
-        {
-          "controlId": 1,
-          "value": {
-            "on_off": true,
-            "brightness": 40
-          }
-        },
-        {
-          "controlId": 2,
-          "value": {
-            "on_off": true,
-            "brightness": 60
-          }
-        }
-      ],
-      "image": null,
-      "description": "Dimmed lighting for relaxation",
-      "owner": "Jan Peters"
-    },
-    {
       "id": 3,
       "name": "Away",
       "userId": 3,
@@ -420,6 +351,25 @@
       "image": null,
       "description": "Energy saving and security mode",
       "owner": "Jan Peters"
+    },
+    {
+      "name": "nieuwe test scene",
+      "description": "test scene",
+      "image": null,
+      "isGlobal": false,
+      "controls": [
+        {
+          "controlId": 10,
+          "value": {
+            "on_off": true,
+            "brightness": 50
+          }
+        }
+      ],
+      "userId": 1,
+      "owner": "Mathias Meeus",
+      "id": 4,
+      "active": false
     }
   ],
   "timeSlots": [
@@ -496,6 +446,78 @@
       "oldValue": {},
       "newValue": {},
       "id": 5
+    },
+    {
+      "timestamp": "2025-10-20T18:05:38.791Z",
+      "action": "Scene 'Home' activated",
+      "user": "Jan Peters",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 6
+    },
+    {
+      "timestamp": "2025-10-20T18:06:08.322Z",
+      "action": "Scene 'nieuwe test scene' activated",
+      "user": "Mathias Meeus",
+      "controlId": 10,
+      "oldValue": {},
+      "newValue": {},
+      "id": 7
+    },
+    {
+      "timestamp": "2025-10-20T18:22:25.283Z",
+      "action": "Scene 'nieuwe test scene' activated",
+      "user": "Mathias Meeus",
+      "controlId": 10,
+      "oldValue": {},
+      "newValue": {},
+      "id": 8
+    },
+    {
+      "timestamp": "2025-10-20T18:22:31.592Z",
+      "action": "Scene 'nieuwe test scene' deactivated",
+      "user": "Mathias Meeus",
+      "controlId": 10,
+      "oldValue": {},
+      "newValue": {},
+      "id": 9
+    },
+    {
+      "timestamp": "2025-10-20T18:22:32.906Z",
+      "action": "Scene 'Evening' activated",
+      "user": "Jan Peters",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 10
+    },
+    {
+      "timestamp": "2025-10-20T18:22:32.906Z",
+      "action": "Scene 'Evening' activated",
+      "user": "Jan Peters",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 11
+    },
+    {
+      "timestamp": "2025-10-20T18:24:20.305Z",
+      "action": "Scene 'nieuwe test scene' activated",
+      "user": "Mathias Meeus",
+      "controlId": 10,
+      "oldValue": {},
+      "newValue": {},
+      "id": 12
+    },
+    {
+      "timestamp": "2025-10-20T18:24:21.862Z",
+      "action": "Scene 'nieuwe test scene' deactivated",
+      "user": "Mathias Meeus",
+      "controlId": 10,
+      "oldValue": {},
+      "newValue": {},
+      "id": 13
     }
   ],
   "settings": [
