@@ -102,7 +102,16 @@ class ApiService {
     }
 
     async updateControlValue(id: number, value: ControlValue): Promise<Control> {
-        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), {value: value});
+        const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(id));
+        const mergedValue = {
+            ...(existing?.value ?? {}),
+            ...(value ?? {}),
+        };
+        const updatedControl: Partial<Control> = {
+            ...existing,
+            value: mergedValue,
+        };
+        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), updatedControl);
     }
 
     updateControl(id: number, Control: Omit<Partial<Control> & { id: number }, "id">) {
@@ -177,6 +186,7 @@ class ApiService {
             this.getGlobalScenes()
         ]);
 
+        // deactiveer alle actieve scènes (user + global) eerst
         const deactivationPromises = [
             ...userScenes
                 .filter(s => s.active && s.id !== undefined)
@@ -194,7 +204,8 @@ class ApiService {
             await this.updateUserScene(sceneId, {...scene, active: true});
         }
 
-        const updatePromises = scene.controls.map(({controlId, value}) => {
+        // werk controles bij
+        const updatePromises = (scene.controls ?? []).map(({controlId, value}) => {
             return this.updateControlValue(controlId, value as any);
         });
 
@@ -204,7 +215,7 @@ class ApiService {
             timestamp: new Date().toISOString(),
             action: `Scene '${scene.name ?? scene.id}' activated`,
             user: scene.owner ?? 'Unknown',
-            controlId: scene.controls[0]?.controlId || 0,
+            controlId: scene.controls?.[0]?.controlId || 0,
             oldValue: {} as any,
             newValue: {} as any,
         });
@@ -225,7 +236,7 @@ class ApiService {
             timestamp: new Date().toISOString(),
             action: `Scene '${scene.name ?? scene.id}' deactivated`,
             user: scene.owner ?? 'Unknown',
-            controlId: scene.controls[0]?.controlId || 0,
+            controlId: scene.controls?.[0]?.controlId || 0,
             oldValue: {} as any,
             newValue: {} as any,
         });

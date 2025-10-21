@@ -192,7 +192,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 90
+        "brightness": 69
       },
       "room": 2,
       "x": 80,
@@ -226,7 +226,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 75
+        "brightness": 60
       },
       "room": 1,
       "x": 35,
@@ -268,7 +268,6 @@
       "description": "Nest thermostaat"
     },
     {
-      "id": 7,
       "name": "Keuken verwarming",
       "type": "heating",
       "upcCode": "1234567890132",
@@ -281,7 +280,8 @@
       "room": 2,
       "x": 90,
       "y": 20,
-      "description": "Slimme radiator thermostaat"
+      "description": "Slimme radiator thermostaat",
+      "id": 7
     },
     {
       "id": 8,
@@ -293,7 +293,7 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
+        "on_off": true,
         "brightness": 40
       },
       "room": 5,
@@ -310,7 +310,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 19
+        "temperature": 20
       },
       "room": 5,
       "x": 45,
@@ -395,8 +395,8 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
-        "brightness": 85
+        "on_off": true,
+        "brightness": 100
       },
       "room": 8,
       "x": 75,
@@ -463,8 +463,8 @@
         "playlist": "pop"
       },
       "value": {
-        "volume": 8,
-        "playlist": "rock"
+        "volume": 11,
+        "playlist": "pop"
       },
       "room": 2,
       "x": 70,
@@ -535,7 +535,9 @@
             "brightness": 40
           }
         }
-      ]
+      ],
+      "startHour": "21:33",
+      "endHour": "21:34"
     },
     {
       "id": 2,
@@ -775,7 +777,7 @@
       "name": "Werkdag",
       "userId": 1,
       "owner": "Mathias Meeus",
-      "active": false,
+      "active": true,
       "description": "Perfecte werksfeer",
       "image": null,
       "controls": [
@@ -796,10 +798,13 @@
           "controlId": 2,
           "value": {
             "on_off": true,
-            "brightness": 80
+            "brightness": 69
           }
         }
-      ]
+      ],
+      "isGlobal": false,
+      "startHour": "21:35",
+      "endHour": "21:36"
     },
     {
       "id": 2,
@@ -830,7 +835,10 @@
             "temperature": 22
           }
         }
-      ]
+      ],
+      "isGlobal": false,
+      "startHour": "",
+      "endHour": ""
     },
     {
       "id": 3,
@@ -861,23 +869,10 @@
             "temperature": 20
           }
         }
-      ]
-    }
-  ],
-  "timeSlots": [
-    {
-      "id": 1,
-      "sceneId": 1,
-      "startTime": "07:00",
-      "endTime": "09:00",
-      "description": "Ochtend routine"
-    },
-    {
-      "id": 2,
-      "sceneId": 5,
-      "startTime": "22:30",
-      "endTime": "23:00",
-      "description": "Avond routine"
+      ],
+      "isGlobal": false,
+      "startHour": "",
+      "endHour": ""
     }
   ],
   "logs": [
@@ -936,6 +931,51 @@
         "volume": 50,
         "playlist": "jazz"
       }
+    },
+    {
+      "timestamp": "2025-10-21T19:31:34.041Z",
+      "action": "Scene 'Koken' activated",
+      "user": "Jan Peters",
+      "controlId": 2,
+      "oldValue": {},
+      "newValue": {},
+      "id": 5
+    },
+    {
+      "timestamp": "2025-10-21T19:31:37.654Z",
+      "action": "Scene 'Koken' deactivated",
+      "user": "Jan Peters",
+      "controlId": 2,
+      "oldValue": {},
+      "newValue": {},
+      "id": 6
+    },
+    {
+      "timestamp": "2025-10-21T19:33:37.217Z",
+      "action": "Scene 'Ochtend' activated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 7
+    },
+    {
+      "timestamp": "2025-10-21T19:34:22.365Z",
+      "action": "Scene 'Ochtend' deactivated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 8
+    },
+    {
+      "timestamp": "2025-10-21T19:35:22.433Z",
+      "action": "Scene 'Werkdag' activated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 9
     }
   ],
   "settings": [

@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/sonner';
-import { AuthProvider, useAuth } from '@/contexts/AuthContext';
-import { LoginScreen } from '@/components/LoginScreen';
-import { Header } from '@/components/Header';
-import { Navigation } from '@/components/Navigation';
-import { Dashboard } from '@/views/Dashboard';
-import { FloorPlan } from '@/views/FloorPlan';
-import { ControlsList } from '@/views/ControlsList';
-import { Scenes } from '@/views/Scenes';
-import { FloorsManagement } from '@/views/admin/FloorsManagement';
-import { UsersManagement } from '@/views/admin/UsersManagement';
-import { RoomsManagement } from '@/views/admin/RoomsManagement';
-import { DevicesManagement } from '@/views/admin/DevicesManagement';
-import { Settings } from '@/views/admin/Settings';
+import React, {useState} from 'react';
+import {BrowserRouter as Router, Navigate, Route, Routes} from 'react-router-dom';
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import {Toaster} from '@/components/ui/sonner';
+import {AuthProvider, useAuth} from '@/contexts/AuthContext';
+import {LoginScreen} from '@/components/LoginScreen';
+import {Header} from '@/components/Header';
+import {Navigation} from '@/components/Navigation';
+import {Dashboard} from '@/views/Dashboard';
+import {FloorPlan} from '@/views/FloorPlan';
+import {ControlsList} from '@/views/ControlsList';
+import {Scenes} from '@/views/Scenes';
+import {FloorsManagement} from '@/views/admin/FloorsManagement';
+import {UsersManagement} from '@/views/admin/UsersManagement';
+import {RoomsManagement} from '@/views/admin/RoomsManagement';
+import {DevicesManagement} from '@/views/admin/DevicesManagement';
+import {Settings} from '@/views/admin/Settings';
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -26,33 +26,33 @@ const queryClient = new QueryClient({
 });
 
 // Protected Route component
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const { user } = useAuth();
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
+    const {user} = useAuth();
 
     if (!user) {
-        return <LoginScreen />;
+        return <LoginScreen/>;
     }
 
     return <>{children}</>;
 };
 
 // Admin Route component
-const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const { user } = useAuth();
+const AdminRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
+    const {user} = useAuth();
 
     if (!user) {
-        return <LoginScreen />;
+        return <LoginScreen/>;
     }
 
     if (user.role !== 'admin') {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/" replace/>;
     }
 
     return <>{children}</>;
 };
 
 // Layout component
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const handleMobileMenuToggle = () => {
@@ -65,7 +65,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <Header onMobileMenuToggle={handleMobileMenuToggle} />
+            <Header onMobileMenuToggle={handleMobileMenuToggle}/>
             <div className="flex">
                 <Navigation
                     isMobileMenuOpen={isMobileMenuOpen}
@@ -84,71 +84,71 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 const AppRoutes: React.FC = () => {
     return (
         <Routes>
-            <Route path="/login" element={<LoginScreen />} />
+            <Route path="/login" element={<LoginScreen/>}/>
             <Route path="/" element={
                 <ProtectedRoute>
                     <Layout>
-                        <Dashboard />
+                        <Dashboard/>
                     </Layout>
                 </ProtectedRoute>
-            } />
+            }/>
             <Route path="/plattegrond" element={
                 <ProtectedRoute>
                     <Layout>
-                        <FloorPlan />
+                        <FloorPlan/>
                     </Layout>
                 </ProtectedRoute>
-            } />
+            }/>
             <Route path="/controls" element={
                 <ProtectedRoute>
                     <Layout>
-                        <ControlsList />
+                        <ControlsList/>
                     </Layout>
                 </ProtectedRoute>
-            } />
+            }/>
             <Route path="/scenes" element={
                 <ProtectedRoute>
                     <Layout>
-                        <Scenes />
+                        <Scenes/>
                     </Layout>
                 </ProtectedRoute>
-            } />
+            }/>
             <Route path="/admin/verdiepingen" element={
                 <AdminRoute>
                     <Layout>
-                        <FloorsManagement />
+                        <FloorsManagement/>
                     </Layout>
                 </AdminRoute>
-            } />
+            }/>
             <Route path="/admin/ruimten" element={
                 <AdminRoute>
                     <Layout>
-                        <RoomsManagement />
+                        <RoomsManagement/>
                     </Layout>
                 </AdminRoute>
-            } />
+            }/>
             <Route path="/admin/apparaten" element={
                 <AdminRoute>
                     <Layout>
-                        <DevicesManagement />
+                        <DevicesManagement/>
                     </Layout>
                 </AdminRoute>
-            } />
+            }/>
             <Route path="/admin/gebruikers" element={
                 <AdminRoute>
                     <Layout>
-                        <UsersManagement />
+                        <UsersManagement/>
                     </Layout>
                 </AdminRoute>
-            } />
+            }/>
             <Route path="/admin/instellingen" element={
                 <AdminRoute>
                     <Layout>
-                        <Settings />
+                        <Settings/>
                     </Layout>
                 </AdminRoute>
-            } />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            }/>
+            <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
     );
 };
@@ -158,8 +158,8 @@ export default function App() {
         <QueryClientProvider client={queryClient}>
             <AuthProvider>
                 <Router>
-                    <AppRoutes />
-                    <Toaster />
+                    <AppRoutes/>
+                    <Toaster/>
                 </Router>
             </AuthProvider>
         </QueryClientProvider>
