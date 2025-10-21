@@ -830,7 +830,10 @@
             "temperature": 22
           }
         }
-      ]
+      ],
+      "isGlobal": false,
+      "startHour": "21:21",
+      "endHour": "22:22"
     },
     {
       "id": 3,
@@ -862,22 +865,6 @@
           }
         }
       ]
-    }
-  ],
-  "timeSlots": [
-    {
-      "id": 1,
-      "sceneId": 1,
-      "startTime": "07:00",
-      "endTime": "09:00",
-      "description": "Ochtend routine"
-    },
-    {
-      "id": 2,
-      "sceneId": 5,
-      "startTime": "22:30",
-      "endTime": "23:00",
-      "description": "Avond routine"
     }
   ],
   "logs": [

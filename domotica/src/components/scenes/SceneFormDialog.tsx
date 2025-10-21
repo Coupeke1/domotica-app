@@ -1,3 +1,4 @@
+// src/components/scenes/SceneFormDialog.tsx
 import React, {useEffect, useMemo, useRef, useState} from "react";
 import {Controller, type SubmitHandler, useFieldArray, useForm} from "react-hook-form";
 import {Button} from "@/components/ui/button";
@@ -20,7 +21,11 @@ export interface SceneFormValues {
     image?: string | null;
     isGlobal?: boolean;
     controls: SceneControlForm[];
+    startHour?: string | null; // "HH:MM"
+    endHour?: string | null;   // "HH:MM"
 }
+
+const timePattern = /^\d{2}:\d{2}$/; // "HH:MM"
 
 export function SceneFormDialog({
                                     initialData,
@@ -39,6 +44,8 @@ export function SceneFormDialog({
         image: null,
         isGlobal: false,
         controls: [],
+        startHour: null,
+        endHour: null,
     };
 
     const {
@@ -72,6 +79,8 @@ export function SceneFormDialog({
                 image: d.image ?? null,
                 isGlobal: (d as any).isGlobal ?? false,
                 controls: mappedControls,
+                startHour: (d as any).startHour ?? null,
+                endHour: (d as any).endHour ?? null,
             } as SceneFormValues;
         };
 
@@ -87,7 +96,6 @@ export function SceneFormDialog({
     }, [initialData, reset, replace, fields.length]);
 
     const watchedControls = watch("controls") ?? [];
-
     const addControl = () => {
         const first = controls[0];
         const defaultVal = first ? (first.defaultValue as ControlValue) : ({} as ControlValue);
@@ -236,6 +244,11 @@ export function SceneFormDialog({
     const submit: SubmitHandler<SceneFormValues> = (data) => {
         if (!data.name || data.name.trim().length === 0) return;
         if (!data.controls || data.controls.length === 0) return;
+
+
+        if (data.startHour && !timePattern.test(data.startHour)) return;
+        if (data.endHour && !timePattern.test(data.endHour)) return;
+
         onSubmit(data);
     };
 
@@ -266,6 +279,28 @@ export function SceneFormDialog({
                     )}
                 />
                 <Label className="text-sm">Globale scène</Label>
+            </div>
+
+            <div className="grid w-full max-w-lg gap-1">
+                <Label htmlFor="startHour" className="text-sm font-medium">Start uur (HH:MM)</Label>
+                <Input
+                    id="startHour"
+                    type="time"
+                    {...register("startHour")}
+                    placeholder="07:00"
+                />
+                {errors.startHour && <p className="text-red-500 text-xs">{errors.startHour.message as any}</p>}
+            </div>
+
+            <div className="grid w-full max-w-lg gap-1">
+                <Label htmlFor="endHour" className="text-sm font-medium">Eind uur (HH:MM)</Label>
+                <Input
+                    id="endHour"
+                    type="time"
+                    {...register("endHour")}
+                    placeholder="10:00"
+                />
+                {errors.endHour && <p className="text-red-500 text-xs">{errors.endHour.message as any}</p>}
             </div>
 
             <div className="pt-3">

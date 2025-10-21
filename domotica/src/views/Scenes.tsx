@@ -1,11 +1,10 @@
+// src/components/scenes/Scenes.tsx
 import React, {useMemo, useState} from "react";
 import {Card, CardContent} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
 import {useAuth} from "@/contexts/AuthContext";
 import {Palette, Plus, Settings} from "lucide-react";
 import SceneCard from "@/components/scenes/SceneCard";
-import {SceneFormDialog} from "@/components/scenes/SceneFormDialog";
 import {
     useActivateScene,
     useCreateGlobalScene,
@@ -18,6 +17,9 @@ import {
 } from "@/hooks/scenes/useScenes.tsx";
 import {useSceneFormStore} from "@/hooks/scenes/useSceneForm.tsx";
 import type {BaseScene, GlobalScene, UserScene} from "@/types";
+import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
+import {SceneFormDialog} from "@/components/scenes/SceneFormDialog.tsx";
 
 export const Scenes: React.FC = () => {
     const {user} = useAuth();
@@ -168,6 +170,10 @@ export const Scenes: React.FC = () => {
     const hasUserScenes = displayUserScenes.length > 0;
     const hasGlobalScenes = globalScenes.length > 0;
 
+    // nu in minuten
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
     return (
         <div className="p-4 lg:p-6 space-y-4">
             <div className="flex items-center justify-between">
@@ -227,6 +233,8 @@ export const Scenes: React.FC = () => {
                                 onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
                                 onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
                                 onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
+                                inTimeWindow={isTimeInSlot(scene.startHour ?? null, scene.endHour ?? null, nowMin)}
+                                displayTimeRange={`${normalizeToHHMM(scene.startHour ?? null) ?? "—"} — ${normalizeToHHMM(scene.endHour ?? null) ?? "—"}`}
                             />
                         ))}
                     </div>
@@ -252,6 +260,8 @@ export const Scenes: React.FC = () => {
                                 onDelete={(id, isGlobal) => handleDelete(id, isGlobal)}
                                 onActivate={(id, isGlobal) => handleActivate(id, isGlobal)}
                                 onDeactivate={(id, isGlobal) => handleDeactivate(id, isGlobal)}
+                                inTimeWindow={isTimeInSlot(scene.startHour ?? null, scene.endHour ?? null, nowMin)}
+                                displayTimeRange={`${normalizeToHHMM(scene.startHour ?? null) ?? "—"} — ${normalizeToHHMM(scene.endHour ?? null) ?? "—"}`}
                             />
                         ))}
                     </div>
@@ -283,7 +293,6 @@ export const Scenes: React.FC = () => {
                             Maak een nieuwe scène aan om meerdere apparaten tegelijk te bedienen.
                         </DialogDescription>
                     </DialogHeader>
-
                     <SceneFormDialog
                         initialData={null}
                         onSubmit={handleCreateSubmit}
@@ -311,3 +320,5 @@ export const Scenes: React.FC = () => {
         </div>
     );
 };
+
+export default Scenes;
