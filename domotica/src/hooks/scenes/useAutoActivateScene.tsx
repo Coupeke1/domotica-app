@@ -5,7 +5,6 @@ import {apiService} from "@/services/api";
 import {QUERY_KEYS} from "@/hooks/useConstants";
 import {isTimeInSlot} from "@/helpers/timeUtils.ts";
 
-
 export const useAutoActivateScenes = () => {
     const qc = useQueryClient();
     const {user} = useAuth();
@@ -46,6 +45,7 @@ export const useAutoActivateScenes = () => {
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.USER_SCENES_ALL});
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.GLOBAL_SCENES});
+                    console.info(`[AutoActivate] activated scene ${desired.id} (${isGlobal ? "global" : "user"})`);
                 }
 
                 if (!desired && currentlyActive) {
@@ -54,6 +54,7 @@ export const useAutoActivateScenes = () => {
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.USER_SCENES_ALL});
                     void qc.invalidateQueries({queryKey: QUERY_KEYS.GLOBAL_SCENES});
+                    console.info(`[AutoActivate] deactivated scene ${currentlyActive.id}`);
                 }
             } catch (e) {
                 console.error("useAutoActivateScenes error:", e);
@@ -63,7 +64,7 @@ export const useAutoActivateScenes = () => {
         };
 
         void checkAndSync();
-        const id = setInterval(checkAndSync, 30_000);
+        const id = setInterval(checkAndSync, 60_000);
 
         return () => {
             mounted = false;

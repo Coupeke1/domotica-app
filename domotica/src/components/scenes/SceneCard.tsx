@@ -1,4 +1,3 @@
-// src/components/scenes/SceneCard.tsx
 import React from "react";
 import {Card, CardContent} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
@@ -46,11 +45,11 @@ const SceneCard: React.FC<SceneCardProps> = ({
     return (
         <Card>
             <CardContent className="space-y-3">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2">
                     <div className="flex-1">
                         <div className="flex items-center gap-2">
                             <h4 className="font-medium truncate">{scene.name}</h4>
-                            {scene.isGlobal && <span className="px-2 py-0.5 text-xs rounded bg-muted/30">Global</span>}
+                            {scene.isGlobal && <span className="px-2 text-xs rounded bg-green-100">Globaal</span>}
                             {scene.active && <span
                                 className="ml-2 px-2 py-0.5 text-xs rounded bg-green-50 text-green-700">Actief</span>}
                             {inTimeWindow && <span

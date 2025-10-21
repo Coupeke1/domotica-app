@@ -15,7 +15,6 @@ import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
 import {Settings} from '@/views/admin/Settings';
-import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -83,7 +82,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
 };
 
 const AppRoutes: React.FC = () => {
-    useAutoActivateScenes();
     return (
         <Routes>
             <Route path="/login" element={<LoginScreen/>}/>

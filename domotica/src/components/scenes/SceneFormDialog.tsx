@@ -1,4 +1,3 @@
-// src/components/scenes/SceneFormDialog.tsx
 import React, {useEffect, useMemo, useRef, useState} from "react";
 import {Controller, type SubmitHandler, useFieldArray, useForm} from "react-hook-form";
 import {Button} from "@/components/ui/button";

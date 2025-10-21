@@ -102,7 +102,16 @@ class ApiService {
     }
 
     async updateControlValue(id: number, value: ControlValue): Promise<Control> {
-        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), {value: value});
+        const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(id));
+        const mergedValue = {
+            ...(existing?.value ?? {}),
+            ...(value ?? {}),
+        };
+        const updatedControl: Partial<Control> = {
+            ...existing,
+            value: mergedValue,
+        };
+        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), updatedControl);
     }
 
     updateControl(id: number, Control: Omit<Partial<Control> & { id: number }, "id">) {

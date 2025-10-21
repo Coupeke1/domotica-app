@@ -20,6 +20,7 @@ import type {BaseScene, GlobalScene, UserScene} from "@/types";
 import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
 import {SceneFormDialog} from "@/components/scenes/SceneFormDialog.tsx";
+import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.tsx";
 
 export const Scenes: React.FC = () => {
     const {user} = useAuth();
@@ -53,6 +54,9 @@ export const Scenes: React.FC = () => {
         openEdit,
         closeEdit,
     } = useSceneFormStore();
+
+    useAutoActivateScenes();
+
 
     const [activatingSceneId, setActivatingSceneId] = useState<number | null>(null);
     const [deactivatingSceneId, setDeactivatingSceneId] = useState<number | null>(null);
