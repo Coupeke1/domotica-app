@@ -1,22 +1,26 @@
 import React from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
-import { toast } from 'sonner';
+import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Switch} from '@/components/ui/switch';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
+import {Separator} from '@/components/ui/separator';
+import {Skeleton} from '@/components/ui/skeleton';
 import {
-    Settings as SettingsIcon,
-    Shield,
-    Wifi,
     Bell,
     Database,
+    Monitor,
+    Moon,
+    RefreshCw,
     Save,
-    RefreshCw
-} from 'lucide-react';
+    Settings as SettingsIcon,
+    Shield,
+    Sun,
+    Wifi
+} from "lucide-react";
+import {toast} from 'sonner';
+import {useTheme} from "@/components/theme-provider.tsx";
 
 interface SystemSettings {
     id: string;
@@ -94,15 +98,17 @@ const updateSettings = async (settings: Partial<SystemSettings>): Promise<void> 
 export const Settings: React.FC = () => {
     const queryClient = useQueryClient();
 
-    const { data: settings, isLoading, error } = useQuery({
+    const {data: settings, isLoading, error} = useQuery({
         queryKey: ['settings'],
         queryFn: fetchSettings,
     });
+    const {theme, setTheme} = useTheme();
+
 
     const updateMutation = useMutation({
         mutationFn: updateSettings,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['settings'] });
+            queryClient.invalidateQueries({queryKey: ['settings']});
             toast.success('Instellingen succesvol opgeslagen');
         },
         onError: (error: Error) => {
@@ -120,11 +126,11 @@ export const Settings: React.FC = () => {
         if (!settings) return;
 
         const keys = path.split('.');
-        const newSettings = { ...settings };
+        const newSettings = {...settings};
         let current: any = newSettings;
 
         for (let i = 0; i < keys.length - 1; i++) {
-            current[keys[i]] = { ...current[keys[i]] };
+            current[keys[i]] = {...current[keys[i]]};
             current = current[keys[i]];
         }
 
@@ -155,17 +161,17 @@ export const Settings: React.FC = () => {
                 <div className="flex gap-2">
                     <Button
                         variant="outline"
-                        onClick={() => queryClient.invalidateQueries({ queryKey: ['settings'] })}
+                        onClick={() => queryClient.invalidateQueries({queryKey: ['settings']})}
                         disabled={isLoading}
                     >
-                        <RefreshCw className="w-4 h-4 mr-2" />
+                        <RefreshCw className="w-4 h-4 mr-2"/>
                         Vernieuwen
                     </Button>
                     <Button
                         onClick={handleSave}
                         disabled={isLoading || updateMutation.isPending}
                     >
-                        <Save className="w-4 h-4 mr-2" />
+                        <Save className="w-4 h-4 mr-2"/>
                         {updateMutation.isPending ? 'Opslaan...' : 'Opslaan'}
                     </Button>
                 </div>
@@ -176,7 +182,7 @@ export const Settings: React.FC = () => {
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            <SettingsIcon className="w-5 h-5" />
+                            <SettingsIcon className="w-5 h-5"/>
                             Algemeen
                         </CardTitle>
                         <CardDescription>
@@ -186,8 +192,8 @@ export const Settings: React.FC = () => {
                     <CardContent className="space-y-4">
                         {isLoading ? (
                             <>
-                                <Skeleton className="h-16 w-full" />
-                                <Skeleton className="h-16 w-full" />
+                                <Skeleton className="h-16 w-full"/>
+                                <Skeleton className="h-16 w-full"/>
                             </>
                         ) : (
                             <>
@@ -219,15 +225,34 @@ export const Settings: React.FC = () => {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-0.5">
-                                        <Label>Donkere modus</Label>
+                                        <Label>Thema</Label>
                                         <p className="text-sm text-muted-foreground">
-                                            Schakel tussen lichte en donkere interface
+                                            Wissel tussen licht, donker of systeemthema
                                         </p>
                                     </div>
-                                    <Switch
-                                        checked={settings?.darkMode || false}
-                                        onCheckedChange={(checked) => updateSetting('darkMode', checked)}
-                                    />
+                                    <div className="flex gap-2">
+                                        <Button
+                                            variant={theme === "light" ? "default" : "outline"}
+                                            size="icon"
+                                            onClick={() => setTheme("light")}
+                                            title="Licht thema">
+                                            <Sun className="w-4 h-4"/>
+                                        </Button>
+                                        <Button
+                                            variant={theme === "dark" ? "default" : "outline"}
+                                            size="icon"
+                                            onClick={() => setTheme("dark")}
+                                            title="Donker thema">
+                                            <Moon className="w-4 h-4"/>
+                                        </Button>
+                                        <Button
+                                            variant={theme === "system" ? "default" : "outline"}
+                                            size="icon"
+                                            onClick={() => setTheme("system")}
+                                            title="Systeemthema">
+                                            <Monitor className="w-4 h-4"/>
+                                        </Button>
+                                    </div>
                                 </div>
                             </>
                         )}
@@ -238,7 +263,7 @@ export const Settings: React.FC = () => {
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            <Bell className="w-5 h-5" />
+                            <Bell className="w-5 h-5"/>
                             Meldingen
                         </CardTitle>
                         <CardDescription>
@@ -248,9 +273,9 @@ export const Settings: React.FC = () => {
                     <CardContent className="space-y-4">
                         {isLoading ? (
                             <>
-                                <Skeleton className="h-12 w-full" />
-                                <Skeleton className="h-12 w-full" />
-                                <Skeleton className="h-12 w-full" />
+                                <Skeleton className="h-12 w-full"/>
+                                <Skeleton className="h-12 w-full"/>
+                                <Skeleton className="h-12 w-full"/>
                             </>
                         ) : (
                             <>
@@ -261,7 +286,7 @@ export const Settings: React.FC = () => {
                                         onCheckedChange={(checked) => updateSetting('notifications.email', checked)}
                                     />
                                 </div>
-                                <Separator />
+                                <Separator/>
                                 <div className="flex items-center justify-between">
                                     <Label>Push meldingen</Label>
                                     <Switch
@@ -269,7 +294,7 @@ export const Settings: React.FC = () => {
                                         onCheckedChange={(checked) => updateSetting('notifications.push', checked)}
                                     />
                                 </div>
-                                <Separator />
+                                <Separator/>
                                 <div className="flex items-center justify-between">
                                     <Label>Apparaat offline meldingen</Label>
                                     <Switch
@@ -277,7 +302,7 @@ export const Settings: React.FC = () => {
                                         onCheckedChange={(checked) => updateSetting('notifications.deviceOffline', checked)}
                                     />
                                 </div>
-                                <Separator />
+                                <Separator/>
                                 <div className="flex items-center justify-between">
                                     <Label>Lage batterij meldingen</Label>
                                     <Switch
@@ -294,7 +319,7 @@ export const Settings: React.FC = () => {
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            <Shield className="w-5 h-5" />
+                            <Shield className="w-5 h-5"/>
                             Beveiliging
                         </CardTitle>
                         <CardDescription>
@@ -304,8 +329,8 @@ export const Settings: React.FC = () => {
                     <CardContent className="space-y-4">
                         {isLoading ? (
                             <>
-                                <Skeleton className="h-16 w-full" />
-                                <Skeleton className="h-12 w-full" />
+                                <Skeleton className="h-16 w-full"/>
+                                <Skeleton className="h-12 w-full"/>
                             </>
                         ) : (
                             <>
@@ -330,7 +355,7 @@ export const Settings: React.FC = () => {
                                         onCheckedChange={(checked) => updateSetting('security.requireTwoFactor', checked)}
                                     />
                                 </div>
-                                <Separator />
+                                <Separator/>
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-0.5">
                                         <Label>Automatisch deuren vergrendelen</Label>
@@ -352,7 +377,7 @@ export const Settings: React.FC = () => {
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            <Wifi className="w-5 h-5" />
+                            <Wifi className="w-5 h-5"/>
                             Netwerk
                         </CardTitle>
                         <CardDescription>
@@ -362,8 +387,8 @@ export const Settings: React.FC = () => {
                     <CardContent className="space-y-4">
                         {isLoading ? (
                             <>
-                                <Skeleton className="h-16 w-full" />
-                                <Skeleton className="h-16 w-full" />
+                                <Skeleton className="h-16 w-full"/>
+                                <Skeleton className="h-16 w-full"/>
                             </>
                         ) : (
                             <>
@@ -403,7 +428,7 @@ export const Settings: React.FC = () => {
                 <Card>
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
-                            <Database className="w-5 h-5" />
+                            <Database className="w-5 h-5"/>
                             Systeem
                         </CardTitle>
                         <CardDescription>
@@ -413,8 +438,8 @@ export const Settings: React.FC = () => {
                     <CardContent className="space-y-4">
                         {isLoading ? (
                             <>
-                                <Skeleton className="h-12 w-full" />
-                                <Skeleton className="h-16 w-full" />
+                                <Skeleton className="h-12 w-full"/>
+                                <Skeleton className="h-16 w-full"/>
                             </>
                         ) : (
                             <>
@@ -430,7 +455,7 @@ export const Settings: React.FC = () => {
                                         onCheckedChange={(checked) => updateSetting('system.autoBackup', checked)}
                                     />
                                 </div>
-                                <Separator />
+                                <Separator/>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label htmlFor="logLevel">Log Level</Label>

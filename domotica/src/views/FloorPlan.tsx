@@ -191,18 +191,19 @@ export const FloorPlan: React.FC = () => {
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2>Floor Plan</h2>
+                    <h2 className="text-foreground">Floor Plan</h2>
                     <p className="text-muted-foreground">Control your devices on the interactive floor map</p>
                 </div>
                 <div className="flex items-center gap-2 lg:gap-3">
-                    <Layers className="w-4 h-4"/>
+                    <Layers className="w-4 h-4 text-muted-foreground" />
                     <Select value={String(selectedFloor)} onValueChange={(v) => setSelectedFloor(Number(v))}>
                         <SelectTrigger className="w-40 lg:w-48">
-                            <SelectValue/>
+                            <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                            {floors.map(floor => <SelectItem key={floor.id}
-                                                             value={String(floor.id)}>{floor.name}</SelectItem>)}
+                            {floors.map(floor => (
+                                <SelectItem key={floor.id} value={String(floor.id)}>{floor.name}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                     <Button
@@ -222,7 +223,8 @@ export const FloorPlan: React.FC = () => {
                         </CardHeader>
                         <CardContent>
                             <div
-                                className="relative bg-gray-50 h-64 lg:h-96 rounded-lg border-2 border-dashed border-gray-300">
+                                className="relative h-64 lg:h-96 rounded-lg border-2 border-dashed border-border bg-background dark:bg-muted/20"
+                            >
                                 {currentRooms.map(room => {
                                     const roomControls = controlsByRoom[room.id] ?? [];
                                     const doorLocksInRoom = roomControls.filter(c => c.type === 'doorlock');
@@ -230,7 +232,11 @@ export const FloorPlan: React.FC = () => {
                                     return (
                                         <div
                                             key={room.id}
-                                            className={`absolute border-2 rounded cursor-pointer transition-all overflow-visible ${selectedRoom === room.id ? 'border-blue-500 bg-blue-50' : 'border-gray-400 bg-white hover:bg-gray-100'}`}
+                                            className={`absolute border-2 rounded cursor-pointer transition-all overflow-visible ${
+                                                selectedRoom === room.id
+                                                    ? 'border-primary bg-primary/10 dark:bg-primary/20'
+                                                    : 'border-border bg-card hover:bg-accent/5 dark:hover:bg-accent/10'
+                                            }`}
                                             style={{
                                                 left: `${room.x}%`,
                                                 top: `${room.y}%`,
@@ -242,7 +248,7 @@ export const FloorPlan: React.FC = () => {
                                         >
                                             <div className="relative w-full h-full">
                                                 <div className="absolute top-1 left-1 z-10 pointer-events-none">
-                                                    <p className="text-xs font-medium bg-white/80 px-1 rounded">{room.name}</p>
+                                                    <p className="text-xs font-medium bg-background/80 dark:bg-background/10 px-1 rounded">{room.name}</p>
                                                 </div>
 
                                                 <div className="absolute inset-0">
@@ -279,10 +285,14 @@ export const FloorPlan: React.FC = () => {
                                                                     openControlEdit?.(control);
                                                                 }}
                                                             >
-                                                                <div
-                                                                    className="w-6 h-6 flex items-center justify-center rounded-full bg-white/90 shadow-sm">
+                                                                <div className="w-6 h-6 flex items-center justify-center rounded-full bg-background shadow-sm border border-border">
                                                                     <Icon
-                                                                        className={`w-4 h-4 ${getControlStatus(control) ? 'text-green-600' : 'text-gray-700'}`}/>
+                                                                        className={`w-4 h-4 ${
+                                                                            getControlStatus(control)
+                                                                                ? 'text-green-600 dark:text-green-400'
+                                                                                : 'text-muted-foreground'
+                                                                        }`}
+                                                                    />
                                                                 </div>
                                                             </div>
                                                         );
@@ -306,21 +316,18 @@ export const FloorPlan: React.FC = () => {
                             <CardContent>
                                 <div className="space-y-4">
                                     <div className="flex gap-2">
-                                        <Button
-                                            onClick={() => toggleAllLightsInRoom(controls, selectedRoom, updateControl)}>Alle
-                                            lampen aan/uit</Button>
-                                        <Button onClick={() => setAllHeatings(controls, 20, updateControl)}>Verwarming
-                                            naar 20°C</Button>
+                                        <Button onClick={() => toggleAllLightsInRoom(controls, selectedRoom, updateControl)}>Alle lampen aan/uit</Button>
+                                        <Button onClick={() => setAllHeatings(controls, 20, updateControl)}>Verwarming naar 20°C</Button>
                                     </div>
 
                                     {controlsByRoom[selectedRoom]?.map(control => {
                                         const Icon = getDeviceIcon(control.type);
                                         return (
-                                            <div key={control.id} className="p-3 border rounded-lg">
+                                            <div key={control.id} className="p-3 border rounded-lg bg-card border-border">
                                                 <div className="flex items-center justify-between mb-2">
                                                     <div className="flex items-center gap-2">
-                                                        <Icon className="w-4 h-4"/>
-                                                        <span className="text-sm font-medium">{control.name}</span>
+                                                        <Icon className="w-4 h-4 text-muted-foreground" />
+                                                        <span className="text-sm font-medium text-foreground">{control.name}</span>
                                                     </div>
                                                     <Switch checked={getControlStatus(control)} onCheckedChange={() => {
                                                         let newValue: ControlValue;
@@ -347,32 +354,22 @@ export const FloorPlan: React.FC = () => {
 
                                                 {control.type === 'light' && (
                                                     <div className="space-y-2">
-                                                        <label
-                                                            className="text-xs text-muted-foreground">Brightness: {(control.value as LightControl).brightness}%</label>
-                                                        <Slider value={[(control.value as LightControl).brightness]}
-                                                                max={100} step={1}
-                                                                onValueChange={(val) => handleSliderChange(control, val)}/>
+                                                        <label className="text-xs text-muted-foreground">Brightness: {(control.value as LightControl).brightness}%</label>
+                                                        <Slider value={[(control.value as LightControl).brightness]} max={100} step={1} onValueChange={(val) => handleSliderChange(control, val)}/>
                                                     </div>
                                                 )}
 
                                                 {control.type === 'heating' && (
                                                     <div className="space-y-2">
-                                                        <label
-                                                            className="text-xs text-muted-foreground">Temperature: {(control.value as TemperatureControl).temperature}°C</label>
-                                                        <Slider
-                                                            value={[(control.value as TemperatureControl).temperature]}
-                                                            min={10} max={30} step={0.5}
-                                                            onValueChange={(val) => handleSliderChange(control, val)}/>
+                                                        <label className="text-xs text-muted-foreground">Temperature: {(control.value as TemperatureControl).temperature}°C</label>
+                                                        <Slider value={[(control.value as TemperatureControl).temperature]} min={10} max={30} step={0.5} onValueChange={(val) => handleSliderChange(control, val)}/>
                                                     </div>
                                                 )}
 
                                                 {control.type === 'audio' && (
                                                     <div className="space-y-2">
-                                                        <label
-                                                            className="text-xs text-muted-foreground">Volume: {(control.value as AudioControl).volume}</label>
-                                                        <Slider value={[(control.value as AudioControl).volume]} min={0}
-                                                                max={20} step={1}
-                                                                onValueChange={(val) => handleSliderChange(control, val)}/>
+                                                        <label className="text-xs text-muted-foreground">Volume: {(control.value as AudioControl).volume}</label>
+                                                        <Slider value={[(control.value as AudioControl).volume]} min={0} max={20} step={1} onValueChange={(val) => handleSliderChange(control, val)}/>
                                                     </div>
                                                 )}
                                             </div>
