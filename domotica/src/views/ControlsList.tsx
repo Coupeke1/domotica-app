@@ -57,7 +57,7 @@ export const ControlsList: React.FC = () => {
     };
 
     const getStatusColor = (typ: string, status: boolean) => {
-        if (!status) return 'text-gray-400';
+        if (!status) return 'text-gray-400 dark:text-gray-500';
         switch (typ) {
             case 'light':
                 return 'text-yellow-500';
@@ -279,7 +279,7 @@ export const ControlsList: React.FC = () => {
     if (isLoadingControls) {
         return (
             <div className="p-6">
-                <p>Loading controls...</p>
+                <p className="text-muted-foreground">Loading controls...</p>
             </div>
         );
     }
@@ -287,7 +287,7 @@ export const ControlsList: React.FC = () => {
     return (
         <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
             <div>
-                <h2>Bedieningselementen</h2>
+                <h2 className="text-lg font-semibold text-foreground">Bedieningselementen</h2>
                 <p className="text-muted-foreground">Lijst- en boomweergave van alle apparaten</p>
             </div>
 
@@ -300,17 +300,16 @@ export const ControlsList: React.FC = () => {
                         placeholder="Zoek apparaten..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10"
+                        className="pl-10 bg-white dark:bg-slate-800"
                     />
                 </div>
 
                 <div className="flex gap-2 items-center">
-
                     <Select value={typeFilter} onValueChange={(val) => setTypeFilter(val as any)}>
-                        <SelectTrigger className="w-44">
+                        <SelectTrigger className="w-44 bg-white dark:bg-slate-800">
                             <SelectValue placeholder="Filter op type"/>
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="bg-white dark:bg-slate-800">
                             <SelectItem value="all">Alle types</SelectItem>
                             <SelectItem value="light">Lampen</SelectItem>
                             <SelectItem value="heating">Verwarming</SelectItem>
@@ -324,9 +323,9 @@ export const ControlsList: React.FC = () => {
             {/* Controls Tree */}
             <div className="space-y-4">
                 {filteredData.map((floor, floorIndex) => (
-                    <Card key={floorIndex}>
+                    <Card key={floorIndex} className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
                         <CardHeader className="pb-3">
-                            <CardTitle className="flex items-center gap-2">
+                            <CardTitle className="flex items-center gap-2 text-foreground">
                                 <Home className="w-4 h-4"/>
                                 {floor.floor}
                                 <Badge variant="secondary" className="ml-auto">
@@ -349,7 +348,7 @@ export const ControlsList: React.FC = () => {
                                                 ) : (
                                                     <ChevronRight className="w-4 h-4 mr-2"/>
                                                 )}
-                                                <span className="font-medium">{room.name}</span>
+                                                <span className="font-medium text-foreground">{room.name}</span>
                                                 <Badge variant="outline" className="ml-auto">
                                                     {room.devices.length}
                                                 </Badge>
@@ -360,13 +359,16 @@ export const ControlsList: React.FC = () => {
                                                 const Icon = getDeviceIcon(device.type);
                                                 const control: Control | undefined = device.rawControl;
                                                 return (
-                                                    <div key={device.id} className="p-3 border rounded-lg bg-gray-50">
+                                                    <div
+                                                        key={device.id}
+                                                        className="p-3 border rounded-lg bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-zinc-700"
+                                                    >
                                                         <div className="flex items-center justify-between mb-3">
                                                             <div className="flex items-center gap-3">
                                                                 <Icon
                                                                     className={`${getStatusColor(device.type, device.status)} w-4 h-4`}/>
                                                                 <div>
-                                                                    <p className="font-medium text-sm">{device.name}</p>
+                                                                    <p className="font-medium text-sm text-foreground">{device.name}</p>
                                                                     <p className="text-xs text-muted-foreground">{device.location ?? ''}</p>
                                                                 </div>
                                                             </div>
@@ -457,7 +459,7 @@ export const ControlsList: React.FC = () => {
             </div>
 
             {filteredData.length === 0 && (
-                <Card>
+                <Card className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
                     <CardContent className="p-8 text-center">
                         <p className="text-muted-foreground">
                             Geen apparaten gevonden voor "{searchTerm}"

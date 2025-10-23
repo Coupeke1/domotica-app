@@ -24,7 +24,7 @@ interface NavigationProps {
 
 export const Navigation: React.FC<NavigationProps> = ({
                                                           isMobileMenuOpen,
-                                                          onMobileMenuClose
+                                                          onMobileMenuClose,
                                                       }) => {
     const { user } = useAuth();
     const location = useLocation();
@@ -37,10 +37,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     ];
 
     const adminNavItems = [
-        { path: '/', label: 'Dashboard', icon: Home },
-        { path: '/plattegrond', label: 'Plattegrond', icon: Map },
-        { path: '/controls', label: 'Bedienings-elementen', icon: List },
-        { path: '/scenes', label: 'Scènes', icon: Palette },
+        ...userNavItems,
         { path: '/admin/verdiepingen', label: 'Verdiepingen', icon: Layers },
         { path: '/admin/ruimten', label: 'Ruimten', icon: Building },
         { path: '/admin/apparaten', label: 'Apparaten', icon: ToggleLeft },
@@ -58,20 +55,20 @@ export const Navigation: React.FC<NavigationProps> = ({
                 const isAdminRoute = item.path.startsWith('/admin/');
 
                 return (
-                    <Link
-                        key={item.path}
-                        to={item.path}
-                        onClick={onMobileMenuClose}
-                        className="block"
-                    >
+                    <Link key={item.path} to={item.path} onClick={onMobileMenuClose} className="block">
                         <Button
                             variant={isActive ? "default" : "ghost"}
-                            className="w-full justify-start gap-2"
+                            className="w-full justify-start gap-2 transition-colors"
                         >
                             <Icon className="w-4 h-4" />
                             {item.label}
                             {user?.role === 'admin' && isAdminRoute && (
-                                <Badge variant="outline" className={`ml-auto text-xs ${isActive ? 'text-white border-white' : 'text-black'}`}>
+                                <Badge
+                                    variant="outline"
+                                    className={`ml-auto text-xs ${
+                                        isActive ? 'text-primary border-primary' : ''
+                                    }`}
+                                >
                                     Admin
                                 </Badge>
                             )}
@@ -84,14 +81,14 @@ export const Navigation: React.FC<NavigationProps> = ({
 
     return (
         <>
-            {/* Desktop Navigation - Hidden on mobile */}
-            <nav className="hidden lg:block border-r bg-white w-64 min-h-[calc(100vh-73px)]">
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:block border-r bg-background w-64 min-h-[calc(100vh-73px)] transition-colors">
                 <NavigationContent />
             </nav>
 
-            {/* Mobile Navigation Sheet */}
+            {/* Mobile Navigation */}
             <Sheet open={isMobileMenuOpen} onOpenChange={onMobileMenuClose}>
-                <SheetContent side="left" className="w-64 p-0">
+                <SheetContent side="left" className="w-64 p-0 bg-background text-foreground">
                     <SheetHeader>
                         <div className="flex items-center gap-2">
                             <img src={domotica} alt="Logo" className="w-8 h-8" />

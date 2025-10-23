@@ -51,7 +51,6 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
     return <>{children}</>;
 };
 
-// Layout component
 const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -64,14 +63,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-white dark:bg-slate-900">
             <Header onMobileMenuToggle={handleMobileMenuToggle}/>
             <div className="flex">
                 <Navigation
                     isMobileMenuOpen={isMobileMenuOpen}
                     onMobileMenuClose={handleMobileMenuClose}
                 />
-                <main className="flex-1 min-h-[calc(100vh-73px)] bg-white lg:ml-0">
+
+                <main className="flex-1 min-h-[calc(100vh-73px)] bg-gray-50 dark:bg-slate-900 lg:ml-0">
                     <div className="h-full overflow-auto">
                         {children}
                     </div>
