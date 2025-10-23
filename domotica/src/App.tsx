@@ -26,7 +26,7 @@ const queryClient = new QueryClient({
 });
 
 // Protected Route component
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     const {user} = useAuth();
 
     if (!user) {
@@ -37,7 +37,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({children}) => 
 };
 
 // Admin Route component
-const AdminRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
+const AdminRoute = ({ children }: { children: React.ReactNode }) => {
     const {user} = useAuth();
 
     if (!user) {
@@ -51,7 +51,7 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({children}) => {
     return <>{children}</>;
 };
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
+const Layout = ({ children }: { children: React.ReactNode }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const handleMobileMenuToggle = () => {
@@ -81,7 +81,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({children}) => {
     );
 };
 
-const AppRoutes: React.FC = () => {
+const AppRoutes = () => {
     return (
         <Routes>
             <Route path="/login" element={<LoginScreen/>}/>
