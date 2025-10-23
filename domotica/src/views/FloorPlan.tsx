@@ -215,8 +215,8 @@ export const FloorPlan = () => {
         <div className="p-6 space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2>Floor Plan</h2>
-                    <p className="text-muted-foreground">Control your devices on the interactive floor map</p>
+                    <h2>Plattegrond</h2>
+                    <p className="text-muted-foreground">Beheer je apparaten op een interactieve plattegrond</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <Layers className="w-4 h-4 text-muted-foreground"/>
