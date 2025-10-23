@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({ onMobileMenuToggle }) => {
                     <Button variant="ghost" size="sm" className="lg:hidden" onClick={onMobileMenuToggle}>
                         <Menu className="w-5 h-5" />
                     </Button>
-                    <img src={domotica} alt="Logo" className="w-8 h-8" />
+                    <img src={domotica} alt="Logo" className="w-8 h-8 dark:invert dark:brightness-125" />
                     <h1 className="hidden sm:block text-foreground">Domotica Management</h1>
                     <h1 className="sm:hidden text-sm text-foreground">Domotica</h1>
                 </div>
