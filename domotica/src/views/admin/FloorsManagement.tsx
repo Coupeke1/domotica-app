@@ -1,4 +1,3 @@
-import React from 'react';
 import {Card, CardContent, CardHeader} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
@@ -10,8 +9,7 @@ import {FloorFormDialog, type FloorFormValues} from "@/components/floors/FloorFo
 import {FloorCard} from "@/components/floors/FloorCard.tsx";
 import {Skeleton} from "@/components/ui/skeleton.tsx";
 
-
-export const FloorsManagement: React.FC = () => {
+export const FloorsManagement = () => {
     const {data: floors, isLoading, error} = useFloors();
     const createFloor = useCreateFloor();
     const updateFloor = useUpdateFloor();
@@ -72,7 +70,6 @@ export const FloorsManagement: React.FC = () => {
         );
     }
 
-
     return (
         <div className="p-6 space-y-6">
             {isLoading ? (
@@ -97,7 +94,7 @@ export const FloorsManagement: React.FC = () => {
                             <h2>Verdiepingen beheren</h2>
                             <p className="text-muted-foreground">Beheer de verdiepingen van uw gebouw</p>
                         </div>
-                        <Dialog open={isCreateOpen} onOpenChange={(v) => (v ? openCreate() : closeCreate())}>
+                        <Dialog open={isCreateOpen} onOpenChange={open => open ? openCreate() : closeCreate()}>
                             <DialogTrigger asChild>
                                 <Button>
                                     <Plus className="w-4 h-4 mr-2"/>
@@ -125,9 +122,9 @@ export const FloorsManagement: React.FC = () => {
                                 <Building className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
                                 <p className="text-lg font-medium mb-2">Geen verdiepingen gevonden</p>
                                 <p className="text-muted-foreground mb-4">
-                                    Maak uw eerste verdieping om te beginnen met de configuratie
+                                    Maak uw eerste verdieping om te beginnen
                                 </p>
-                                <Button onClick={() => openCreate()}>
+                                <Button onClick={openCreate}>
                                     <Plus className="w-4 h-4 mr-2"/>
                                     Eerste verdieping maken
                                 </Button>
@@ -136,7 +133,7 @@ export const FloorsManagement: React.FC = () => {
                     )}
 
                     {/* Create Dialog */}
-                    <Dialog open={isCreateOpen} onOpenChange={(v) => v || closeCreate()}>
+                    <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>Nieuwe verdieping maken</DialogTitle>
@@ -146,23 +143,21 @@ export const FloorsManagement: React.FC = () => {
                     </Dialog>
 
                     {/* Edit Dialog */}
-                    <Dialog open={isEditOpen} onOpenChange={(v) => v || closeEdit()}>
+                    <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>Verdieping bewerken</DialogTitle>
                             </DialogHeader>
                             <FloorFormDialog
                                 initialData={
-                                    editingFloor
-                                        ? {
-                                            name: editingFloor.name,
-                                            width: editingFloor.width,
-                                            height: editingFloor.height,
-                                            x: editingFloor.x,
-                                            y: editingFloor.y,
-                                            description: editingFloor.description || '',
-                                        }
-                                        : undefined
+                                    editingFloor ? {
+                                        name: editingFloor.name,
+                                        width: editingFloor.width,
+                                        height: editingFloor.height,
+                                        x: editingFloor.x,
+                                        y: editingFloor.y,
+                                        description: editingFloor.description || '',
+                                    } : undefined
                                 }
                                 onSubmit={handleUpdate}
                                 isLoading={updateFloor.isPending}
@@ -173,4 +168,4 @@ export const FloorsManagement: React.FC = () => {
             )}
         </div>
     );
-}
+};

@@ -20,11 +20,11 @@ export interface SceneFormValues {
     image?: string | null;
     isGlobal?: boolean;
     controls: SceneControlForm[];
-    startHour?: string | null; // "HH:MM"
-    endHour?: string | null;   // "HH:MM"
+    startHour?: string | null;
+    endHour?: string | null;
 }
 
-const timePattern = /^\d{2}:\d{2}$/; // "HH:MM"
+const timePattern = /^\d{2}:\d{2}$/;
 
 export function SceneFormDialog({
                                     initialData,
@@ -104,11 +104,15 @@ export function SceneFormDialog({
         });
     };
 
-    const ValueEditor: React.FC<{
+    const ValueEditor = React.memo(({
+                                        controlId,
+                                        value,
+                                        onChange,
+                                    }: {
         controlId: number;
         value: ControlValue;
         onChange: (val: ControlValue) => void;
-    }> = React.memo(({controlId, value, onChange}) => {
+    }) => {
         const ctrl = useMemo(() => controls.find((c) => c.id === controlId) ?? null, [controlId]);
 
         if (!ctrl) return <div className="text-sm text-muted-foreground">Selecteer een apparaat</div>;
@@ -190,7 +194,6 @@ export function SceneFormDialog({
             );
         }
 
-        //TODO echte sounds en playlisten ophalen
         if (ctrl.type === "audio") {
             return (
                 <div className="flex flex-col gap-2">
@@ -237,13 +240,12 @@ export function SceneFormDialog({
 
         return <div className="text-sm text-muted-foreground">Geen instelbare waarden voor dit type.</div>;
     });
-    ValueEditor.displayName = "ValueEditor";
 
+    ValueEditor.displayName = "ValueEditor";
 
     const submit: SubmitHandler<SceneFormValues> = (data) => {
         if (!data.name || data.name.trim().length === 0) return;
         if (!data.controls || data.controls.length === 0) return;
-
 
         if (data.startHour && !timePattern.test(data.startHour)) return;
         if (data.endHour && !timePattern.test(data.endHour)) return;

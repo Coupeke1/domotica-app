@@ -1,4 +1,3 @@
-import React from 'react';
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
@@ -87,23 +86,20 @@ const fetchSettings = async (): Promise<SystemSettings> => {
 
 const updateSettings = async (settings: Partial<SystemSettings>): Promise<void> => {
     await new Promise(resolve => setTimeout(resolve, 1000));
-
-    //TODO echte API call maken
     settings.id = '1';
     if (Math.random() > 0.8) {
         throw new Error('Instellingen konden niet worden opgeslagen');
     }
 };
 
-export const Settings: React.FC = () => {
+export const Settings = () => {
     const queryClient = useQueryClient();
+    const {theme, setTheme} = useTheme();
 
     const {data: settings, isLoading, error} = useQuery({
         queryKey: ['settings'],
         queryFn: fetchSettings,
     });
-    const {theme, setTheme} = useTheme();
-
 
     const updateMutation = useMutation({
         mutationFn: updateSettings,
@@ -115,12 +111,6 @@ export const Settings: React.FC = () => {
             toast.error(error.message || 'Er is een fout opgetreden');
         },
     });
-
-    const handleSave = () => {
-        if (settings) {
-            updateMutation.mutate(settings);
-        }
-    };
 
     const updateSetting = (path: string, value: any) => {
         if (!settings) return;
@@ -136,6 +126,12 @@ export const Settings: React.FC = () => {
 
         current[keys[keys.length - 1]] = value;
         queryClient.setQueryData(['settings'], newSettings);
+    };
+
+    const handleSave = () => {
+        if (settings) {
+            updateMutation.mutate(settings);
+        }
     };
 
     if (error) {
@@ -185,9 +181,7 @@ export const Settings: React.FC = () => {
                             <SettingsIcon className="w-5 h-5"/>
                             Algemeen
                         </CardTitle>
-                        <CardDescription>
-                            Basis configuratie van het systeem
-                        </CardDescription>
+                        <CardDescription>Basis configuratie van het systeem</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {isLoading ? (
@@ -224,32 +218,30 @@ export const Settings: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
+                                    <div>
                                         <Label>Thema</Label>
-                                        <p className="text-sm text-muted-foreground">
-                                            Wissel tussen licht, donker of systeemthema
-                                        </p>
+                                        <p className="text-sm text-muted-foreground">Wissel tussen thema's</p>
                                     </div>
                                     <div className="flex gap-2">
                                         <Button
                                             variant={theme === "light" ? "default" : "outline"}
                                             size="icon"
                                             onClick={() => setTheme("light")}
-                                            title="Licht thema">
+                                        >
                                             <Sun className="w-4 h-4"/>
                                         </Button>
                                         <Button
                                             variant={theme === "dark" ? "default" : "outline"}
                                             size="icon"
                                             onClick={() => setTheme("dark")}
-                                            title="Donker thema">
+                                        >
                                             <Moon className="w-4 h-4"/>
                                         </Button>
                                         <Button
                                             variant={theme === "system" ? "default" : "outline"}
                                             size="icon"
                                             onClick={() => setTheme("system")}
-                                            title="Systeemthema">
+                                        >
                                             <Monitor className="w-4 h-4"/>
                                         </Button>
                                     </div>
@@ -266,9 +258,7 @@ export const Settings: React.FC = () => {
                             <Bell className="w-5 h-5"/>
                             Meldingen
                         </CardTitle>
-                        <CardDescription>
-                            Configureer hoe en wanneer u meldingen ontvangt
-                        </CardDescription>
+                        <CardDescription>Configureer meldingen</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {isLoading ? (
@@ -322,9 +312,7 @@ export const Settings: React.FC = () => {
                             <Shield className="w-5 h-5"/>
                             Beveiliging
                         </CardTitle>
-                        <CardDescription>
-                            Beveiligingsinstellingen en toegangscontrole
-                        </CardDescription>
+                        <CardDescription>Beveiligingsinstellingen</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {isLoading ? (
@@ -344,11 +332,10 @@ export const Settings: React.FC = () => {
                                     />
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
-                                        <Label>Twee-factor authenticatie vereist</Label>
-                                        <p className="text-sm text-muted-foreground">
-                                            Vereist 2FA voor alle gebruikers
-                                        </p>
+                                    <div>
+                                        <Label>Twee-factor authenticatie</Label>
+                                        <p className="text-sm text-muted-foreground">Vereist 2FA voor alle
+                                            gebruikers</p>
                                     </div>
                                     <Switch
                                         checked={settings?.security.requireTwoFactor || false}
@@ -357,11 +344,10 @@ export const Settings: React.FC = () => {
                                 </div>
                                 <Separator/>
                                 <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
+                                    <div>
                                         <Label>Automatisch deuren vergrendelen</Label>
-                                        <p className="text-sm text-muted-foreground">
-                                            Vergrendel deuren automatisch na inactiviteit
-                                        </p>
+                                        <p className="text-sm text-muted-foreground">Vergrendel deuren na
+                                            inactiviteit</p>
                                     </div>
                                     <Switch
                                         checked={settings?.security.autoLockDoors || false}
@@ -380,9 +366,7 @@ export const Settings: React.FC = () => {
                             <Wifi className="w-5 h-5"/>
                             Netwerk
                         </CardTitle>
-                        <CardDescription>
-                            Netwerk en connectiviteit instellingen
-                        </CardDescription>
+                        <CardDescription>Netwerk instellingen</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {isLoading ? (
@@ -431,9 +415,7 @@ export const Settings: React.FC = () => {
                             <Database className="w-5 h-5"/>
                             Systeem
                         </CardTitle>
-                        <CardDescription>
-                            Systeemonderhoud en logging instellingen
-                        </CardDescription>
+                        <CardDescription>Systeemonderhoud</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {isLoading ? (
@@ -444,11 +426,9 @@ export const Settings: React.FC = () => {
                         ) : (
                             <>
                                 <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
+                                    <div>
                                         <Label>Automatische back-ups</Label>
-                                        <p className="text-sm text-muted-foreground">
-                                            Dagelijkse automatische back-ups van de database
-                                        </p>
+                                        <p className="text-sm text-muted-foreground">Dagelijkse back-ups</p>
                                     </div>
                                     <Switch
                                         checked={settings?.system.autoBackup || false}

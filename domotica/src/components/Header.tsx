@@ -1,4 +1,3 @@
-import React from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
@@ -9,7 +8,7 @@ interface HeaderProps {
     onMobileMenuToggle: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMobileMenuToggle }) => {
+export const Header = ({ onMobileMenuToggle }: HeaderProps) => {
     const { user, logout } = useAuth();
     if (!user) return null;
 

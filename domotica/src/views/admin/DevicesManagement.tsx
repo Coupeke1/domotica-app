@@ -1,4 +1,4 @@
-import React from 'react';
+import {useMemo, useState} from 'react';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
@@ -12,96 +12,62 @@ import {useControlFormStore} from '@/hooks/controls/useControlForm.tsx';
 import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 import {confirmDelete} from '@/components/ConfirmDelete';
-import type {AudioControl, Control, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import type {Control} from '@/types';
 import {mapFormValuesToControlValue} from '@/components/controls/controlUtils.tsx';
 
-const getDeviceIcon = (type: Control['type']) => {
-    switch (type) {
-        case 'light':
-            return Lightbulb;
-        case 'heating':
-            return Thermometer;
-        case 'audio':
-            return Music;
-        case 'doorlock':
-            return DoorOpen;
-        default:
-            return Settings;
-    }
-};
-
-const getDeviceTypeLabel = (type: Control['type']): string => {
-    switch (type) {
-        case 'light':
-            return 'Verlichting';
-        case 'heating':
-            return 'Temperatuur';
-        case 'audio':
-            return 'Muziek';
-        case 'doorlock':
-            return 'Deur';
-        default:
-            return 'Overig';
-    }
-};
-
-const getDeviceTypeColor = (type: Control['type']): string => {
-    switch (type) {
-        case 'light':
-            return 'bg-yellow-100 text-yellow-800';
-        case 'heating':
-            return 'bg-red-100 text-red-800';
-        case 'audio':
-            return 'bg-purple-100 text-purple-800';
-        case 'doorlock':
-            return 'bg-blue-100 text-blue-800';
-        default:
-            return 'bg-gray-100 text-gray-800';
-    }
+const deviceConfig = {
+    light: {icon: Lightbulb, label: 'Verlichting', color: 'bg-yellow-100 text-yellow-800'},
+    heating: {icon: Thermometer, label: 'Temperatuur', color: 'bg-red-100 text-red-800'},
+    audio: {icon: Music, label: 'Muziek', color: 'bg-purple-100 text-purple-800'},
+    doorlock: {icon: DoorOpen, label: 'Deur', color: 'bg-blue-100 text-blue-800'},
+    default: {icon: Settings, label: 'Overig', color: 'bg-gray-100 text-gray-800'}
 };
 
 const getControlStatus = (control: Control): boolean => {
-    if (control.type === 'light') return ((control.value as LightControl).on_off ?? false);
-    if (control.type === 'doorlock') return !((control.value as DoorLockControl).locked ?? true);
-    if (control.type === 'heating') return ((control.value as TemperatureControl).temperature ?? 0) > 16;
-    if (control.type === 'audio') return ((control.value as AudioControl).volume ?? 0) > 0;
-    return false;
+    const value = control.value as any;
+    switch (control.type) {
+        case 'light':
+            return value?.on_off ?? false;
+        case 'doorlock':
+            return !(value?.locked ?? true);
+        case 'heating':
+            return (value?.temperature ?? 0) > 16;
+        case 'audio':
+            return (value?.volume ?? 0) > 0;
+        default:
+            return false;
+    }
 };
 
-export const DevicesManagement: React.FC = () => {
+export const DevicesManagement = () => {
     const {data: controls = [], isLoading, error} = useControls();
     const updateControl = useUpdateControl();
     const deleteControl = useDeleteControl();
     const {data: rooms = []} = useRooms();
+    const {isEditOpen, editingControl, openEdit, closeEdit} = useControlFormStore();
 
-    const {
-        isEditOpen: isControlEditOpen,
-        editingControl,
-        openEdit: openControlEdit,
-        closeEdit: closeControlEdit,
-    } = useControlFormStore();
+    const [search, setSearch] = useState('');
+    const [typeFilter, setTypeFilter] = useState('all');
+    const [roomFilter, setRoomFilter] = useState('all');
 
-    const [search, setSearch] = React.useState('');
-    const [typeFilter, setTypeFilter] = React.useState<string>('all');
-    const [roomFilter, setRoomFilter] = React.useState<string>('all');
+    const roomMap = useMemo(() =>
+            Object.fromEntries(rooms.map(room => [room.id, room.name])),
+        [rooms]
+    );
 
-    const roomMap = React.useMemo(() => {
-        const m: Record<number, string> = {};
-        rooms.forEach((r) => (m[r.id] = r.name));
-        return m;
-    }, [rooms]);
+    const visibleControls = useMemo(() =>
+            controls.filter(control => {
+                const matchesType = typeFilter === 'all' || control.type === typeFilter;
+                const matchesRoom = roomFilter === 'all' || String(control.room) === roomFilter;
+                const matchesSearch = !search || control.name.toLowerCase().includes(search.toLowerCase());
+                return matchesType && matchesRoom && matchesSearch;
+            }),
+        [controls, search, typeFilter, roomFilter]
+    );
 
-    const visibleControls = React.useMemo(() => {
-        return controls.filter((c) => {
-            if (typeFilter !== 'all' && c.type !== typeFilter) return false;
-            if (roomFilter !== 'all' && String(c.room) !== roomFilter) return false;
-            return !(search && !c.name.toLowerCase().includes(search.toLowerCase()));
-
-        });
-    }, [controls, search, typeFilter, roomFilter]);
-
-    const handleUpdateControl = (data: ControlFormValues) => {
+    const handleUpdate = (data: ControlFormValues) => {
         if (!editingControl) return;
+
         const {defaultValue, value} = mapFormValuesToControlValue(data);
         updateControl.mutate({
             id: editingControl.id,
@@ -114,39 +80,44 @@ export const DevicesManagement: React.FC = () => {
             x: data.x,
             y: data.y,
             description: data.description,
-        }, {onSuccess: () => closeControlEdit?.()});
+        }, {onSuccess: closeEdit});
     };
 
     const handleDelete = (id: number) => {
-        confirmDelete('Weet u zeker dat u dit apparaat wilt verwijderen?', () => deleteControl.mutate(id));
+        confirmDelete('Weet u zeker dat u dit apparaat wilt verwijderen?', () =>
+            deleteControl.mutate(id)
+        );
     };
 
     if (error) {
         return (
-            <div className="p-6">
-                <div className="text-center py-12">
-                    <p className="text-red-600">Er is een fout opgetreden bij het laden van de apparaten.</p>
-                    <Button className="mt-4" onClick={() => window.location.reload()}>Opnieuw proberen</Button>
-                </div>
+            <div className="p-6 text-center py-12">
+                <p className="text-red-600">Er is een fout opgetreden bij het laden van de apparaten.</p>
+                <Button className="mt-4" onClick={() => window.location.reload()}>
+                    Opnieuw proberen
+                </Button>
             </div>
         );
     }
 
     return (
         <div className="p-6">
-            <div className="flex justify-between items-center mb-6">
-                <div>
-                    <h2>Apparaten beheren</h2>
-                    <p className="text-muted-foreground">Beheer van alle domotica apparaten</p>
-                </div>
+            <div className="mb-6">
+                <h2>Apparaten beheren</h2>
+                <p className="text-muted-foreground">Beheer van alle domotica apparaten</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                <Input placeholder="Zoek apparaten..." className="sm:max-w-xs" value={search}
-                       onChange={(e) => setSearch(e.target.value)}/>
-
-                <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v)}>
-                    <SelectTrigger className="sm:w-48"><SelectValue placeholder="Alle types"/></SelectTrigger>
+                <Input
+                    placeholder="Zoek apparaten..."
+                    className="sm:max-w-xs"
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                />
+                <Select value={typeFilter} onValueChange={setTypeFilter}>
+                    <SelectTrigger className="sm:w-48">
+                        <SelectValue placeholder="Alle types"/>
+                    </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">Alle types</SelectItem>
                         <SelectItem value="light">Verlichting</SelectItem>
@@ -155,12 +126,17 @@ export const DevicesManagement: React.FC = () => {
                         <SelectItem value="doorlock">Deur</SelectItem>
                     </SelectContent>
                 </Select>
-
-                <Select value={roomFilter} onValueChange={(v) => setRoomFilter(v)}>
-                    <SelectTrigger className="sm:w-48"><SelectValue placeholder="Alle ruimten"/></SelectTrigger>
+                <Select value={roomFilter} onValueChange={setRoomFilter}>
+                    <SelectTrigger className="sm:w-48">
+                        <SelectValue placeholder="Alle ruimten"/>
+                    </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">Alle ruimten</SelectItem>
-                        {rooms.map(r => <SelectItem key={r.id} value={String(r.id)}>{r.name}</SelectItem>)}
+                        {rooms.map(room => (
+                            <SelectItem key={room.id} value={String(room.id)}>
+                                {room.name}
+                            </SelectItem>
+                        ))}
                     </SelectContent>
                 </Select>
             </div>
@@ -169,21 +145,26 @@ export const DevicesManagement: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[...Array(6)].map((_, i) => (
                         <Card key={i}>
-                            <CardHeader><Skeleton className="h-5 w-3/4"/><Skeleton className="h-4 w-1/2"/></CardHeader>
-                            <CardContent><Skeleton className="h-20 w-full"/></CardContent>
+                            <CardHeader>
+                                <Skeleton className="h-5 w-3/4"/>
+                                <Skeleton className="h-4 w-1/2"/>
+                            </CardHeader>
+                            <CardContent>
+                                <Skeleton className="h-20 w-full"/>
+                            </CardContent>
                         </Card>
                     ))}
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {visibleControls.map(control => {
-                        const DeviceIcon = getDeviceIcon(control.type);
+                        const config = deviceConfig[control.type] || deviceConfig.default;
+                        const DeviceIcon = config.icon;
                         const isActive = getControlStatus(control);
-                        const roomName = roomMap[control.room] ?? `Ruimte ${control.room}`;
+                        const roomName = roomMap[control.room] || `Ruimte ${control.room}`;
 
                         return (
-                            <Card key={control.id}
-                                  className={`transition-all hover:shadow-md ${!isActive ? 'opacity-60' : ''}`}>
+                            <Card key={control.id} className={!isActive ? 'opacity-60' : ''}>
                                 <CardHeader>
                                     <div className="flex justify-between items-start">
                                         <div className="flex items-center gap-2">
@@ -193,35 +174,35 @@ export const DevicesManagement: React.FC = () => {
                                                 <CardDescription>{roomName}</CardDescription>
                                             </div>
                                         </div>
-
-                                        <div className="flex flex-col items-end gap-1">
-                                            <Badge
-                                                className={getDeviceTypeColor(control.type)}>{getDeviceTypeLabel(control.type)}</Badge>
-                                        </div>
+                                        <Badge className={config.color}>
+                                            {config.label}
+                                        </Badge>
                                     </div>
                                 </CardHeader>
-
                                 <CardContent>
                                     <div className="space-y-3">
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-muted-foreground">Status</span>
-                                            <div className="flex items-center gap-2">
-
-                                                <Badge
-                                                    variant={isActive ? 'default' : 'secondary'}>{isActive ? 'Actief' : 'Inactief'}</Badge>
-                                            </div>
+                                            <Badge variant={isActive ? 'default' : 'secondary'}>
+                                                {isActive ? 'Actief' : 'Inactief'}
+                                            </Badge>
                                         </div>
-
                                         <div className="flex gap-2 pt-2">
-                                            <Button variant="outline" size="sm" className="flex-1" onClick={() => {
-                                                openControlEdit(control);
-                                            }}>
-                                                <Settings className="w-3 h-3 mr-1"/> Configureren
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                className="flex-1"
+                                                onClick={() => openEdit(control)}
+                                            >
+                                                <Settings className="w-3 h-3 mr-1"/>
+                                                Configureren
                                             </Button>
-
-                                            <Button variant="ghost" size="sm" onClick={() => handleDelete(control.id)}
-                                                    className="h-8 w-8 p-0 flex items-center justify-center"
-                                                    aria-label="Verwijderen">
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => handleDelete(control.id)}
+                                                className="h-8 w-8 p-0"
+                                            >
                                                 <Trash2 className="w-4 h-4 text-red-600"/>
                                             </Button>
                                         </div>
@@ -233,17 +214,18 @@ export const DevicesManagement: React.FC = () => {
                 </div>
             )}
 
-            {controls && controls.length === 0 && (
+            {!isLoading && controls.length === 0 && (
                 <div className="text-center py-12">
                     <Settings className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
                     <h3>Geen apparaten gevonden</h3>
                 </div>
             )}
 
-            <Dialog open={Boolean(isControlEditOpen)} onOpenChange={(v) => !v && closeControlEdit?.()}>
+            <Dialog open={isEditOpen} onOpenChange={open => !open && closeEdit()}>
                 <DialogContent>
-                    <DialogHeader><DialogTitle>Apparaat bewerken</DialogTitle></DialogHeader>
-
+                    <DialogHeader>
+                        <DialogTitle>Apparaat bewerken</DialogTitle>
+                    </DialogHeader>
                     <ControlFormDialog
                         initialData={editingControl ? {
                             name: editingControl.name,
@@ -253,24 +235,16 @@ export const DevicesManagement: React.FC = () => {
                             x: editingControl.x,
                             y: editingControl.y,
                             description: editingControl.description || '',
-                            defaultValue:
-                                editingControl.type === 'light'
-                                    ? (editingControl.defaultValue as LightControl).brightness
-                                    : editingControl.type === 'heating'
-                                        ? (editingControl.defaultValue as TemperatureControl).temperature
-                                        : editingControl.type === 'audio'
-                                            ? (editingControl.defaultValue as AudioControl).volume
-                                            : (editingControl.defaultValue as DoorLockControl).locked,
-                            value:
-                                editingControl.type === 'light'
-                                    ? (editingControl.value as LightControl).brightness
-                                    : editingControl.type === 'heating'
-                                        ? (editingControl.value as TemperatureControl).temperature
-                                        : editingControl.type === 'audio'
-                                            ? (editingControl.value as AudioControl).volume
-                                            : (editingControl.value as DoorLockControl).locked,
+                            defaultValue: (editingControl.defaultValue as any)?.brightness
+                                ?? (editingControl.defaultValue as any)?.temperature
+                                ?? (editingControl.defaultValue as any)?.volume
+                                ?? (editingControl.defaultValue as any)?.locked,
+                            value: (editingControl.value as any)?.brightness
+                                ?? (editingControl.value as any)?.temperature
+                                ?? (editingControl.value as any)?.volume
+                                ?? (editingControl.value as any)?.locked,
                         } : undefined}
-                        onSubmit={handleUpdateControl}
+                        onSubmit={handleUpdate}
                         isLoading={updateControl.isPending}
                     />
                 </DialogContent>

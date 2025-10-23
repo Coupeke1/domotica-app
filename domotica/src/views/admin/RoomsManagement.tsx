@@ -1,4 +1,3 @@
-import React from 'react';
 import {Card, CardContent, CardHeader} from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
@@ -10,9 +9,7 @@ import {RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDi
 import {RoomCard} from "@/components/rooms/RoomCard.tsx";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog.tsx";
 
-
-export const RoomsManagement: React.FC = () => {
-
+export const RoomsManagement = () => {
     const {data: rooms, isLoading, error} = useRooms();
     const createRoom = useCreateRoom();
     const updateRoom = useUpdateRoom();
@@ -59,7 +56,6 @@ export const RoomsManagement: React.FC = () => {
         );
     };
 
-
     if (error) {
         return (
             <div className="p-6">
@@ -84,7 +80,7 @@ export const RoomsManagement: React.FC = () => {
                     <h2>Ruimten beheren</h2>
                     <p className="text-muted-foreground">Beheer van ruimten per verdieping</p>
                 </div>
-                <Dialog open={isCreateOpen} onOpenChange={(v) => (v ? openCreate() : closeCreate())}>
+                <Dialog open={isCreateOpen} onOpenChange={open => open ? openCreate() : closeCreate()}>
                     <DialogTrigger asChild>
                         <Button>
                             <Plus className="w-4 h-4 mr-2"/>
@@ -93,7 +89,6 @@ export const RoomsManagement: React.FC = () => {
                     </DialogTrigger>
                 </Dialog>
             </div>
-
 
             {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -128,9 +123,9 @@ export const RoomsManagement: React.FC = () => {
                         <Building className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
                         <p className="text-lg font-medium mb-2">Geen ruimtes gevonden</p>
                         <p className="text-muted-foreground mb-4">
-                            Maak uw eerste ruimte om te beginnen met de configuratie
+                            Maak uw eerste ruimte om te beginnen
                         </p>
-                        <Button onClick={() => openCreate()}>
+                        <Button onClick={openCreate}>
                             <Plus className="w-4 h-4 mr-2"/>
                             Eerste ruimte maken
                         </Button>
@@ -139,7 +134,7 @@ export const RoomsManagement: React.FC = () => {
             )}
 
             {/* Create Dialog */}
-            <Dialog open={isCreateOpen} onOpenChange={(v) => v || closeCreate()}>
+            <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Nieuwe ruimte maken</DialogTitle>
@@ -149,25 +144,23 @@ export const RoomsManagement: React.FC = () => {
             </Dialog>
 
             {/* Edit Dialog */}
-            <Dialog open={isEditOpen} onOpenChange={(v) => v || closeEdit()}>
+            <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>ruimte bewerken</DialogTitle>
+                        <DialogTitle>Ruimte bewerken</DialogTitle>
                     </DialogHeader>
                     <RoomFormDialog
                         initialData={
-                            editingRoom
-                                ? {
-                                    name: editingRoom.name,
-                                    width: editingRoom.width,
-                                    heigth: editingRoom.height,
-                                    floor: editingRoom.floor,
-                                    x: editingRoom.x,
-                                    y: editingRoom.y,
-                                    description: editingRoom.description || '',
-                                    type: editingRoom.type || 'living',
-                                }
-                                : undefined
+                            editingRoom ? {
+                                name: editingRoom.name,
+                                width: editingRoom.width,
+                                heigth: editingRoom.height,
+                                floor: editingRoom.floor,
+                                x: editingRoom.x,
+                                y: editingRoom.y,
+                                description: editingRoom.description || '',
+                                type: editingRoom.type || 'living',
+                            } : undefined
                         }
                         onSubmit={handleUpdate}
                         isLoading={updateRoom.isPending}
