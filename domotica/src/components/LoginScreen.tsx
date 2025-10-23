@@ -17,7 +17,7 @@ export const LoginScreen: React.FC = () => {
             <Card className="w-full max-w-md shadow-md">
                 <CardHeader className="text-center">
                     <CardTitle className="flex items-center justify-center gap-2">
-                        <img src={domotica} alt="Logo" className="w-8 h-8" />
+                        <img src={domotica} alt="Logo" className="w-8 h-8 dark:invert dark:brightness-125" />
                         Domotica Management
                     </CardTitle>
                     <CardDescription>Kies uw rol</CardDescription>

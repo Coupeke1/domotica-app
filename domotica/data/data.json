@@ -173,7 +173,7 @@
       },
       "value": {
         "volume": 50,
-        "playlist": "jazz"
+        "playlist": "ambient"
       },
       "room": 1,
       "x": 30,
@@ -182,7 +182,6 @@
       "id": 1
     },
     {
-      "id": 2,
       "name": "Keuken verlichting",
       "type": "light",
       "upcCode": "1234567890128",
@@ -192,12 +191,13 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 69
+        "brightness": 70
       },
       "room": 2,
       "x": 80,
       "y": 27,
-      "description": "LED strips onder keukenkastjes"
+      "description": "LED strips onder keukenkastjes",
+      "id": 2
     },
     {
       "id": 3,
@@ -208,7 +208,7 @@
         "locked": false
       },
       "value": {
-        "locked": false
+        "locked": true
       },
       "room": 3,
       "x": 10,
@@ -216,7 +216,6 @@
       "description": "Smart deurslot voordeur"
     },
     {
-      "id": 4,
       "name": "Woonkamer plafondlamp",
       "type": "light",
       "upcCode": "1234567890129",
@@ -226,12 +225,13 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 60
+        "brightness": 34
       },
       "room": 1,
       "x": 35,
       "y": 30,
-      "description": "Philips Hue plafondlamp"
+      "description": "Philips Hue plafondlamp",
+      "id": 4
     },
     {
       "id": 5,
@@ -243,8 +243,8 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
-        "brightness": 60
+        "on_off": true,
+        "brightness": 15
       },
       "room": 1,
       "x": 20,
@@ -260,7 +260,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 22
+        "temperature": 20
       },
       "room": 1,
       "x": 50,
@@ -1093,6 +1093,42 @@
       "oldValue": {},
       "newValue": {},
       "id": 22
+    },
+    {
+      "timestamp": "2025-10-23T15:03:05.717Z",
+      "action": "Scene 'Ochtend' activated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 23
+    },
+    {
+      "timestamp": "2025-10-23T15:03:36.466Z",
+      "action": "Scene 'Ochtend' deactivated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 24
+    },
+    {
+      "timestamp": "2025-10-23T15:05:07.848Z",
+      "action": "Scene 'Filmavond' activated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 25
+    },
+    {
+      "timestamp": "2025-10-23T15:05:13.714Z",
+      "action": "Scene 'Filmavond' deactivated",
+      "user": "Unknown",
+      "controlId": 3,
+      "oldValue": {},
+      "newValue": {},
+      "id": 26
     }
   ],
   "settings": [

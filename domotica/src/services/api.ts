@@ -186,7 +186,6 @@ class ApiService {
             this.getGlobalScenes()
         ]);
 
-        // deactiveer alle actieve scènes (user + global) eerst
         const deactivationPromises = [
             ...userScenes
                 .filter(s => s.active && s.id !== undefined)

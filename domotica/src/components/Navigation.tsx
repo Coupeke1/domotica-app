@@ -91,7 +91,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <SheetContent side="left" className="w-64 p-0 bg-background text-foreground">
                     <SheetHeader>
                         <div className="flex items-center gap-2">
-                            <img src={domotica} alt="Logo" className="w-8 h-8" />
+                            <img src={domotica} alt="Logo" className="w-8 h-8 dark:invert dark:brightness-125" />
                             <SheetTitle>Navigatie Menu</SheetTitle>
                         </div>
                         <SheetDescription>

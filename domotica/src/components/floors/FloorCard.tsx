@@ -1,8 +1,7 @@
-import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Edit2, Layers, Trash2 } from 'lucide-react';
-import type { Floor } from '@/types';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Edit2, Layers, Trash2} from 'lucide-react';
+import type {Floor} from '@/types';
 
 interface FloorCardProps {
     floor: Floor;
@@ -10,7 +9,7 @@ interface FloorCardProps {
     onDelete: (id: number) => void;
 }
 
-export const FloorCard: React.FC<FloorCardProps> = ({ floor, onEdit, onDelete }) => (
+export const FloorCard = ({ floor, onEdit, onDelete }: FloorCardProps) => (
     <Card>
         <CardHeader>
             <div className="flex items-start justify-between">

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Edit2, Layers, Trash2 } from 'lucide-react';
@@ -10,7 +9,7 @@ interface ControlCardProps {
     onDelete: (id: number) => void;
 }
 
-export const ControlCard: React.FC<ControlCardProps> = ({ floor, onEdit, onDelete }) => (
+export const ControlCard = ({ floor, onEdit, onDelete }: ControlCardProps) => (
     <Card>
         <CardHeader>
             <div className="flex items-start justify-between">

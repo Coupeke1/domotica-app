@@ -41,8 +41,8 @@ export const useUpdateControl = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: ({id, ...Control}: Partial<Control> & { id: number }) =>
-            apiService.updateControl(id, Control),
+        mutationFn: ({id, ...control}: Partial<Control> & { id: number }) =>
+            apiService.updateControl(id, control),
         onSuccess: (_, variables) => {
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
             void queryClient.invalidateQueries({queryKey: QUERY_KEYS.CONTROL(variables.id)});

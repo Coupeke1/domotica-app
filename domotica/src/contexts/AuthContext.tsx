@@ -1,4 +1,4 @@
-import React, {createContext, type ReactNode, useContext, useEffect, useState} from 'react';
+import {createContext, type ReactNode, useContext, useState} from 'react';
 
 interface User {
     id: number;
@@ -14,20 +14,24 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: ReactNode }> = ({children}) => {
-    const [user, setUser] = useState<User | null>(null);
+interface AuthProviderProps {
+    children: ReactNode;
+}
 
-    useEffect(() => {
+export const AuthProvider = ({ children }: AuthProviderProps) => {
+    const [user, setUser] = useState<User | null>(() => {
         const storedUser = localStorage.getItem('user');
         if (storedUser) {
             try {
-                setUser(JSON.parse(storedUser));
+                return JSON.parse(storedUser);
             } catch (e) {
                 console.error('Kon opgeslagen gebruiker niet parsen:', e);
                 localStorage.removeItem('user');
+                return null;
             }
         }
-    }, []);
+        return null;
+    });
 
     const login = (user: User) => {
         setUser(user);

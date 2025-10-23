@@ -42,68 +42,66 @@ const SceneCard: React.FC<SceneCardProps> = ({
     const isOwnedByCurrent = !!currentUserName && scene.owner === currentUserName;
     const canEdit = isAdmin || isOwnedByCurrent;
 
-    return (
-        <Card>
-            <CardContent className="space-y-3">
-                <div className="flex items-start gap-2">
-                    <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                            <h4 className="font-medium truncate">{scene.name}</h4>
-                            {scene.isGlobal && <span className="px-2 text-xs rounded bg-green-100">Globaal</span>}
-                            {scene.active && <span
-                                className="ml-2 px-2 py-0.5 text-xs rounded bg-green-50 text-green-700">Actief</span>}
-                            {inTimeWindow && <span
-                                className="ml-2 flex items-center gap-1 px-2 py-0.5 text-xs rounded bg-yellow-50 text-yellow-700"><Clock
-                                className="w-3 h-3"/> Binnen tijdslot</span>}
-                        </div>
-                        {scene.description &&
-                            <p className="text-sm text-muted-foreground truncate">{scene.description}</p>}
+    return (<Card>
+        <CardContent className="space-y-3">
+            <div className="flex items-start gap-2">
+                <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                        <h4 className="font-medium truncate">{scene.name}</h4>
+                        {scene.isGlobal && (<span
+                            className="px-2 text-xs rounded bg-green-100 dark:bg-green-900/30 text-green-900 dark:text-green-300">
+                                    Globaal
+                                </span>)}
+                        {scene.active && (<span
+                            className="ml-2 px-2 py-0.5 text-xs rounded bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300">
+                                                Actief
+                                              </span>)}
+                        {inTimeWindow && (<span
+                            className="ml-2 flex items-center gap-1 px-2 py-0.5 text-xs rounded bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300">
+                                      <Clock className="w-3 h-3"/>
+                                 Binnen tijdslot
+                             </span>)}
                     </div>
-
-                    <div className="flex flex-col items-end gap-2">
-                        <div className="text-xs text-muted-foreground text-right">{deviceCount} apparaten</div>
-                        <div className="text-xs text-muted-foreground text-right">{displayTimeRange ?? "—"}</div>
-                    </div>
+                    {scene.description &&
+                        <p className="text-sm text-muted-foreground truncate">{scene.description}</p>}
                 </div>
 
-                <div className="flex items-center gap-2">
-                    {scene.active ? (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => onDeactivate(Number(scene.id), !!scene.isGlobal)}
-                            disabled={deactivating}
-                        >
-                            <Pause className="w-4 h-4 mr-2"/>
-                            {deactivating ? "Bezig..." : "Deactiveren"}
-                        </Button>
-                    ) : (
-                        <Button
-                            size="sm"
-                            onClick={() => onActivate(Number(scene.id), !!scene.isGlobal)}
-                            disabled={activating}
-                        >
-                            <Play className="w-4 h-4 mr-2"/>
-                            {activating ? "Bezig..." : "Activeren"}
-                        </Button>
-                    )}
-
-                    {canEdit && (
-                        <Button variant="outline" size="sm" onClick={() => onEdit(scene)}>
-                            <Edit className="w-4 h-4 mr-2"/>
-                            Bewerken
-                        </Button>
-                    )}
-
-                    {canEdit && (
-                        <Button variant="ghost" size="sm" onClick={() => onDelete(Number(scene.id), !!scene.isGlobal)}>
-                            <Trash2 className="w-4 h-4"/>
-                        </Button>
-                    )}
+                <div className="flex flex-col items-end gap-2">
+                    <div className="text-xs text-muted-foreground text-right">{deviceCount} apparaten</div>
+                    <div className="text-xs text-muted-foreground text-right">{displayTimeRange ?? "—"}</div>
                 </div>
-            </CardContent>
-        </Card>
-    );
+            </div>
+
+            <div className="flex items-center gap-2">
+                {scene.active ? (<Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onDeactivate(Number(scene.id), !!scene.isGlobal)}
+                    disabled={deactivating}
+                >
+                    <Pause className="w-4 h-4 mr-2"/>
+                    {deactivating ? "Bezig..." : "Deactiveren"}
+                </Button>) : (<Button
+                    size="sm"
+                    onClick={() => onActivate(Number(scene.id), !!scene.isGlobal)}
+                    disabled={activating}
+                >
+                    <Play className="w-4 h-4 mr-2"/>
+                    {activating ? "Bezig..." : "Activeren"}
+                </Button>)}
+
+                {canEdit && (<Button variant="outline" size="sm" onClick={() => onEdit(scene)}>
+                    <Edit className="w-4 h-4 mr-2"/>
+                    Bewerken
+                </Button>)}
+
+                {canEdit && (
+                    <Button variant="ghost" size="sm" onClick={() => onDelete(Number(scene.id), !!scene.isGlobal)}>
+                        <Trash2 className="w-4 h-4"/>
+                    </Button>)}
+            </div>
+        </CardContent>
+    </Card>);
 };
 
 export default SceneCard;
