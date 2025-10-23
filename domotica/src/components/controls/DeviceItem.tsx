@@ -1,7 +1,7 @@
 import {Badge} from '@/components/ui/badge';
 import {Switch} from '@/components/ui/switch';
 import {Volume2} from 'lucide-react';
-import {DebouncedSlider} from './DebouncedSlider';
+import {DebouncedSlider} from '../DebouncedSlider.tsx';
 import type {Control} from '@/types';
 import { getDeviceIcon as getBaseIcon } from "@/components/controls/controlUtils.tsx";
 

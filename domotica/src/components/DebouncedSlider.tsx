@@ -1,5 +1,5 @@
 import {type JSX, useEffect, useRef, useState} from 'react';
-import {Slider} from '@/components/ui/slider';
+import {Slider} from '@/components/ui/slider.tsx';
 
 interface DebouncedSliderProps {
     value: number;

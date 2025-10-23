@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from "react";
+import React, {useState} from "react";
 import {AnimatePresence, motion} from "framer-motion";
 import {Card, CardContent} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
@@ -16,13 +16,13 @@ import {
     useUserScenes,
 } from "@/hooks/scenes/useScenes.tsx";
 import {useSceneFormStore} from "@/hooks/scenes/useSceneForm.tsx";
-import type {BaseScene, GlobalScene, UserScene} from "@/types";
+import type {BaseScene} from "@/types";
 import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,} from "@/components/ui/dialog.tsx";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
 import {SceneFormDialog} from "@/components/scenes/SceneFormDialog.tsx";
 import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.tsx";
 
-export const Scenes: React.FC = () => {
+export const Scenes = () => {
     const {user} = useAuth();
     const isAdmin = user?.role === "admin";
 
@@ -60,10 +60,7 @@ export const Scenes: React.FC = () => {
     const [activatingSceneId, setActivatingSceneId] = useState<number | null>(null);
     const [deactivatingSceneId, setDeactivatingSceneId] = useState<number | null>(null);
 
-    const allScenes = useMemo(
-        () => [...userScenes, ...globalScenes] as Array<UserScene | GlobalScene>,
-        [userScenes, globalScenes]
-    );
+    const allScenes = [...userScenes, ...globalScenes];
 
     const getDeviceCount = (scene: BaseScene): number => {
         if (typeof scene.devices === "number") return scene.devices;
@@ -92,10 +89,7 @@ export const Scenes: React.FC = () => {
     const handleUpdateSubmit = async (data: any) => {
         if (!editingScene) return;
         try {
-            const isGlobal =
-                !!data.isGlobal ||
-                (editingScene as any).isGlobal ||
-                (editingScene as any).owner === "System";
+            const isGlobal = !!data.isGlobal || (editingScene as any).isGlobal || (editingScene as any).owner === "System";
 
             const updateData = {
                 ...data,
@@ -150,7 +144,7 @@ export const Scenes: React.FC = () => {
     if (errorUserScenes || errorGlobalScenes) {
         return (
             <div className="p-6 text-center">
-                <p className="text-red-600 dark:text-red-400">
+                <p className="text-red-600">
                     Er is een fout opgetreden bij het laden van scènes.
                 </p>
                 <Button
@@ -166,20 +160,15 @@ export const Scenes: React.FC = () => {
 
     if (isLoadingUserScenes || isLoadingGlobalScenes) {
         return (
-            <div className="p-4 lg:p-6 space-y-4">
-                {/* skeletons: light + dark variants */}
-                <div className="h-8 w-32 rounded animate-pulse bg-gray-200 dark:bg-zinc-800"/>
-                <div className="h-40 w-full rounded-lg animate-pulse bg-gray-200 dark:bg-zinc-800"/>
+            <div className="p-6 space-y-4">
+                <div className="h-8 w-32 rounded animate-pulse bg-gray-200"/>
+                <div className="h-40 w-full rounded-lg animate-pulse bg-gray-200"/>
             </div>
         );
     }
 
     const activeScene = allScenes.find((s) => !!s.active);
-
-    const displayUserScenes = isAdmin
-        ? userScenes
-        : userScenes.filter((scene) => (scene as any).userId === user?.id);
-
+    const displayUserScenes = isAdmin ? userScenes : userScenes.filter((scene) => (scene as any).userId === user?.id);
     const hasUserScenes = displayUserScenes.length > 0;
     const hasGlobalScenes = globalScenes.length > 0;
 
@@ -187,50 +176,45 @@ export const Scenes: React.FC = () => {
     const nowMin = now.getHours() * 60 + now.getMinutes();
 
     return (
-        <div className="p-4 lg:p-6 space-y-4">
+        <div className="p-6 space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-lg font-semibold">Scènes</h2>
+                    <h2>Scènes</h2>
                     <p className="text-muted-foreground">
                         Beheer en activeer vooraf ingestelde configuraties
                     </p>
                 </div>
 
-                <Button onClick={() => openCreate()}>
+                <Button onClick={openCreate}>
                     <Plus className="w-4 h-4 mr-2"/>
                     Nieuwe scène
                 </Button>
             </div>
 
-            {/* Animated active scene */}
-            <AnimatePresence mode="wait">
+            {/* Active scene */}
+            <AnimatePresence>
                 {activeScene && (
                     <motion.div
                         key={activeScene.id}
                         initial={{opacity: 0, scale: 0.95, y: -10}}
                         animate={{opacity: 1, scale: 1, y: 0}}
                         exit={{opacity: 0, scale: 0.9, y: -10}}
-                        transition={{duration: 0.35, ease: "easeInOut"}}
+                        transition={{duration: 0.35}}
                     >
-                        {/* Use light/dark paired classes */}
-                        <Card className="bg-blue-50 border-blue-200 shadow-md dark:bg-zinc-900 dark:border-zinc-800">
+                        <Card className="bg-blue-50 border-blue-200">
                             <CardContent className="p-4">
                                 <div className="flex items-center gap-3">
                                     <motion.div
-                                        className="w-3 h-3 rounded-full bg-blue-500 dark:bg-blue-400"
+                                        className="w-3 h-3 rounded-full bg-blue-500"
                                         animate={{scale: [1, 1.4, 1]}}
-                                        transition={{
-                                            duration: 1.5,
-                                            repeat: Infinity,
-                                        }}
+                                        transition={{duration: 1.5, repeat: Infinity}}
                                     />
                                     <div>
-                                        <p className="font-medium text-foreground">
+                                        <p className="font-medium">
                                             Scène "{activeScene.name}" is momenteel actief
                                         </p>
-                                        <p className="text-sm text-blue-600 dark:text-blue-300">
-                                            {getDeviceCount(activeScene)} apparaten worden
-                                            beheerd
+                                        <p className="text-sm text-blue-600">
+                                            {getDeviceCount(activeScene)} apparaten worden beheerd
                                         </p>
                                     </div>
                                     <Button
@@ -240,17 +224,12 @@ export const Scenes: React.FC = () => {
                                         onClick={() =>
                                             handleDeactivate(
                                                 Number(activeScene.id),
-                                                (activeScene as any).isGlobal ||
-                                                (activeScene as any).owner === "System"
+                                                (activeScene as any).isGlobal || (activeScene as any).owner === "System"
                                             )
                                         }
-                                        disabled={
-                                            deactivatingSceneId === Number(activeScene.id)
-                                        }
+                                        disabled={deactivatingSceneId === Number(activeScene.id)}
                                     >
-                                        {deactivatingSceneId === Number(activeScene.id)
-                                            ? "Bezig..."
-                                            : "Deactiveren"}
+                                        {deactivatingSceneId === Number(activeScene.id) ? "Bezig..." : "Deactiveren"}
                                     </Button>
                                 </div>
                             </CardContent>
@@ -261,42 +240,24 @@ export const Scenes: React.FC = () => {
 
             {hasUserScenes && (
                 <div>
-                    <h3 className="mb-3 text-base font-semibold">
+                    <h3 className="mb-3">
                         {isAdmin ? "Alle persoonlijke scènes" : "Mijn scènes"}
                     </h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
-                        {displayUserScenes.map((scene, i) => (
+                        {displayUserScenes.map((scene) => (
                             <SceneCard
-                                key={scene.id ?? `user-${i}`}
+                                key={scene.id}
                                 scene={scene}
                                 currentUserName={user?.username}
                                 isAdmin={isAdmin}
-                                activating={
-                                    activatingSceneId === Number(scene.id ?? -1)
-                                }
-                                deactivating={
-                                    deactivatingSceneId === Number(scene.id ?? -1)
-                                }
-                                onEdit={(s) => openEdit(s)}
-                                onDelete={(id, isGlobal) =>
-                                    handleDelete(id, isGlobal)
-                                }
-                                onActivate={(id, isGlobal) =>
-                                    handleActivate(id, isGlobal)
-                                }
-                                onDeactivate={(id, isGlobal) =>
-                                    handleDeactivate(id, isGlobal)
-                                }
-                                inTimeWindow={isTimeInSlot(
-                                    scene.startHour ?? null,
-                                    scene.endHour ?? null,
-                                    nowMin
-                                )}
-                                displayTimeRange={`${normalizeToHHMM(
-                                    scene.startHour ?? null
-                                ) ?? "—"} — ${
-                                    normalizeToHHMM(scene.endHour ?? null) ?? "—"
-                                }`}
+                                activating={activatingSceneId === Number(scene.id)}
+                                deactivating={deactivatingSceneId === Number(scene.id)}
+                                onEdit={openEdit}
+                                onDelete={handleDelete}
+                                onActivate={handleActivate}
+                                onDeactivate={handleDeactivate}
+                                inTimeWindow={isTimeInSlot(scene.startHour, scene.endHour, nowMin)}
+                                displayTimeRange={`${normalizeToHHMM(scene.startHour) ?? "—"} — ${normalizeToHHMM(scene.endHour) ?? "—"}`}
                             />
                         ))}
                     </div>
@@ -305,43 +266,25 @@ export const Scenes: React.FC = () => {
 
             {hasGlobalScenes && (
                 <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-base font-semibold">
+                    <h3 className="mb-3 flex items-center gap-2">
                         <Settings className="w-4 h-4 text-muted-foreground"/>
                         Globale scènes
                     </h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
-                        {globalScenes.map((scene, i) => (
+                        {globalScenes.map((scene) => (
                             <SceneCard
-                                key={scene.id ?? `global-${i}`}
+                                key={scene.id}
                                 scene={scene}
                                 currentUserName={user?.username}
                                 isAdmin={isAdmin}
-                                activating={
-                                    activatingSceneId === Number(scene.id ?? -1)
-                                }
-                                deactivating={
-                                    deactivatingSceneId === Number(scene.id ?? -1)
-                                }
-                                onEdit={(s) => openEdit(s)}
-                                onDelete={(id, isGlobal) =>
-                                    handleDelete(id, isGlobal)
-                                }
-                                onActivate={(id, isGlobal) =>
-                                    handleActivate(id, isGlobal)
-                                }
-                                onDeactivate={(id, isGlobal) =>
-                                    handleDeactivate(id, isGlobal)
-                                }
-                                inTimeWindow={isTimeInSlot(
-                                    scene.startHour ?? null,
-                                    scene.endHour ?? null,
-                                    nowMin
-                                )}
-                                displayTimeRange={`${normalizeToHHMM(
-                                    scene.startHour ?? null
-                                ) ?? "—"} — ${
-                                    normalizeToHHMM(scene.endHour ?? null) ?? "—"
-                                }`}
+                                activating={activatingSceneId === Number(scene.id)}
+                                deactivating={deactivatingSceneId === Number(scene.id)}
+                                onEdit={openEdit}
+                                onDelete={handleDelete}
+                                onActivate={handleActivate}
+                                onDeactivate={handleDeactivate}
+                                inTimeWindow={isTimeInSlot(scene.startHour, scene.endHour, nowMin)}
+                                displayTimeRange={`${normalizeToHHMM(scene.startHour) ?? "—"} — ${normalizeToHHMM(scene.endHour) ?? "—"}`}
                             />
                         ))}
                     </div>
@@ -349,17 +292,14 @@ export const Scenes: React.FC = () => {
             )}
 
             {allScenes.length === 0 && (
-                <Card className="dark:bg-zinc-900 dark:border-zinc-800">
+                <Card>
                     <CardContent className="p-8 text-center">
                         <Palette className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
-                        <p className="text-lg font-medium mb-2 text-foreground">
-                            Geen scènes gevonden
-                        </p>
+                        <p className="text-lg font-medium mb-2">Geen scènes gevonden</p>
                         <p className="text-muted-foreground mb-4">
                             Maak uw eerste scène om snel meerdere apparaten te bedienen
                         </p>
-
-                        <Button onClick={() => openCreate()}>
+                        <Button onClick={openCreate}>
                             <Plus className="w-4 h-4 mr-2"/>
                             Eerste scène maken
                         </Button>
@@ -368,13 +308,12 @@ export const Scenes: React.FC = () => {
             )}
 
             {/* Dialogs */}
-            <Dialog open={isCreateOpen} onOpenChange={(open) => !open && closeCreate()}>
+            <Dialog open={isCreateOpen} onOpenChange={open => !open && closeCreate()}>
                 <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle>Nieuwe scène maken</DialogTitle>
                         <DialogDescription>
-                            Maak een nieuwe scène aan om meerdere apparaten tegelijk te
-                            bedienen.
+                            Maak een nieuwe scène aan om meerdere apparaten tegelijk te bedienen.
                         </DialogDescription>
                     </DialogHeader>
                     <SceneFormDialog
@@ -385,7 +324,7 @@ export const Scenes: React.FC = () => {
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={isEditOpen} onOpenChange={(open) => !open && closeEdit()}>
+            <Dialog open={isEditOpen} onOpenChange={open => !open && closeEdit()}>
                 <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle>Scène bewerken</DialogTitle>
@@ -393,9 +332,8 @@ export const Scenes: React.FC = () => {
                             Pas de instellingen van deze scène aan.
                         </DialogDescription>
                     </DialogHeader>
-
                     <SceneFormDialog
-                        initialData={editingScene ?? null}
+                        initialData={editingScene}
                         onSubmit={handleUpdateSubmit}
                         isLoading={updateScene.isPending}
                     />

@@ -1,27 +1,24 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
+import  {useState} from 'react';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {Badge} from '@/components/ui/badge';
 import {
-    Plus,
-    Edit2,
-    Trash2,
-    Users,
-    Shield,
-    User,
-    MoreHorizontal,
-    Search
-} from 'lucide-react';
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from '@/components/ui/dialog';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@/components/ui/table';
+import {Avatar, AvatarFallback} from '@/components/ui/avatar';
+import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
+import {Edit2, MoreHorizontal, Plus, Search, Shield, Trash2, User, Users} from 'lucide-react';
 
-export const UsersManagement: React.FC = () => {
+export const UsersManagement = () => {
     const [users, setUsers] = useState([
         {
             id: '1',
@@ -31,7 +28,6 @@ export const UsersManagement: React.FC = () => {
             status: 'active',
             lastLogin: '2024-10-05T10:30:00',
             created: '2024-01-10',
-            permissions: ['manage_users', 'manage_devices', 'manage_scenes']
         },
         {
             id: '2',
@@ -41,7 +37,6 @@ export const UsersManagement: React.FC = () => {
             status: 'active',
             lastLogin: '2024-10-05T14:23:00',
             created: '2024-01-15',
-            permissions: ['control_devices', 'manage_own_scenes']
         },
         {
             id: '3',
@@ -51,7 +46,6 @@ export const UsersManagement: React.FC = () => {
             status: 'inactive',
             lastLogin: '2024-09-28T16:45:00',
             created: '2024-02-20',
-            permissions: ['control_devices']
         },
         {
             id: '4',
@@ -61,7 +55,6 @@ export const UsersManagement: React.FC = () => {
             status: 'active',
             lastLogin: '2024-10-04T09:15:00',
             created: '2024-03-05',
-            permissions: ['control_devices', 'manage_own_scenes']
         },
     ]);
 
@@ -74,11 +67,6 @@ export const UsersManagement: React.FC = () => {
         setIsDialogOpen(true);
     };
 
-    const handleAdd = () => {
-        setEditingUser(null);
-        setIsDialogOpen(true);
-    };
-
     const handleDelete = (userId: string) => {
         setUsers(users.filter(u => u.id !== userId));
     };
@@ -86,13 +74,12 @@ export const UsersManagement: React.FC = () => {
     const handleToggleStatus = (userId: string) => {
         setUsers(users.map(user =>
             user.id === userId
-                ? { ...user, status: user.status === 'active' ? 'inactive' : 'active' }
+                ? {...user, status: user.status === 'active' ? 'inactive' : 'active'}
                 : user
         ));
     };
 
     const handleSave = () => {
-        // Simulate save
         setIsDialogOpen(false);
         setEditingUser(null);
     };
@@ -118,12 +105,20 @@ export const UsersManagement: React.FC = () => {
         return date.toLocaleDateString('nl-NL');
     };
 
+    const activeUsers = users.filter(u => u.status === 'active').length;
+    const adminUsers = users.filter(u => u.role === 'admin').length;
+    const todayLoggedIn = users.filter(u => {
+        const today = new Date().toDateString();
+        const loginDate = new Date(u.lastLogin).toDateString();
+        return today === loginDate;
+    }).length;
+
     return (
         <div className="p-6 space-y-6">
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="flex items-center gap-2">
-                        <Users className="w-5 h-5" />
+                        <Users className="w-5 h-5"/>
                         Gebruikers beheren
                     </h2>
                     <p className="text-muted-foreground">
@@ -133,8 +128,8 @@ export const UsersManagement: React.FC = () => {
 
                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                     <DialogTrigger asChild>
-                        <Button onClick={handleAdd}>
-                            <Plus className="w-4 h-4 mr-2" />
+                        <Button>
+                            <Plus className="w-4 h-4 mr-2"/>
                             Gebruiker toevoegen
                         </Button>
                     </DialogTrigger>
@@ -169,21 +164,11 @@ export const UsersManagement: React.FC = () => {
                                 <Label htmlFor="user-role">Rol</Label>
                                 <Select defaultValue={editingUser?.role || 'gebruiker'}>
                                     <SelectTrigger>
-                                        <SelectValue />
+                                        <SelectValue/>
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="gebruiker">
-                                            <div className="flex items-center gap-2">
-                                                <User className="w-4 h-4" />
-                                                Gebruiker
-                                            </div>
-                                        </SelectItem>
-                                        <SelectItem value="admin">
-                                            <div className="flex items-center gap-2">
-                                                <Shield className="w-4 h-4" />
-                                                Administrator
-                                            </div>
-                                        </SelectItem>
+                                        <SelectItem value="gebruiker">Gebruiker</SelectItem>
+                                        <SelectItem value="admin">Administrator</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -191,7 +176,7 @@ export const UsersManagement: React.FC = () => {
                                 <Label htmlFor="user-status">Status</Label>
                                 <Select defaultValue={editingUser?.status || 'active'}>
                                     <SelectTrigger>
-                                        <SelectValue />
+                                        <SelectValue/>
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="active">Actief</SelectItem>
@@ -202,7 +187,7 @@ export const UsersManagement: React.FC = () => {
 
                             <div className="flex gap-2 pt-4">
                                 <Button onClick={handleSave} className="flex-1">
-                                    {editingUser ? 'Wijzigingen opslaan' : 'Gebruiker maken'}
+                                    {editingUser ? 'Opslaan' : 'Gebruiker maken'}
                                 </Button>
                                 <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
                                     Annuleren
@@ -218,7 +203,7 @@ export const UsersManagement: React.FC = () => {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-3">
-                            <Users className="w-5 h-5 text-blue-600" />
+                            <Users className="w-5 h-5 text-blue-600"/>
                             <div>
                                 <p className="text-sm text-muted-foreground">Totaal gebruikers</p>
                                 <p className="text-2xl font-semibold">{users.length}</p>
@@ -230,12 +215,10 @@ export const UsersManagement: React.FC = () => {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-3">
-                            <Shield className="w-5 h-5 text-purple-600" />
+                            <Shield className="w-5 h-5 text-purple-600"/>
                             <div>
                                 <p className="text-sm text-muted-foreground">Administrators</p>
-                                <p className="text-2xl font-semibold">
-                                    {users.filter(u => u.role === 'admin').length}
-                                </p>
+                                <p className="text-2xl font-semibold">{adminUsers}</p>
                             </div>
                         </div>
                     </CardContent>
@@ -244,12 +227,10 @@ export const UsersManagement: React.FC = () => {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-3">
-                            <div className="w-5 h-5 bg-green-600 rounded"></div>
+                            <div className="w-5 h-5 bg-green-600 rounded"/>
                             <div>
                                 <p className="text-sm text-muted-foreground">Actieve gebruikers</p>
-                                <p className="text-2xl font-semibold">
-                                    {users.filter(u => u.status === 'active').length}
-                                </p>
+                                <p className="text-2xl font-semibold">{activeUsers}</p>
                             </div>
                         </div>
                     </CardContent>
@@ -258,16 +239,10 @@ export const UsersManagement: React.FC = () => {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-3">
-                            <div className="w-5 h-5 bg-orange-600 rounded"></div>
+                            <div className="w-5 h-5 bg-orange-600 rounded"/>
                             <div>
                                 <p className="text-sm text-muted-foreground">Vandaag ingelogd</p>
-                                <p className="text-2xl font-semibold">
-                                    {users.filter(u => {
-                                        const today = new Date().toDateString();
-                                        const loginDate = new Date(u.lastLogin).toDateString();
-                                        return today === loginDate;
-                                    }).length}
-                                </p>
+                                <p className="text-2xl font-semibold">{todayLoggedIn}</p>
                             </div>
                         </div>
                     </CardContent>
@@ -275,25 +250,21 @@ export const UsersManagement: React.FC = () => {
             </div>
 
             {/* Search */}
-            <div className="flex gap-4">
-                <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <Input
-                        placeholder="Zoek gebruikers..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10"
-                    />
-                </div>
+            <div className="relative max-w-md">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground"/>
+                <Input
+                    placeholder="Zoek gebruikers..."
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
+                    className="pl-10"
+                />
             </div>
 
             {/* Users Table */}
             <Card>
                 <CardHeader>
                     <CardTitle>Gebruikers overzicht</CardTitle>
-                    <CardDescription>
-                        Beheer alle gebruikersaccounts en hun rechten
-                    </CardDescription>
+                    <CardDescription>Beheer alle gebruikersaccounts en hun rechten</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -326,9 +297,9 @@ export const UsersManagement: React.FC = () => {
                                     <TableCell>
                                         <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                                             {user.role === 'admin' ? (
-                                                <><Shield className="w-3 h-3 mr-1" />Admin</>
+                                                <><Shield className="w-3 h-3 mr-1"/>Admin</>
                                             ) : (
-                                                <><User className="w-3 h-3 mr-1" />Gebruiker</>
+                                                <><User className="w-3 h-3 mr-1"/>Gebruiker</>
                                             )}
                                         </Badge>
                                     </TableCell>
@@ -347,23 +318,21 @@ export const UsersManagement: React.FC = () => {
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button variant="ghost" size="sm">
-                                                    <MoreHorizontal className="w-4 h-4" />
+                                                    <MoreHorizontal className="w-4 h-4"/>
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuItem onClick={() => handleEdit(user)}>
-                                                    <Edit2 className="w-4 h-4 mr-2" />
+                                                    <Edit2 className="w-4 h-4 mr-2"/>
                                                     Bewerken
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem onClick={() => handleToggleStatus(user.id)}>
-                                                    <User className="w-4 h-4 mr-2" />
+                                                    <User className="w-4 h-4 mr-2"/>
                                                     {user.status === 'active' ? 'Deactiveren' : 'Activeren'}
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    onClick={() => handleDelete(user.id)}
-                                                    className="text-red-600"
-                                                >
-                                                    <Trash2 className="w-4 h-4 mr-2" />
+                                                <DropdownMenuItem onClick={() => handleDelete(user.id)}
+                                                                  className="text-red-600">
+                                                    <Trash2 className="w-4 h-4 mr-2"/>
                                                     Verwijderen
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
