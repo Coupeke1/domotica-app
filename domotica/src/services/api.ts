@@ -7,7 +7,6 @@ import type {
     Floor,
     GlobalScene,
     Log,
-    Playlist,
     RecentActivity,
     Room,
     SystemSettings,
@@ -40,10 +39,6 @@ class ApiService {
 
     async getUsers(): Promise<User[]> {
         return this.get<User[]>(API_ENDPOINTS.USERS);
-    }
-
-    async getUserById(id: number): Promise<User> {
-        return this.get<User>(API_ENDPOINTS.USER_BY_ID(id));
     }
 
 // Floor API
@@ -122,11 +117,6 @@ class ApiService {
         return this.delete(API_ENDPOINTS.CONTROL_BY_ID(id));
     }
 
-    // Playlist API
-    async getPlaylists(): Promise<Playlist[]> {
-        return this.get<Playlist[]>(API_ENDPOINTS.PLAYLISTS);
-    }
-
     // Scenes
     async getGlobalScenes(): Promise<GlobalScene[]> {
         return this.get<GlobalScene[]>(API_ENDPOINTS.GLOBAL_SCENES);
@@ -146,10 +136,6 @@ class ApiService {
 
     async getUserSceneById(id: number): Promise<UserScene> {
         return this.get<UserScene>(API_ENDPOINTS.SCENE_BY_ID(id, false));
-    }
-
-    async getUserScenesByUser(userId: number): Promise<UserScene[]> {
-        return this.get<UserScene[]>(API_ENDPOINTS.USER_SCENES_BY_USER(userId));
     }
 
     async createGlobalScene(scene: Omit<GlobalScene, 'id'>): Promise<GlobalScene> {
@@ -259,7 +245,7 @@ class ApiService {
         return this.put<SystemSettings>(API_ENDPOINTS.SETTINGS_BY_ID('1'), settings);
     }
 
-    // Dashboard API (computed from existing data)
+    // Dashboard API
     async getDashboardStats(): Promise<DashboardStats> {
         const controls = await this.getControls();
 
