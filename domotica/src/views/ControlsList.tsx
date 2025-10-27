@@ -4,7 +4,7 @@ import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
 import {Search} from 'lucide-react';
-import {useFloors} from '@/hooks/floors/useFloor.tsx';
+import {useFloors} from '@/hooks/floors/useFloor.ts';
 import {useRooms} from '@/hooks/rooms/useRoom.tsx';
 import {useControls, useUpdateControl} from '@/hooks/controls/useControls.tsx';
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';

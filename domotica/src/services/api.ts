@@ -262,7 +262,7 @@ class ApiService {
         const temperatureControls = controls.filter(c => c.type === 'heating');
         const averageTemperature = temperatureControls.length > 0
             ? temperatureControls.reduce((sum, control) =>
-            sum + (control.value as any).temperatuur, 0) / temperatureControls.length
+            sum + (control.value as any).temperature, 0) / temperatureControls.length
             : 20;
 
         const lightsOn = controls.filter(control =>

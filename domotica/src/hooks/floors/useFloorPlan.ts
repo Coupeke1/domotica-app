@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useFloors} from '@/hooks/floors/useFloor';
+import {useFloors} from '@/hooks/floors/useFloor.ts';
 import {useRooms} from '@/hooks/rooms/useRoom';
 import {useControls, useCreateControl, useUpdateControl} from '@/hooks/controls/useControls';
 import {useControlFormStore} from '@/hooks/controls/useControlForm';

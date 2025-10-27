@@ -1,75 +1,25 @@
-import {useQuery} from '@tanstack/react-query';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
 import {useAuth} from '../contexts/AuthContext';
 import {Activity, Building, Layers, Lightbulb, Lock, Thermometer, Users} from 'lucide-react';
-
-// Mock API functions
-const fetchDashboardStats = async () => {
-    await new Promise(resolve => setTimeout(resolve, 800));
-    return {
-        activeDevices: {current: 24, total: 28},
-        averageTemperature: 21,
-        lightsOn: 12,
-        doorsOpen: 3,
-    };
-};
-
-const fetchAdminStats = async () => {
-    await new Promise(resolve => setTimeout(resolve, 600));
-    return {
-        totalUsers: 8,
-        floors: 3,
-        rooms: 15,
-        devices: 28,
-    };
-};
-
-const fetchRecentActivity = async () => {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    return [
-        {time: '14:23', action: 'Woonkamer verlichting ingeschakeld', user: 'Jan Peters'},
-        {time: '14:15', action: 'Slaapkamer temperatuur verhoogd naar 22°C', user: 'Maria van der Berg'},
-        {time: '13:45', action: 'Voordeur geopend', user: 'Jan Peters'},
-        {time: '13:30', action: 'Muziek scène "Ontspanning" geactiveerd', user: 'Jan Peters'},
-    ];
-};
-
-const fetchActiveScenes = async () => {
-    await new Promise(resolve => setTimeout(resolve, 700));
-    return [
-        {name: 'Thuis', rooms: ['Woonkamer', 'Keuken'], active: true},
-        {name: 'Avond', rooms: ['Woonkamer', 'Slaapkamer'], active: false},
-        {name: 'Weg', rooms: ['Alle ruimten'], active: false},
-    ];
-};
+import {
+    useActiveScenes,
+    useAdminStats,
+    useDashboardStats,
+    useRecentActivity
+} from "@/hooks/dashboard/useDashboardStats.ts";
 
 export const Dashboard = () => {
     const {user} = useAuth();
     const isAdmin = user?.role === 'admin';
 
-    const {data: dashboardStats, isLoading: isLoadingStats} = useQuery({
-        queryKey: ['dashboard-stats'],
-        queryFn: fetchDashboardStats,
-    });
+    const {data: dashboardStats, isLoading: isLoadingStats} = useDashboardStats();
+    const {data: adminStats, isLoading: isLoadingAdminStats} = useAdminStats(isAdmin);
+    const {data: recentActivity, isLoading: isLoadingActivity} = useRecentActivity();
+    const {data: activeScenes, isLoading: isLoadingScenes} = useActiveScenes();
 
-    const {data: adminStats, isLoading: isLoadingAdminStats} = useQuery({
-        queryKey: ['admin-stats'],
-        queryFn: fetchAdminStats,
-        enabled: isAdmin,
-    });
-
-    const {data: recentActivity, isLoading: isLoadingActivity} = useQuery({
-        queryKey: ['recent-activity'],
-        queryFn: fetchRecentActivity,
-    });
-
-    const {data: activeScenes, isLoading: isLoadingScenes} = useQuery({
-        queryKey: ['active-scenes'],
-        queryFn: fetchActiveScenes,
-    });
 
     return (
         <div className="p-4 lg:p-6 space-y-6">
