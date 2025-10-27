@@ -12,3 +12,9 @@ export const getRoomsDisplay = (scene: BaseScene): string => {
         .map(r => (typeof r === "string" ? r : typeof r === "number" ? String(r) : (r as any).name ?? String((r as any).id)))
         .join(", ");
 };
+
+export const filterUserScenes = (scenes: BaseScene[], isAdmin: boolean, userId?: string | number) => {
+    if (isAdmin) return scenes;
+    const userIdNum = typeof userId === 'string' ? Number(userId) : userId;
+    return scenes.filter((scene) => Number((scene as any).userId) === userIdNum);
+};

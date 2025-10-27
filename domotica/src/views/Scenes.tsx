@@ -1,30 +1,41 @@
-import {useState} from "react";
-import {AnimatePresence, motion} from "framer-motion";
-import {Card, CardContent} from "@/components/ui/card";
+import {AnimatePresence} from "framer-motion";
 import {Button} from "@/components/ui/button";
-import {useAuth} from "@/contexts/AuthContext";
-import {Palette, Plus, Settings} from "lucide-react";
-import SceneCard from "@/components/scenes/SceneCard";
-import {
-    useActivateScene,
-    useCreateGlobalScene,
-    useCreateUserScene,
-    useDeactivateScene,
-    useDeleteScene,
-    useGlobalScenes,
-    useUpdateScene,
-    useUserScenes,
-} from "@/hooks/scenes/useScenes.tsx";
-import {useSceneFormStore} from "@/hooks/scenes/useSceneForm.tsx";
-import type {BaseScene} from "@/types";
-import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
-import {SceneFormDialog} from "@/components/scenes/SceneFormDialog.tsx";
+import {Plus, Settings} from "lucide-react";
+import {useGlobalScenes, useUserScenes,} from "@/hooks/scenes/useScenes.tsx";
 import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.tsx";
+import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
+import {useSceneManagement} from "@/hooks/scenes/useSceneManagement.ts";
+import {filterUserScenes, getDeviceCount} from "@/helpers/sceneUtils.ts";
+import type {BaseScene} from "@/types";
+import {ActiveSceneCard} from "@/components/scenes/ActiveSceneCard.tsx";
+import {SceneSection} from "@/components/scenes/SceneSection.tsx";
+import {EmptyScenesState} from "@/components/scenes/EmptyScenesState.tsx";
+import {SceneDialogs} from "@/components/scenes/SceneDialog.tsx";
+import {ErrorScenesState} from "@/hooks/scenes/ErrorScenesState.tsx";
+import {LoadingScenesState} from "@/hooks/scenes/LoadingScenesState.tsx";
 
 export const Scenes = () => {
-    const {user} = useAuth();
-    const isAdmin = user?.role === "admin";
+    const {
+        user,
+        isAdmin,
+        isCreateOpen,
+        isEditOpen,
+        editingScene,
+        openCreate,
+        closeCreate,
+        openEdit,
+        closeEdit,
+        activatingSceneId,
+        deactivatingSceneId,
+        handleCreateSubmit,
+        handleUpdateSubmit,
+        handleDelete,
+        handleActivate,
+        handleDeactivate,
+        createUserScene,
+        createGlobalScene,
+        updateScene,
+    } = useSceneManagement();
 
     const {
         data: userScenes = [],
@@ -38,142 +49,28 @@ export const Scenes = () => {
         error: errorGlobalScenes,
     } = useGlobalScenes();
 
-    const createUserScene = useCreateUserScene();
-    const createGlobalScene = useCreateGlobalScene();
-    const updateScene = useUpdateScene();
-    const deleteScene = useDeleteScene();
-    const activateScene = useActivateScene();
-    const deactivateScene = useDeactivateScene();
-
-    const {
-        isCreateOpen,
-        isEditOpen,
-        editingScene,
-        openCreate,
-        closeCreate,
-        openEdit,
-        closeEdit,
-    } = useSceneFormStore();
-
     useAutoActivateScenes();
 
-    const [activatingSceneId, setActivatingSceneId] = useState<number | null>(null);
-    const [deactivatingSceneId, setDeactivatingSceneId] = useState<number | null>(null);
-
-    const allScenes = [...userScenes, ...globalScenes];
-
-    const getDeviceCount = (scene: BaseScene): number => {
-        if (typeof scene.devices === "number") return scene.devices;
-        if (Array.isArray(scene.devices)) return scene.devices.length;
-        return Array.isArray(scene.controls) ? scene.controls.length : 0;
-    };
-
-    const handleCreateSubmit = async (data: any) => {
-        try {
-            if (data.isGlobal && isAdmin) {
-                await createGlobalScene.mutateAsync(data);
-            } else {
-                const payload = {
-                    ...data,
-                    userId: Number(user?.id ?? 0),
-                    owner: user?.username ?? "",
-                };
-                await createUserScene.mutateAsync(payload);
-            }
-            closeCreate();
-        } catch (err) {
-            console.error("Failed to create scene", err);
-        }
-    };
-
-    const handleUpdateSubmit = async (data: any) => {
-        if (!editingScene) return;
-        try {
-            const isGlobal = !!data.isGlobal || (editingScene as any).isGlobal || (editingScene as any).owner === "System";
-
-            const updateData = {
-                ...data,
-                id: (editingScene as any).id,
-                ...(!isGlobal && {
-                    userId: (editingScene as any).userId,
-                    owner: (editingScene as any).owner,
-                }),
-            };
-
-            await updateScene.mutateAsync({
-                id: Number((editingScene as any).id),
-                scene: updateData,
-                isGlobal,
-            });
-            closeEdit();
-        } catch (err) {
-            console.error("Failed to update scene", err);
-        }
-    };
-
-    const handleDelete = async (id: number, isGlobal?: boolean) => {
-        try {
-            await deleteScene.mutateAsync({id, isGlobal: !!isGlobal});
-        } catch (err) {
-            console.error("Failed to delete", err);
-        }
-    };
-
-    const handleActivate = async (id: number, isGlobal?: boolean) => {
-        setActivatingSceneId(id);
-        try {
-            await activateScene.mutateAsync({id, isGlobal: !!isGlobal});
-        } catch (err) {
-            console.error("Failed to activate", err);
-        } finally {
-            setTimeout(() => setActivatingSceneId(null), 800);
-        }
-    };
-
-    const handleDeactivate = async (id: number, isGlobal?: boolean) => {
-        setDeactivatingSceneId(id);
-        try {
-            await deactivateScene.mutateAsync({id, isGlobal: !!isGlobal});
-        } catch (err) {
-            console.error("Failed to deactivate", err);
-        } finally {
-            setTimeout(() => setDeactivatingSceneId(null), 800);
-        }
-    };
-
     if (errorUserScenes || errorGlobalScenes) {
-        return (
-            <div className="p-6 text-center">
-                <p className="text-red-600">
-                    Er is een fout opgetreden bij het laden van scènes.
-                </p>
-                <Button
-                    variant="outline"
-                    className="mt-4"
-                    onClick={() => window.location.reload()}
-                >
-                    Opnieuw proberen
-                </Button>
-            </div>
-        );
+        return <ErrorScenesState/>;
     }
 
     if (isLoadingUserScenes || isLoadingGlobalScenes) {
-        return (
-            <div className="p-6 space-y-4">
-                <div className="h-8 w-32 rounded animate-pulse bg-gray-200"/>
-                <div className="h-40 w-full rounded-lg animate-pulse bg-gray-200"/>
-            </div>
-        );
+        return <LoadingScenesState/>;
     }
 
+    const allScenes = [...userScenes, ...globalScenes];
+    const displayUserScenes = filterUserScenes(userScenes, isAdmin, user?.id);
     const activeScene = allScenes.find((s) => !!s.active);
-    const displayUserScenes = isAdmin ? userScenes : userScenes.filter((scene) => (scene as any).userId === user?.id);
-    const hasUserScenes = displayUserScenes.length > 0;
-    const hasGlobalScenes = globalScenes.length > 0;
 
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    const inTimeWindow = (scene: BaseScene) =>
+        isTimeInSlot(scene.startHour, scene.endHour, nowMin);
+
+    const displayTimeRange = (scene: BaseScene) =>
+        `${normalizeToHHMM(scene.startHour) ?? "—"} — ${normalizeToHHMM(scene.endHour) ?? "—"}`;
 
     return (
         <div className="p-6 space-y-6">
@@ -191,164 +88,65 @@ export const Scenes = () => {
                 </Button>
             </div>
 
-            {/* Active scene */}
             <AnimatePresence mode="wait">
                 {activeScene && (
-                    <motion.div
-                        key={activeScene.id}
-                        initial={{opacity: 0, scale: 0.95, y: -10}}
-                        animate={{opacity: 1, scale: 1, y: 0}}
-                        exit={{opacity: 0, scale: 0.9, y: -10}}
-                        transition={{duration: 0.35, ease: "easeInOut"}}
-                    >
-                        {/* Use light/dark paired classes */}
-                        <Card className="bg-blue-50 border-blue-200 shadow-md dark:bg-zinc-900 dark:border-zinc-800">
-                            <CardContent className="p-4">
-                                <div className="flex items-center gap-3">
-                                    <motion.div
-                                        className="w-3 h-3 rounded-full bg-blue-500 dark:bg-blue-400"
-                                        animate={{scale: [1, 1.4, 1]}}
-                                        transition={{
-                                            duration: 1.5,
-                                            repeat: Infinity,
-                                        }}
-                                    />
-                                    <div>
-                                        <p className="font-medium text-foreground">
-                                            Scène "{activeScene.name}" is momenteel actief
-                                        </p>
-                                        <p className="text-sm text-blue-600 dark:text-blue-300">
-                                            {getDeviceCount(activeScene)} apparaten worden
-                                            beheerd
-                                        </p>
-                                    </div>
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="ml-auto"
-                                        onClick={() =>
-                                            handleDeactivate(
-                                                Number(activeScene.id),
-                                                (activeScene as any).isGlobal ||
-                                                (activeScene as any).owner === "System"
-                                            )
-                                        }
-                                        disabled={
-                                            deactivatingSceneId === Number(activeScene.id)
-                                        }
-                                    >
-                                        {deactivatingSceneId === Number(activeScene.id)
-                                            ? "Bezig..."
-                                            : "Deactiveren"}
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    </motion.div>
+                    <ActiveSceneCard
+                        activeScene={activeScene}
+                        deactivatingSceneId={deactivatingSceneId}
+                        onDeactivate={handleDeactivate}
+                        getDeviceCount={getDeviceCount}
+                    />
                 )}
             </AnimatePresence>
 
-            {hasUserScenes && (
-                <div>
-                    <h3 className="mb-3">
-                        {isAdmin ? "Alle persoonlijke scènes" : "Mijn scènes"}
-                    </h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
-                        {displayUserScenes.map((scene) => (
-                            <SceneCard
-                                key={scene.id}
-                                scene={scene}
-                                currentUserName={user?.username}
-                                isAdmin={isAdmin}
-                                activating={activatingSceneId === Number(scene.id)}
-                                deactivating={deactivatingSceneId === Number(scene.id)}
-                                onEdit={openEdit}
-                                onDelete={handleDelete}
-                                onActivate={handleActivate}
-                                onDeactivate={handleDeactivate}
-                                inTimeWindow={isTimeInSlot(scene.startHour, scene.endHour, nowMin)}
-                                displayTimeRange={`${normalizeToHHMM(scene.startHour) ?? "—"} — ${normalizeToHHMM(scene.endHour) ?? "—"}`}
-                            />
-                        ))}
-                    </div>
-                </div>
-            )}
+            <SceneSection
+                title={isAdmin ? "Alle persoonlijke scènes" : "Mijn scènes"}
+                scenes={displayUserScenes}
+                currentUserName={user?.username}
+                isAdmin={isAdmin}
+                activatingSceneId={activatingSceneId}
+                deactivatingSceneId={deactivatingSceneId}
+                onEdit={openEdit}
+                onDelete={handleDelete}
+                onActivate={handleActivate}
+                onDeactivate={handleDeactivate}
+                inTimeWindow={inTimeWindow}
+                displayTimeRange={displayTimeRange}
+            />
 
-            {hasGlobalScenes && (
-                <div>
-                    <h3 className="mb-3 flex items-center gap-2">
-                        <Settings className="w-4 h-4 text-muted-foreground"/>
-                        Globale scènes
-                    </h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
-                        {globalScenes.map((scene) => (
-                            <SceneCard
-                                key={scene.id}
-                                scene={scene}
-                                currentUserName={user?.username}
-                                isAdmin={isAdmin}
-                                activating={activatingSceneId === Number(scene.id)}
-                                deactivating={deactivatingSceneId === Number(scene.id)}
-                                onEdit={openEdit}
-                                onDelete={handleDelete}
-                                onActivate={handleActivate}
-                                onDeactivate={handleDeactivate}
-                                inTimeWindow={isTimeInSlot(scene.startHour, scene.endHour, nowMin)}
-                                displayTimeRange={`${normalizeToHHMM(scene.startHour) ?? "—"} — ${normalizeToHHMM(scene.endHour) ?? "—"}`}
-                            />
-                        ))}
-                    </div>
-                </div>
+            {globalScenes.length > 0 && (
+                <SceneSection
+                    title="Globale scènes"
+                    scenes={globalScenes}
+                    currentUserName={user?.username}
+                    isAdmin={isAdmin}
+                    activatingSceneId={activatingSceneId}
+                    deactivatingSceneId={deactivatingSceneId}
+                    onEdit={openEdit}
+                    onDelete={handleDelete}
+                    onActivate={handleActivate}
+                    onDeactivate={handleDeactivate}
+                    inTimeWindow={inTimeWindow}
+                    displayTimeRange={displayTimeRange}
+                    icon={<Settings className="w-4 h-4 text-muted-foreground"/>}
+                />
             )}
 
             {allScenes.length === 0 && (
-                <Card>
-                    <CardContent className="p-8 text-center">
-                        <Palette className="w-12 h-12 mx-auto text-muted-foreground mb-4"/>
-                        <p className="text-lg font-medium mb-2">Geen scènes gevonden</p>
-                        <p className="text-muted-foreground mb-4">
-                            Maak uw eerste scène om snel meerdere apparaten te bedienen
-                        </p>
-                        <Button onClick={openCreate}>
-                            <Plus className="w-4 h-4 mr-2"/>
-                            Eerste scène maken
-                        </Button>
-                    </CardContent>
-                </Card>
+                <EmptyScenesState onCreate={openCreate}/>
             )}
 
-            {/* Dialogs */}
-            <Dialog open={isCreateOpen} onOpenChange={open => !open && closeCreate()}>
-                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                    <DialogHeader>
-                        <DialogTitle>Nieuwe scène maken</DialogTitle>
-                        <DialogDescription>
-                            Maak een nieuwe scène aan om meerdere apparaten tegelijk te bedienen.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <SceneFormDialog
-                        initialData={null}
-                        onSubmit={handleCreateSubmit}
-                        isLoading={createUserScene.isPending || createGlobalScene.isPending}
-                    />
-                </DialogContent>
-            </Dialog>
-
-            <Dialog open={isEditOpen} onOpenChange={open => !open && closeEdit()}>
-                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                    <DialogHeader>
-                        <DialogTitle>Scène bewerken</DialogTitle>
-                        <DialogDescription>
-                            Pas de instellingen van deze scène aan.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <SceneFormDialog
-                        initialData={editingScene}
-                        onSubmit={handleUpdateSubmit}
-                        isLoading={updateScene.isPending}
-                    />
-                </DialogContent>
-            </Dialog>
+            <SceneDialogs
+                isCreateOpen={isCreateOpen}
+                isEditOpen={isEditOpen}
+                editingScene={editingScene}
+                onCreateClose={closeCreate}
+                onEditClose={closeEdit}
+                onCreateSubmit={handleCreateSubmit}
+                onEditSubmit={handleUpdateSubmit}
+                createLoading={createUserScene.isPending || createGlobalScene.isPending}
+                updateLoading={updateScene.isPending}
+            />
         </div>
     );
 };
