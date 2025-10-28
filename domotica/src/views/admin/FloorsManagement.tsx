@@ -4,7 +4,7 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@
 import {Building, Plus} from 'lucide-react';
 import {confirmDelete} from "@/components/ConfirmDelete";
 import {useCreateFloor, useDeleteFloor, useFloors, useUpdateFloor} from '@/hooks/floors/useFloor.ts';
-import {useFloorFormStore} from "@/hooks/floors/useFloorForm.tsx";
+import {useFloorFormStore} from "@/hooks/floors/useFloorForm.ts";
 import {FloorFormDialog, type FloorFormValues} from "@/components/floors/FloorFormDialog.tsx";
 import {FloorCard} from "@/components/floors/FloorCard.tsx";
 import {Skeleton} from "@/components/ui/skeleton.tsx";

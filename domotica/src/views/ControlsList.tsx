@@ -5,12 +5,16 @@ import {Input} from '@/components/ui/input';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
 import {Search} from 'lucide-react';
 import {useFloors} from '@/hooks/floors/useFloor.ts';
-import {useRooms} from '@/hooks/rooms/useRoom.tsx';
-import {useControls, useUpdateControl} from '@/hooks/controls/useControls.tsx';
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
 import {FloorSection} from "@/components/controls/FloorSection.tsx";
+import {useRooms} from "@/hooks/rooms/useRoom.ts";
+import {useControls, useUpdateControl} from "@/hooks/controls/useControls.ts";
 
-export const ControlsList = () => {
+interface ControlsListProps {
+    favorites?: any;
+}
+
+export const ControlsList = ({favorites}: ControlsListProps) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [expandedRooms, setExpandedRooms] = useState<string[]>(['living', 'kitchen']);
     const [typeFilter, setTypeFilter] = useState<'all' | 'light' | 'heating' | 'audio' | 'doorlock'>('all');
@@ -71,7 +75,8 @@ export const ControlsList = () => {
                             brightness,
                             value,
                             volume,
-                            rawControl: control
+                            rawControl: control,
+                            isFavorite: favorites ? favorites.isFavorite(control.id) : false
                         };
                     })
                 };
@@ -194,6 +199,7 @@ export const ControlsList = () => {
                         onRoomToggle={toggleRoom}
                         onDeviceToggle={handleToggle}
                         onDeviceSliderChange={handleSliderChange}
+                        favorites={favorites}
                     />
                 ))}
             </div>

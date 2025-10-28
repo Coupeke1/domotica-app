@@ -5,9 +5,13 @@ import {FloorPlanHeader} from "@/components/floors/FloorPlanHeader.tsx";
 import {FloorPlanVisual} from "@/components/floors/FloorPlanVisual.tsx";
 import {RoomDetailsPanel} from "@/components/floors/RoomDetailsPanel.tsx";
 import {ControlDialogs} from "@/components/floors/ControlDialogs.tsx";
+import type {useFavorites} from "@/hooks/controls/useFavorites.ts";
 
+interface FloorPlanProps {
+    favorites: ReturnType<typeof useFavorites>;
+}
 
-export const FloorPlan = () => {
+export const FloorPlan = ({favorites}: FloorPlanProps) => {
     const {
         floors,
         rooms,
@@ -82,6 +86,7 @@ export const FloorPlan = () => {
                         onRoomClick={handleRoomClick}
                         onRoomDoubleClick={handleDoubleClick}
                         onControlClick={controlFormStore.openEdit}
+                        favorites={favorites}
                     />
                 </div>
 
@@ -95,6 +100,7 @@ export const FloorPlan = () => {
                         onSliderChange={handleSliderChange}
                         onToggleAllLights={handleToggleAllLights}
                         onSetAllHeatings={handleSetAllHeatings}
+                        favorites={favorites}
                     />
                 </div>
             </div>

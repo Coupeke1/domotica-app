@@ -7,14 +7,13 @@ import {LoginScreen} from '@/components/LoginScreen';
 import {Header} from '@/components/Header';
 import {Navigation} from '@/components/Navigation';
 import {Dashboard} from '@/views/Dashboard';
-import {FloorPlan} from '@/views/FloorPlan';
-import {ControlsList} from '@/views/ControlsList';
 import {Scenes} from '@/views/Scenes';
 import {FloorsManagement} from '@/views/admin/FloorsManagement';
 import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
 import {Settings} from '@/views/admin/Settings';
+import {ControlsView} from "@/components/controls/ControlsView.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -26,7 +25,7 @@ const queryClient = new QueryClient({
 });
 
 // Protected Route component
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+const ProtectedRoute = ({children}: { children: React.ReactNode }) => {
     const {user} = useAuth();
 
     if (!user) {
@@ -37,7 +36,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 // Admin Route component
-const AdminRoute = ({ children }: { children: React.ReactNode }) => {
+const AdminRoute = ({children}: { children: React.ReactNode }) => {
     const {user} = useAuth();
 
     if (!user) {
@@ -51,7 +50,7 @@ const AdminRoute = ({ children }: { children: React.ReactNode }) => {
     return <>{children}</>;
 };
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const Layout = ({children}: { children: React.ReactNode }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const handleMobileMenuToggle = () => {
@@ -92,17 +91,10 @@ const AppRoutes = () => {
                     </Layout>
                 </ProtectedRoute>
             }/>
-            <Route path="/plattegrond" element={
-                <ProtectedRoute>
-                    <Layout>
-                        <FloorPlan/>
-                    </Layout>
-                </ProtectedRoute>
-            }/>
             <Route path="/controls" element={
                 <ProtectedRoute>
                     <Layout>
-                        <ControlsList/>
+                        <ControlsView/>
                     </Layout>
                 </ProtectedRoute>
             }/>

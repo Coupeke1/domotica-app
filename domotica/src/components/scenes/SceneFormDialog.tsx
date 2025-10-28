@@ -1,7 +1,7 @@
 import type {SubmitHandler} from "react-hook-form";
 import {Button} from "@/components/ui/button";
 import {Label} from "@/components/ui/label";
-import {useControls} from "@/hooks/controls/useControls";
+import {useControls} from "@/hooks/controls/useControls.ts";
 import type {GlobalScene, UserScene} from "@/types";
 import {useSceneForm} from "@/components/scenes/hooks/useSceneForm.ts";
 import {timePattern} from "@/components/scenes/SceneForm.ts";

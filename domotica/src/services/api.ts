@@ -238,7 +238,7 @@ class ApiService {
     // Settings API
     async getSettings(): Promise<SystemSettings> {
         const settings = await this.get<SystemSettings[]>(API_ENDPOINTS.SETTINGS);
-        return settings[0]; // Return first settings object
+        return settings[0];
     }
 
     async updateSettings(settings: Partial<SystemSettings>): Promise<SystemSettings> {
