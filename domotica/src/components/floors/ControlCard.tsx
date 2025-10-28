@@ -3,6 +3,7 @@ import {DebouncedSlider} from '@/components/DebouncedSlider';
 import {getDeviceIcon} from '@/components/controls/controlUtils';
 import {Button} from '@/components/ui/button';
 import {Star} from 'lucide-react';
+import React from "react";
 
 interface ControlCardProps {
     control: any;
@@ -33,7 +34,6 @@ export function ControlCard({
         <div key={control.id} className={`p-3 border rounded-lg bg-card relative ${
             isFavorite ? 'border-yellow-400 bg-yellow-50/5 dark:bg-yellow-900/5' : ''
         }`}>
-            {/* Favorieten knop */}
             <Button
                 variant="ghost"
                 size="icon"

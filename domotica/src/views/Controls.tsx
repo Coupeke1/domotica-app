@@ -1,16 +1,16 @@
 "use client";
 
 import {useState} from 'react';
-import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
+import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs.tsx";
 import {AnimatePresence, motion} from 'framer-motion';
 import {List, Map, Star} from 'lucide-react';
 import {useFavorites} from "@/hooks/controls/useFavorites.ts";
 import {FloorPlan} from "@/views/FloorPlan.tsx";
 import {FavoritesView} from "@/views/Favorites.tsx";
-import {ControlsList} from "@/views/ControlsList.tsx";
+import {ControlsList} from "@/components/controls/ControlsList.tsx";
 
 
-export const ControlsView = () => {
+export const Controls = () => {
     const [activeTab, setActiveTab] = useState('list');
     const favorites = useFavorites();
 

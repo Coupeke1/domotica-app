@@ -24,13 +24,10 @@ export const DebouncedSlider = ({
                                 }: DebouncedSliderProps) => {
     const [localValue, setLocalValue] = useState(value);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
     useEffect(() => {
-        return () => {
-            if (timerRef.current) {
-                clearTimeout(timerRef.current);
-            }
-        };
-    }, []);
+        setLocalValue(value);
+    }, [value]);
 
     const handleValueChange = (newValue: number[]) => {
         const numericValue = newValue[0];
@@ -45,9 +42,26 @@ export const DebouncedSlider = ({
         }, delay);
     };
 
+    const formatLabel = () => {
+        if (typeof label !== 'string') return label;
+
+        if (label.startsWith('Helderheid:')) {
+            return `Helderheid: ${localValue}%`;
+        }
+        if (label.startsWith('Temperatuur:')) {
+            return `Temperatuur: ${localValue}°C`;
+        }
+        if (label.startsWith('Volume:')) {
+            return `Volume: ${localValue}`;
+        }
+        return label;
+    };
+
     return (
         <div>
-            {label && <label className="text-xs text-muted-foreground">{label}</label>}
+            {label && <label className="text-xs text-muted-foreground">
+                {formatLabel()}
+            </label>}
             <Slider
                 value={[localValue]}
                 min={min}

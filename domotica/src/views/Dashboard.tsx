@@ -14,6 +14,7 @@ import {AnimatePresence, motion, type Transition} from "framer-motion";
 import {StatCard} from "@/components/dashboard/StatCard";
 import {ActiveScenesCard} from "@/components/dashboard/ActiveSceneCard";
 import {RecentActivityCard} from "@/components/dashboard/RecentActivityCard";
+import {StatSkeleton} from "@/components/dashboard/StatSkeleton";
 
 export const Dashboard = () => {
     const {user} = useAuth();
@@ -112,6 +113,7 @@ export const Dashboard = () => {
                 </TabsList>
 
                 <AnimatePresence mode="wait">
+                    {/* --- OVERVIEW TAB --- */}
                     <TabsContent value="overview" asChild>
                         <motion.div key="overview" initial="hidden" animate="visible" exit="hidden"
                                     variants={containerVariants} transition={smoothTransition} className="space-y-2">
@@ -121,15 +123,22 @@ export const Dashboard = () => {
                             </div>
 
                             <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4" variants={containerVariants}>
-                                {overviewItems.map((item, i) => (
-                                    <motion.div key={i} variants={itemVariants}>
-                                        <StatCard {...item} isLoading={isLoadingStats}/>
-                                    </motion.div>
-                                ))}
+                                {isLoadingStats
+                                    ? Array.from({length: 4}).map((_, i) => (
+                                        <motion.div key={i} variants={itemVariants}>
+                                            <StatSkeleton/>
+                                        </motion.div>
+                                    ))
+                                    : overviewItems.map((item, i) => (
+                                        <motion.div key={i} variants={itemVariants}>
+                                            <StatCard {...item} />
+                                        </motion.div>
+                                    ))}
                             </motion.div>
                         </motion.div>
                     </TabsContent>
 
+                    {/* --- ADMIN TAB --- */}
                     {isAdmin && (
                         <TabsContent value="admin" asChild>
                             <motion.div key="admin" initial="hidden" animate="visible" exit="hidden"
@@ -140,11 +149,17 @@ export const Dashboard = () => {
 
                                 <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4"
                                             variants={containerVariants}>
-                                    {adminItems.map((item, i) => (
-                                        <motion.div key={i} variants={itemVariants}>
-                                            <StatCard {...item} isLoading={isLoadingAdminStats}/>
-                                        </motion.div>
-                                    ))}
+                                    {isLoadingAdminStats
+                                        ? Array.from({length: 4}).map((_, i) => (
+                                            <motion.div key={i} variants={itemVariants}>
+                                                <StatSkeleton/>
+                                            </motion.div>
+                                        ))
+                                        : adminItems.map((item, i) => (
+                                            <motion.div key={i} variants={itemVariants}>
+                                                <StatCard {...item} />
+                                            </motion.div>
+                                        ))}
                                 </motion.div>
                             </motion.div>
                         </TabsContent>

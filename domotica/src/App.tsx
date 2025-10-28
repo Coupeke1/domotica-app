@@ -13,7 +13,7 @@ import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
 import {Settings} from '@/views/admin/Settings';
-import {ControlsView} from "@/components/controls/ControlsView.tsx";
+import {Controls} from "@/views/Controls.tsx";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -94,7 +94,7 @@ const AppRoutes = () => {
             <Route path="/controls" element={
                 <ProtectedRoute>
                     <Layout>
-                        <ControlsView/>
+                        <Controls/>
                     </Layout>
                 </ProtectedRoute>
             }/>

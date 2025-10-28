@@ -28,7 +28,7 @@ export const FloorSection = ({
 
     return (
         <Card className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
-            <CardHeader className="pb-3">
+            <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                     <Home className="w-4 h-4"/>
                     {floor.floor}

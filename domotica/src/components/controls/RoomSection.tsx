@@ -5,6 +5,7 @@ import {Slider} from '@/components/ui/slider';
 import {Switch} from '@/components/ui/switch';
 import {ChevronDown, ChevronRight, Lightbulb, Lock, Star, Thermometer, Volume2} from 'lucide-react';
 import type {Control} from '@/types';
+import React, {useCallback, useEffect, useRef, useState} from "react";
 
 interface RoomSectionProps {
     room: {
@@ -34,6 +35,38 @@ const getDeviceIcon = (type: string) => {
     }
 };
 
+const useDebouncedSlider = (initialValue: number, onDebouncedChange: (value: number) => void, delay = 300) => {
+    const [value, setValue] = useState(initialValue);
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        setValue(initialValue);
+    }, [initialValue]);
+
+    const handleChange = useCallback((newValue: number[]) => {
+        const numericValue = newValue[0];
+        setValue(numericValue);
+
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+        }
+
+        timerRef.current = setTimeout(() => {
+            onDebouncedChange(numericValue);
+        }, delay);
+    }, [onDebouncedChange, delay]);
+
+    useEffect(() => {
+        return () => {
+            if (timerRef.current) {
+                clearTimeout(timerRef.current);
+            }
+        };
+    }, []);
+
+    return [value, handleChange] as const;
+};
+
 export const RoomSection = ({
                                 room,
                                 isExpanded,
@@ -45,14 +78,15 @@ export const RoomSection = ({
     const handleFavoriteToggle = (deviceId: string, e: React.MouseEvent) => {
         e.stopPropagation();
         if (favorites) {
-            favorites.toggleFavorite(deviceId);
+            const numericId = Number(deviceId);
+            favorites.toggleFavorite(numericId);
         }
     };
 
     return (
         <Card className="bg-slate-50 dark:bg-slate-800 border-gray-200 dark:border-zinc-600">
             <CardHeader
-                className="pb-3 cursor-pointer"
+                className="cursor-pointer"
                 onClick={() => onToggle(room.id)}
             >
                 <CardTitle className="flex items-center gap-2 text-foreground text-base">
@@ -71,85 +105,101 @@ export const RoomSection = ({
             {isExpanded && (
                 <CardContent className="pt-0">
                     <div className="space-y-3">
-                        {room.devices.map((device) => (
-                            <div
-                                key={device.id}
-                                className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg border"
-                            >
-                                <div className="flex items-center gap-3 flex-1">
-                                    {/* Alleen favorieten knop tonen als favorites beschikbaar is */}
-                                    {favorites && (
-                                        <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            onClick={(e) => handleFavoriteToggle(device.id, e)}
-                                            className="h-8 w-8"
-                                        >
-                                            {device.isFavorite ? (
-                                                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400"/>
-                                            ) : (
-                                                <Star className="w-4 h-4 text-muted-foreground"/>
-                                            )}
-                                        </Button>
-                                    )}
+                        {room.devices.map((device) => {
+                            const [brightness, handleBrightnessChange] = useDebouncedSlider(
+                                device.brightness,
+                                (newValue) => onDeviceSliderChange(device.rawControl, newValue)
+                            );
 
-                                    {getDeviceIcon(device.type)}
+                            const [temperature, handleTemperatureChange] = useDebouncedSlider(
+                                device.value,
+                                (newValue) => onDeviceSliderChange(device.rawControl, newValue)
+                            );
 
-                                    <div className="flex-1">
-                                        <p className="font-medium text-sm">{device.name}</p>
-                                        <p className="text-xs text-muted-foreground capitalize">{device.type}</p>
+                            const [volume, handleVolumeChange] = useDebouncedSlider(
+                                device.volume,
+                                (newValue) => onDeviceSliderChange(device.rawControl, newValue)
+                            );
+
+                            return (
+                                <div
+                                    key={device.id}
+                                    className="flex items-center justify-between p-3 bg-white dark:bg-slate-700 rounded-lg border"
+                                >
+                                    <div className="flex items-center gap-3 flex-1">
+
+                                        {favorites && (
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                onClick={(e) => handleFavoriteToggle(device.id, e)}
+                                                className="h-8 w-8"
+                                            >
+                                                {device.isFavorite ? (
+                                                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400"/>
+                                                ) : (
+                                                    <Star className="w-4 h-4 text-muted-foreground"/>
+                                                )}
+                                            </Button>
+                                        )}
+
+                                        {getDeviceIcon(device.type)}
+
+                                        <div className="flex-1">
+                                            <p className="font-medium text-sm">{device.name}</p>
+                                            <p className="text-xs text-muted-foreground capitalize">{device.type}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-3">
+                                        {device.type === 'light' && device.brightness !== undefined && (
+                                            <div className="flex items-center gap-2 w-40">
+                                                <Slider
+                                                    value={[brightness]}
+                                                    onValueChange={handleBrightnessChange}
+                                                    max={100}
+                                                    step={1}
+                                                    className="flex-1"
+                                                />
+                                                <span className="text-xs w-8 text-right">{brightness}%</span>
+                                            </div>
+                                        )}
+
+                                        {device.type === 'heating' && device.value !== undefined && (
+                                            <div className="flex items-center gap-2 w-40">
+                                                <Slider
+                                                    value={[temperature]}
+                                                    onValueChange={handleTemperatureChange}
+                                                    min={10}
+                                                    max={30}
+                                                    step={0.5}
+                                                    className="flex-1"
+                                                />
+                                                <span className="text-xs w-8 text-right">{temperature}°</span>
+                                            </div>
+                                        )}
+
+                                        {device.type === 'audio' && device.volume !== undefined && (
+                                            <div className="flex items-center gap-2 w-40">
+                                                <Slider
+                                                    value={[volume]}
+                                                    onValueChange={handleVolumeChange}
+                                                    max={100}
+                                                    step={1}
+                                                    className="flex-1"
+                                                />
+                                                <span className="text-xs w-8 text-right">{volume}%</span>
+                                            </div>
+                                        )}
+
+                                        <Switch
+                                            checked={device.status}
+                                            onCheckedChange={() => onDeviceToggle(device.rawControl)}
+                                        />
                                     </div>
                                 </div>
-
-                                <div className="flex items-center gap-3">
-                                    {/* Device-specific controls */}
-                                    {device.type === 'light' && device.brightness !== undefined && (
-                                        <div className="flex items-center gap-2 w-32">
-                                            <Slider
-                                                value={[device.brightness]}
-                                                onValueChange={(value) => onDeviceSliderChange(device.rawControl, value[0])}
-                                                max={100}
-                                                step={1}
-                                                className="flex-1"
-                                            />
-                                            <span className="text-xs w-8 text-right">{device.brightness}%</span>
-                                        </div>
-                                    )}
-
-                                    {device.type === 'heating' && device.value !== undefined && (
-                                        <div className="flex items-center gap-2 w-32">
-                                            <Slider
-                                                value={[device.value]}
-                                                onValueChange={(value) => onDeviceSliderChange(device.rawControl, value[0])}
-                                                min={10}
-                                                max={30}
-                                                step={0.5}
-                                                className="flex-1"
-                                            />
-                                            <span className="text-xs w-8 text-right">{device.value}°</span>
-                                        </div>
-                                    )}
-
-                                    {device.type === 'audio' && device.volume !== undefined && (
-                                        <div className="flex items-center gap-2 w-32">
-                                            <Slider
-                                                value={[device.volume]}
-                                                onValueChange={(value) => onDeviceSliderChange(device.rawControl, value[0])}
-                                                max={100}
-                                                step={1}
-                                                className="flex-1"
-                                            />
-                                            <span className="text-xs w-8 text-right">{device.volume}%</span>
-                                        </div>
-                                    )}
-
-                                    <Switch
-                                        checked={device.status}
-                                        onCheckedChange={() => onDeviceToggle(device.rawControl)}
-                                    />
-                                </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </CardContent>
             )}

@@ -1,8 +1,8 @@
 import {useState} from 'react';
-import {Card, CardContent} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {Input} from '@/components/ui/input';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {Card, CardContent} from '@/components/ui/card.tsx';
+import {Button} from '@/components/ui/button.tsx';
+import {Input} from '@/components/ui/input.tsx';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select.tsx';
 import {Search} from 'lucide-react';
 import {useFloors} from '@/hooks/floors/useFloor.ts';
 import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
@@ -206,7 +206,7 @@ export const ControlsList = ({favorites}: ControlsListProps) => {
 
             {filteredData.length === 0 && (
                 <Card className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
-                    <CardContent className="p-8 text-center">
+                    <CardContent className="text-center">
                         <p className="text-muted-foreground">
                             Geen apparaten gevonden voor "{searchTerm}"
                         </p>
