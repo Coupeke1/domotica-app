@@ -5,10 +5,10 @@ import {Input} from '@/components/ui/input.tsx';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select.tsx';
 import {Search} from 'lucide-react';
 import {useFloors} from '@/hooks/floors/useFloor.ts';
-import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
-import {FloorSection} from "@/components/controls/FloorSection.tsx";
-import {useRooms} from "@/hooks/rooms/useRoom.ts";
-import {useControls, useUpdateControl} from "@/hooks/controls/useControls.ts";
+import {useRooms} from '@/hooks/rooms/useRoom.ts';
+import {useControls, useUpdateControl} from '@/hooks/controls/useControls.ts';
+import {FloorSection} from '@/components/controls/FloorSection.tsx';
+import {controlUtils, createControlHandlers} from '@/helpers/controlUtils.ts';
 
 interface ControlsListProps {
     favorites?: any;
@@ -26,126 +26,32 @@ export const ControlsList = ({favorites}: ControlsListProps) => {
 
     const toggleRoom = (roomId: string) => {
         setExpandedRooms(prev =>
-            prev.includes(roomId)
-                ? prev.filter(id => id !== roomId)
-                : [...prev, roomId]
+            prev.includes(roomId) ? prev.filter(id => id !== roomId) : [...prev, roomId]
         );
     };
 
-    const deviceData = floors.map(floor => {
-        const floorRooms = rooms.filter(room => room.floor === floor.id);
+    const deviceData = controlUtils(floors, rooms, controls, favorites);
 
-        return {
-            floor: floor.name,
-            rooms: floorRooms.map(room => {
-                const roomControls = controls.filter(control => control.room === room.id);
+    const filteredData = deviceData
+        .map(floor => ({
+            ...floor,
+            rooms: floor.rooms
+                .map(room => ({
+                    ...room,
+                    devices: room.devices.filter(device => {
+                        if (typeFilter !== 'all' && device.type !== typeFilter) return false;
+                        if (!searchTerm.trim()) return true;
 
-                return {
-                    id: String(room.id),
-                    name: room.name,
-                    devices: roomControls.map(control => {
-                        const baseName = control.name ?? `${control.type} ${control.id}`;
+                        const query = searchTerm.toLowerCase();
+                        return device.name.toLowerCase().includes(query) || room.name.toLowerCase().includes(query);
+                    }),
+                }))
+                .filter(room => room.devices.length > 0),
+        }))
+        .filter(floor => floor.rooms.length > 0);
 
-                        let status = false;
-                        let brightness, value, volume;
+    const {handleToggle, handleSliderChange} = createControlHandlers(updateControl);
 
-                        switch (control.type) {
-                            case 'light':
-                                status = Boolean((control.value as LightControl)?.on_off);
-                                brightness = (control.value as LightControl)?.brightness;
-                                break;
-                            case 'heating':
-                                status = ((control.value as TemperatureControl)?.temperature ?? 0) > 0;
-                                value = (control.value as TemperatureControl)?.temperature;
-                                break;
-                            case 'audio':
-                                status = ((control.value as AudioControl)?.volume ?? 0) > 0;
-                                volume = (control.value as AudioControl)?.volume;
-                                break;
-                            case 'doorlock':
-                                status = !Boolean((control.value as DoorLockControl)?.locked);
-                                break;
-                        }
-
-                        return {
-                            id: String(control.id),
-                            type: control.type,
-                            name: baseName,
-                            status,
-                            brightness,
-                            value,
-                            volume,
-                            rawControl: control,
-                            isFavorite: favorites ? favorites.isFavorite(control.id) : false
-                        };
-                    })
-                };
-            }).filter(room => room.devices.length > 0)
-        };
-    }).filter(floor => floor.rooms.length > 0);
-
-    const filteredData = deviceData.map(floor => ({
-        ...floor,
-        rooms: floor.rooms.map(room => ({
-            ...room,
-            devices: room.devices.filter(device => {
-                if (typeFilter !== 'all' && device.type !== typeFilter) return false;
-                if (!searchTerm.trim()) return true;
-
-                const query = searchTerm.toLowerCase();
-                return device.name.toLowerCase().includes(query) || room.name.toLowerCase().includes(query);
-            })
-        })).filter(room => room.devices.length > 0)
-    })).filter(floor => floor.rooms.length > 0);
-
-    const handleToggle = (control: Control) => {
-        let updatedValue: ControlValue;
-
-        switch (control.type) {
-            case 'light':
-                const lightCur = (control.value ?? {}) as LightControl;
-                updatedValue = {...lightCur, on_off: !lightCur.on_off};
-                break;
-            case 'doorlock':
-                const lockCur = (control.value ?? {}) as DoorLockControl;
-                updatedValue = {locked: !lockCur.locked};
-                break;
-            case 'audio':
-                const audioCur = (control.value ?? {}) as AudioControl;
-                updatedValue = {...audioCur, volume: audioCur.volume > 0 ? 0 : 50};
-                break;
-            case 'heating':
-                const heatCur = (control.value ?? {}) as TemperatureControl;
-                updatedValue = {temperature: heatCur.temperature > 16 ? 16 : 20};
-                break;
-            default:
-                return;
-        }
-
-        updateControl.mutate({...control, value: updatedValue});
-    };
-
-    const handleSliderChange = (control: Control, newValue: number) => {
-        let updatedValue: ControlValue;
-
-        switch (control.type) {
-            case 'light':
-                const lightCur = (control.value ?? {}) as LightControl;
-                updatedValue = {...lightCur, brightness: Math.round(newValue)};
-                break;
-            case 'heating':
-                updatedValue = {temperature: Number(newValue)};
-                break;
-            case 'audio':
-                const audioCur = (control.value ?? {}) as AudioControl;
-                updatedValue = {...audioCur, volume: Math.round(newValue)};
-                break;
-            default:
-                return;
-        }
-
-        updateControl.mutate({...control, value: updatedValue});
-    };
 
     if (isLoadingControls) {
         return (
@@ -207,9 +113,7 @@ export const ControlsList = ({favorites}: ControlsListProps) => {
             {filteredData.length === 0 && (
                 <Card className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
                     <CardContent className="text-center">
-                        <p className="text-muted-foreground">
-                            Geen apparaten gevonden voor "{searchTerm}"
-                        </p>
+                        <p className="text-muted-foreground">Geen apparaten gevonden voor "{searchTerm}"</p>
                         <Button variant="outline" onClick={() => setSearchTerm('')} className="mt-4">
                             Zoekfilter wissen
                         </Button>
