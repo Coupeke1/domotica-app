@@ -61,44 +61,50 @@ export const ControlsView = () => {
                 </TabsList>
 
                 <AnimatePresence mode="wait">
-                    <TabsContent value="list" asChild>
-                        <motion.div
-                            key="list"
-                            initial="hidden"
-                            animate="visible"
-                            exit="exit"
-                            variants={containerVariants}
-                            transition={smoothTransition}
-                        >
-                            <ControlsList favorites={favorites}/>
-                        </motion.div>
-                    </TabsContent>
+                    {activeTab === 'list' && (
+                        <TabsContent value="list" asChild forceMount>
+                            <motion.div
+                                key="list"
+                                initial="hidden"
+                                animate="visible"
+                                exit="exit"
+                                variants={containerVariants}
+                                transition={smoothTransition}
+                            >
+                                <ControlsList favorites={favorites}/>
+                            </motion.div>
+                        </TabsContent>
+                    )}
 
-                    <TabsContent value="floorplan" asChild>
-                        <motion.div
-                            key="floorplan"
-                            initial="hidden"
-                            animate="visible"
-                            exit="exit"
-                            variants={containerVariants}
-                            transition={smoothTransition}
-                        >
-                            <FloorPlan favorites={favorites}/>
-                        </motion.div>
-                    </TabsContent>
+                    {activeTab === 'floorplan' && (
+                        <TabsContent value="floorplan" asChild forceMount>
+                            <motion.div
+                                key="floorplan"
+                                initial="hidden"
+                                animate="visible"
+                                exit="exit"
+                                variants={containerVariants}
+                                transition={smoothTransition}
+                            >
+                                <FloorPlan favorites={favorites}/>
+                            </motion.div>
+                        </TabsContent>
+                    )}
 
-                    <TabsContent value="favorites" asChild>
-                        <motion.div
-                            key="favorites"
-                            initial="hidden"
-                            animate="visible"
-                            exit="exit"
-                            variants={containerVariants}
-                            transition={smoothTransition}
-                        >
-                            <FavoritesView favorites={favorites}/>
-                        </motion.div>
-                    </TabsContent>
+                    {activeTab === 'favorites' && (
+                        <TabsContent value="favorites" asChild forceMount>
+                            <motion.div
+                                key="favorites"
+                                initial="hidden"
+                                animate="visible"
+                                exit="exit"
+                                variants={containerVariants}
+                                transition={smoothTransition}
+                            >
+                                <FavoritesView favorites={favorites}/>
+                            </motion.div>
+                        </TabsContent>
+                    )}
                 </AnimatePresence>
             </Tabs>
         </div>
