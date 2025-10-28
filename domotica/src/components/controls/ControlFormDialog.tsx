@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import React from "react";
 import { getDefaultValuesForType } from "@/components/controls/controlUtils.tsx";
-import { useControls } from "@/hooks/controls/useControls.tsx";
+import { useControls } from "@/hooks/controls/useControls.ts";
 import { Lock } from "lucide-react";
 
 export interface ControlFormValues {

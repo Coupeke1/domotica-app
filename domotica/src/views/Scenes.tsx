@@ -1,8 +1,8 @@
 import {AnimatePresence} from "framer-motion";
 import {Button} from "@/components/ui/button";
 import {Plus, Settings} from "lucide-react";
-import {useGlobalScenes, useUserScenes,} from "@/hooks/scenes/useScenes.tsx";
-import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.tsx";
+import {useGlobalScenes, useUserScenes,} from "@/hooks/scenes/useScenes.ts";
+import {useAutoActivateScenes} from "@/hooks/scenes/useAutoActivateScene.ts";
 import {isTimeInSlot, normalizeToHHMM} from "@/helpers/timeUtils.ts";
 import {useSceneManagement} from "@/hooks/scenes/useSceneManagement.ts";
 import {filterUserScenes, getDeviceCount} from "@/helpers/sceneUtils.ts";
@@ -11,8 +11,8 @@ import {ActiveSceneCard} from "@/components/scenes/ActiveSceneCard.tsx";
 import {SceneSection} from "@/components/scenes/SceneSection.tsx";
 import {EmptyScenesState} from "@/components/scenes/EmptyScenesState.tsx";
 import {SceneDialogs} from "@/components/scenes/SceneDialog.tsx";
-import {ErrorScenesState} from "@/hooks/scenes/ErrorScenesState.tsx";
-import {LoadingScenesState} from "@/hooks/scenes/LoadingScenesState.tsx";
+import {ErrorScenesState} from "@/components/scenes/ErrorScenesState.tsx";
+import {LoadingScenesState} from "@/components/scenes/LoadingScenesState.tsx";
 
 export const Scenes = () => {
     const {

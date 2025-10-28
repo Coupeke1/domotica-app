@@ -13,6 +13,7 @@ interface FloorSectionProps {
     onRoomToggle: (roomId: string) => void;
     onDeviceToggle: (control: Control) => void;
     onDeviceSliderChange: (control: Control, value: number) => void;
+    favorites?: any;
 }
 
 export const FloorSection = ({
@@ -20,13 +21,14 @@ export const FloorSection = ({
                                  expandedRooms,
                                  onRoomToggle,
                                  onDeviceToggle,
-                                 onDeviceSliderChange
+                                 onDeviceSliderChange,
+                                 favorites
                              }: FloorSectionProps) => {
     const totalDevices = floor.rooms.reduce((total, room) => total + room.devices.length, 0);
 
     return (
         <Card className="bg-white dark:bg-slate-900 border-gray-200 dark:border-zinc-700">
-            <CardHeader className="pb-3">
+            <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                     <Home className="w-4 h-4"/>
                     {floor.floor}
@@ -45,6 +47,7 @@ export const FloorSection = ({
                             onToggle={onRoomToggle}
                             onDeviceToggle={onDeviceToggle}
                             onDeviceSliderChange={onDeviceSliderChange}
+                            favorites={favorites}
                         />
                     ))}
                 </div>

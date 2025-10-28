@@ -7,8 +7,8 @@ import {
     useDeactivateScene,
     useDeleteScene,
     useUpdateScene,
-} from "@/hooks/scenes/useScenes.tsx";
-import {useSceneFormStore} from "@/hooks/scenes/useSceneForm.tsx";
+} from "@/hooks/scenes/useScenes.ts";
+import {useSceneFormStore} from "@/hooks/scenes/useSceneForm.ts";
 
 export const useSceneManagement = () => {
     const {user} = useAuth();

@@ -1,8 +1,8 @@
 import {useState} from 'react';
-import {useFloors} from '@/hooks/floors/useFloor';
-import {useRooms} from '@/hooks/rooms/useRoom';
-import {useControls, useCreateControl, useUpdateControl} from '@/hooks/controls/useControls';
-import {useControlFormStore} from '@/hooks/controls/useControlForm';
+import {useFloors} from '@/hooks/floors/useFloor.ts';
+import {useRooms} from '@/hooks/rooms/useRoom.ts';
+import {useControls, useCreateControl, useUpdateControl} from '@/hooks/controls/useControls.ts';
+import {useControlFormStore} from '@/hooks/controls/useControlForm.ts';
 import type {Control} from '@/types';
 import {toast} from 'sonner';
 import {clampIntPercent, setAllHeatings, toggleAllLightsInRoom} from '@/components/controls/controlUtils';
@@ -175,7 +175,7 @@ export function useFloorPlan() {
     };
 
     return {
-        // Data
+
         floors,
         rooms: currentRooms,
         controls,
@@ -183,19 +183,16 @@ export function useFloorPlan() {
         isLoading: isLoadingFloor || isLoadingControls || isLoadingRooms,
         error: errorFloor || errorControls,
 
-        // State
         selectedFloor,
         selectedRoom,
         isEditingMode,
         tempCreatePos,
 
-        // Actions
         setSelectedFloor,
         setSelectedRoom,
         setIsEditingMode,
         setTempCreatePos,
 
-        // Methods
         getControlStatus,
         handleCreateControl,
         handleUpdateControl,
@@ -206,10 +203,8 @@ export function useFloorPlan() {
         handleToggleAllLights,
         handleSetAllHeatings,
 
-        // Form store
         controlFormStore,
 
-        // Mutations
         createControl,
         updateControl,
     };

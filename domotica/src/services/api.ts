@@ -238,7 +238,7 @@ class ApiService {
     // Settings API
     async getSettings(): Promise<SystemSettings> {
         const settings = await this.get<SystemSettings[]>(API_ENDPOINTS.SETTINGS);
-        return settings[0]; // Return first settings object
+        return settings[0];
     }
 
     async updateSettings(settings: Partial<SystemSettings>): Promise<SystemSettings> {
@@ -262,7 +262,7 @@ class ApiService {
         const temperatureControls = controls.filter(c => c.type === 'heating');
         const averageTemperature = temperatureControls.length > 0
             ? temperatureControls.reduce((sum, control) =>
-            sum + (control.value as any).temperatuur, 0) / temperatureControls.length
+            sum + (control.value as any).temperature, 0) / temperatureControls.length
             : 20;
 
         const lightsOn = controls.filter(control =>

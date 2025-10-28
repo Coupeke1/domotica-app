@@ -1,314 +1,177 @@
-import {useQuery} from '@tanstack/react-query';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
-import {Badge} from '@/components/ui/badge';
-import {Button} from '@/components/ui/button';
-import {Skeleton} from '@/components/ui/skeleton';
-import {useAuth} from '../contexts/AuthContext';
-import {Activity, Building, Layers, Lightbulb, Lock, Thermometer, Users} from 'lucide-react';
+"use client";
 
-// Mock API functions
-const fetchDashboardStats = async () => {
-    await new Promise(resolve => setTimeout(resolve, 800));
-    return {
-        activeDevices: {current: 24, total: 28},
-        averageTemperature: 21,
-        lightsOn: 12,
-        doorsOpen: 3,
-    };
-};
+import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
+import {useAuth} from "@/contexts/AuthContext";
+import {
+    useActiveScenes,
+    useAdminStats,
+    useDashboardStats,
+    useRecentActivity
+} from "@/hooks/dashboard/useDashboardStats";
+import {Building, Cpu, Layers, Sun, Thermometer, Unlock, Users} from "lucide-react";
+import {AnimatePresence, motion, type Transition} from "framer-motion";
 
-const fetchAdminStats = async () => {
-    await new Promise(resolve => setTimeout(resolve, 600));
-    return {
-        totalUsers: 8,
-        floors: 3,
-        rooms: 15,
-        devices: 28,
-    };
-};
-
-const fetchRecentActivity = async () => {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    return [
-        {time: '14:23', action: 'Woonkamer verlichting ingeschakeld', user: 'Jan Peters'},
-        {time: '14:15', action: 'Slaapkamer temperatuur verhoogd naar 22°C', user: 'Maria van der Berg'},
-        {time: '13:45', action: 'Voordeur geopend', user: 'Jan Peters'},
-        {time: '13:30', action: 'Muziek scène "Ontspanning" geactiveerd', user: 'Jan Peters'},
-    ];
-};
-
-const fetchActiveScenes = async () => {
-    await new Promise(resolve => setTimeout(resolve, 700));
-    return [
-        {name: 'Thuis', rooms: ['Woonkamer', 'Keuken'], active: true},
-        {name: 'Avond', rooms: ['Woonkamer', 'Slaapkamer'], active: false},
-        {name: 'Weg', rooms: ['Alle ruimten'], active: false},
-    ];
-};
+import {StatCard} from "@/components/dashboard/StatCard";
+import {ActiveScenesCard} from "@/components/dashboard/ActiveSceneCard";
+import {RecentActivityCard} from "@/components/dashboard/RecentActivityCard";
+import {StatSkeleton} from "@/components/dashboard/StatSkeleton";
 
 export const Dashboard = () => {
     const {user} = useAuth();
-    const isAdmin = user?.role === 'admin';
+    const isAdmin = user?.role === "admin";
 
-    const {data: dashboardStats, isLoading: isLoadingStats} = useQuery({
-        queryKey: ['dashboard-stats'],
-        queryFn: fetchDashboardStats,
-    });
+    const {data: dashboardStats, isLoading: isLoadingStats} = useDashboardStats();
+    const {data: adminStats, isLoading: isLoadingAdminStats} = useAdminStats(isAdmin);
+    const {data: recentActivity, isLoading: isLoadingActivity} = useRecentActivity();
+    const {data: activeScenes, isLoading: isLoadingScenes} = useActiveScenes();
 
-    const {data: adminStats, isLoading: isLoadingAdminStats} = useQuery({
-        queryKey: ['admin-stats'],
-        queryFn: fetchAdminStats,
-        enabled: isAdmin,
-    });
+    const overviewItems = [
+        {
+            label: "Actieve apparaten",
+            value: dashboardStats ? `${dashboardStats.activeDevices.current}/${dashboardStats.activeDevices.total}` : "-",
+            icon: Cpu,
+            color: "text-emerald-600",
+        },
+        {
+            label: "Temperatuur gem.",
+            value: dashboardStats ? `${dashboardStats.averageTemperature}°C` : "-",
+            icon: Thermometer,
+            color: "text-sky-600",
+        },
+        {
+            label: "Verlichting aan",
+            value: dashboardStats ? dashboardStats.lightsOn.toString() : "-",
+            icon: Sun,
+            color: "text-amber-500",
+        },
+        {
+            label: "Deuren open",
+            value: dashboardStats ? dashboardStats.doorsOpen.toString() : "-",
+            icon: Unlock,
+            color: "text-rose-600",
+        },
+    ];
 
-    const {data: recentActivity, isLoading: isLoadingActivity} = useQuery({
-        queryKey: ['recent-activity'],
-        queryFn: fetchRecentActivity,
-    });
+    const adminItems = [
+        {
+            label: "Totaal gebruikers",
+            value: adminStats ? adminStats.totalUsers.toString() : "-",
+            icon: Users,
+            color: "text-indigo-600",
+        },
+        {
+            label: "Verdiepingen",
+            value: adminStats ? adminStats.floors.toString() : "-",
+            icon: Layers,
+            color: "text-violet-600",
+        },
+        {
+            label: "Ruimten",
+            value: adminStats ? adminStats.rooms.toString() : "-",
+            icon: Building,
+            color: "text-cyan-600",
+        },
+        {
+            label: "Apparaten",
+            value: adminStats ? adminStats.devices.toString() : "-",
+            icon: Cpu,
+            color: "text-emerald-600",
+        },
+    ];
 
-    const {data: activeScenes, isLoading: isLoadingScenes} = useQuery({
-        queryKey: ['active-scenes'],
-        queryFn: fetchActiveScenes,
-    });
+    const smoothTransition: Transition = {
+        duration: 0.45,
+        ease: [0.25, 0.1, 0.25, 1] as any,
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.08,
+                delayChildren: 0.1,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: {opacity: 0, x: -20},
+        visible: {opacity: 1, x: 0, transition: smoothTransition},
+    };
 
     return (
-        <div className="p-4 lg:p-6 space-y-6">
-            <div>
-                <h2>Dashboard</h2>
-                <p className="text-muted-foreground">Overzicht van uw domotica systeem</p>
-            </div>
+        <div className="p-4 lg:p-6 space-y-2">
+            <motion.div initial={{opacity: 0, y: -8}} animate={{opacity: 1, y: 0}} transition={smoothTransition}>
+                <h2 className="text-lg font-semibold">Dashboard</h2>
+                <p className="text-muted-foreground mb-2">Overzicht van uw domotica systeem</p>
+            </motion.div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {isLoadingStats ? (
-                    [...Array(4)].map((_, i) => (
-                        <Card key={i}>
-                            <CardContent className="p-4">
-                                <div className="flex items-center gap-3">
-                                    <Skeleton className="w-5 h-5"/>
-                                    <div className="space-y-1">
-                                        <Skeleton className="h-3 w-16"/>
-                                        <Skeleton className="h-6 w-12"/>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))
-                ) : dashboardStats ? (
-                    [
-                        {
-                            label: 'Actieve apparaten',
-                            value: `${dashboardStats.activeDevices.current}/${dashboardStats.activeDevices.total}`,
-                            icon: Activity,
-                            color: 'text-green-600'
-                        },
-                        {
-                            label: 'Temperatuur gem.',
-                            value: `${dashboardStats.averageTemperature}°C`,
-                            icon: Thermometer,
-                            color: 'text-blue-600'
-                        },
-                        {
-                            label: 'Verlichting aan',
-                            value: dashboardStats.lightsOn.toString(),
-                            icon: Lightbulb,
-                            color: 'text-yellow-600'
-                        },
-                        {
-                            label: 'Deuren open',
-                            value: dashboardStats.doorsOpen.toString(),
-                            icon: Lock,
-                            color: 'text-red-600'
-                        },
-                    ].map((stat, index) => {
-                        const Icon = stat.icon;
-                        return (
-                            <Card key={index}>
-                                <CardContent className="p-4">
-                                    <div className="flex items-center gap-3">
-                                        <Icon className={`w-5 h-5 ${stat.color}`}/>
-                                        <div>
-                                            <p className="text-sm text-muted-foreground">{stat.label}</p>
-                                            <p className="text-2xl font-semibold">{stat.value}</p>
-                                        </div>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        );
-                    })
-                ) : (
-                    [...Array(4)].map((_, i) => (
-                        <Card key={i}>
-                            <CardContent className="p-4">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-5 h-5 bg-gray-200 rounded"/>
-                                    <div>
-                                        <p className="text-sm text-muted-foreground">Geen data</p>
-                                        <p className="text-2xl font-semibold">-</p>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))
-                )}
-            </div>
+            <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="mb-4">
+                    <TabsTrigger value="overview">Overzicht</TabsTrigger>
+                    {isAdmin && <TabsTrigger value="admin">Beheer</TabsTrigger>}
+                </TabsList>
 
-            {/* Admin Stats */}
-            {isAdmin && (
-                <div>
-                    <h3>Beheer Overzicht</h3>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-                        {isLoadingAdminStats ? (
-                            [...Array(4)].map((_, i) => (
-                                <Card key={i}>
-                                    <CardContent className="p-4">
-                                        <div className="flex items-center gap-3">
-                                            <Skeleton className="w-5 h-5"/>
-                                            <div className="space-y-1">
-                                                <Skeleton className="h-3 w-16"/>
-                                                <Skeleton className="h-6 w-8"/>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))
-                        ) : adminStats ? (
-                            [
-                                {label: 'Totaal gebruikers', value: adminStats.totalUsers.toString(), icon: Users},
-                                {label: 'Verdiepingen', value: adminStats.floors.toString(), icon: Layers},
-                                {label: 'Ruimten', value: adminStats.rooms.toString(), icon: Building},
-                                {label: 'Apparaten', value: adminStats.devices.toString(), icon: Activity},
-                            ].map((stat, index) => {
-                                const Icon = stat.icon;
-                                return (
-                                    <Card key={index}>
-                                        <CardContent className="p-4">
-                                            <div className="flex items-center gap-3">
-                                                <Icon className="w-5 h-5 text-blue-600"/>
-                                                <div>
-                                                    <p className="text-sm text-muted-foreground">{stat.label}</p>
-                                                    <p className="text-2xl font-semibold">{stat.value}</p>
-                                                </div>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                );
-                            })
-                        ) : (
-                            [...Array(4)].map((_, i) => (
-                                <Card key={i}>
-                                    <CardContent className="p-4">
-                                        <div className="flex items-center gap-3">
-                                            <div className="w-5 h-5 bg-gray-200 rounded"/>
-                                            <div>
-                                                <p className="text-sm text-muted-foreground">Geen data</p>
-                                                <p className="text-2xl font-semibold">-</p>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))
-                        )}
-                    </div>
-                </div>
-            )}
+                <AnimatePresence mode="wait">
+                    {/* --- OVERVIEW TAB --- */}
+                    <TabsContent value="overview" asChild>
+                        <motion.div key="overview" initial="hidden" animate="visible" exit="hidden"
+                                    variants={containerVariants} transition={smoothTransition} className="space-y-2">
+                            <div>
+                                <h3 className="text-lg font-semibold">Overzicht</h3>
+                                <p className="text-muted-foreground mb-2">Statistieken voor uw gebouw</p>
+                            </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Active Scenes */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Actieve Scènes</CardTitle>
-                        <CardDescription>Huidige scène-instellingen</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        {isLoadingScenes ? (
-                            <div className="space-y-3">
-                                {[...Array(3)].map((_, i) => (
-                                    <div key={i} className="flex items-center justify-between p-3 border rounded-lg">
-                                        <div className="space-y-1">
-                                            <Skeleton className="h-4 w-16"/>
-                                            <Skeleton className="h-3 w-24"/>
-                                        </div>
-                                        <Skeleton className="h-5 w-12"/>
-                                    </div>
-                                ))}
-                            </div>
-                        ) : activeScenes && activeScenes.length > 0 ? (
-                            <div className="space-y-3">
-                                {activeScenes.map((scene, index) => (
-                                    <div key={index}
-                                         className="flex items-center justify-between p-3 border rounded-lg">
-                                        <div>
-                                            <p className="font-medium">{scene.name}</p>
-                                            <p className="text-sm text-muted-foreground">
-                                                {scene.rooms.join(', ')}
-                                            </p>
-                                        </div>
-                                        <Badge variant={scene.active ? "default" : "secondary"}>
-                                            {scene.active ? 'Actief' : 'Inactief'}
-                                        </Badge>
-                                    </div>
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="text-muted-foreground text-center py-4">Geen scènes beschikbaar</p>
-                        )}
-                        <Button variant="outline" className="w-full mt-4">
-                            Alle scènes beheren
-                        </Button>
-                    </CardContent>
-                </Card>
+                            <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4" variants={containerVariants}>
+                                {isLoadingStats
+                                    ? Array.from({length: 4}).map((_, i) => (
+                                        <motion.div key={i} variants={itemVariants}>
+                                            <StatSkeleton/>
+                                        </motion.div>
+                                    ))
+                                    : overviewItems.map((item, i) => (
+                                        <motion.div key={i} variants={itemVariants}>
+                                            <StatCard {...item} />
+                                        </motion.div>
+                                    ))}
+                            </motion.div>
+                        </motion.div>
+                    </TabsContent>
 
-                {/* Recent Activity */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Recente Activiteit</CardTitle>
-                        <CardDescription>Laatste wijzigingen in het systeem</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        {isLoadingActivity ? (
-                            <div className="space-y-3">
-                                {[...Array(4)].map((_, i) => (
-                                    <div key={i} className="flex items-start gap-3 p-3 border rounded-lg">
-                                        <Skeleton className="w-2 h-2 rounded-full mt-2"/>
-                                        <div className="flex-1 space-y-2">
-                                            <Skeleton className="h-4 w-full"/>
-                                            <div className="flex gap-2">
-                                                <Skeleton className="h-3 w-12"/>
-                                                <Skeleton className="h-3 w-20"/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        ) : recentActivity && recentActivity.length > 0 ? (
-                            <div className="space-y-3">
-                                {recentActivity.map((activity, index) => (
-                                    <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
-                                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2"/>
-                                        <div className="flex-1">
-                                            <p className="text-sm">{activity.action}</p>
-                                            <div className="flex gap-2 mt-1">
-                                                <Badge variant="outline" className="text-xs">
-                                                    {activity.time}
-                                                </Badge>
-                                                <span className="text-xs text-muted-foreground">
-                                                    door {activity.user}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="text-muted-foreground text-center py-4">Geen recente activiteit</p>
-                        )}
-                        <Button variant="outline" className="w-full mt-4">
-                            Volledige geschiedenis
-                        </Button>
-                    </CardContent>
-                </Card>
-            </div>
+                    {/* --- ADMIN TAB --- */}
+                    {isAdmin && (
+                        <TabsContent value="admin" asChild>
+                            <motion.div key="admin" initial="hidden" animate="visible" exit="hidden"
+                                        variants={containerVariants} transition={smoothTransition}
+                                        className="space-y-2">
+                                <h3 className="text-lg font-semibold">Beheer Overzicht</h3>
+                                <p className="text-muted-foreground mb-2">Statistieken voor systeembeheer</p>
+
+                                <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+                                            variants={containerVariants}>
+                                    {isLoadingAdminStats
+                                        ? Array.from({length: 4}).map((_, i) => (
+                                            <motion.div key={i} variants={itemVariants}>
+                                                <StatSkeleton/>
+                                            </motion.div>
+                                        ))
+                                        : adminItems.map((item, i) => (
+                                            <motion.div key={i} variants={itemVariants}>
+                                                <StatCard {...item} />
+                                            </motion.div>
+                                        ))}
+                                </motion.div>
+                            </motion.div>
+                        </TabsContent>
+                    )}
+                </AnimatePresence>
+            </Tabs>
+
+            <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-6" initial={{opacity: 0}}
+                        animate={{opacity: 1}} transition={{delay: 0.2, ...smoothTransition}}>
+                <ActiveScenesCard scenes={activeScenes} isLoading={isLoadingScenes}/>
+                <RecentActivityCard activities={recentActivity} isLoading={isLoadingActivity}/>
+            </motion.div>
         </div>
     );
 };

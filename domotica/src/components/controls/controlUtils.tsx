@@ -1,4 +1,6 @@
 import type {ControlFormValues} from "@/components/controls/ControlFormDialog.tsx";
+import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import {Lightbulb, Lock, type LucideIcon, Music, Settings, Thermometer} from "lucide-react";
 
 export const clampIntPercent = (n: number) => {
     const v = Math.round(Number(n));
@@ -78,13 +80,6 @@ export const getDefaultValuesForType = (type: ControlFormValues["type"]) => {
     }
 };
 
-import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
-import {Lightbulb, Lock, Music, Settings, Thermometer} from "lucide-react";
-import {type LucideIcon} from "lucide-react";
-
-export const isOnWall = (xPercent: number, yPercent: number, threshold = 6) => {
-    return xPercent <= threshold || xPercent >= 100 - threshold || yPercent <= threshold || yPercent >= 100 - threshold;
-};
 
 export function mapFormValuesToControlValue(data: any): { defaultValue: ControlValue; value: ControlValue } {
     let defaultValue: ControlValue;
@@ -126,10 +121,6 @@ export function mapFormValuesToControlValue(data: any): { defaultValue: ControlV
 
     return {defaultValue, value};
 }
-
-export const ensureUniquePerRoom = (controls: Control[], type: Control["type"], roomId: number) =>
-    (type === "heating" || type === "audio") && controls.some((c) => c.room === roomId && c.type === type);
-
 
 export const toggleAllLightsInRoom = (controls: Control[], roomId: number, updateControl: any) => {
     const lights = controls.filter(c => c.room === roomId && c.type === 'light');

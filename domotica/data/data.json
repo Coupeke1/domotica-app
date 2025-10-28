@@ -191,7 +191,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 70
+        "brightness": 69
       },
       "room": 2,
       "x": 80,
@@ -200,20 +200,16 @@
       "id": 2
     },
     {
-      "id": 3,
       "name": "Voordeur slot",
       "type": "doorlock",
       "upcCode": "1234567890123",
-      "defaultValue": {
-        "locked": false
-      },
-      "value": {
-        "locked": true
-      },
+      "defaultValue": false,
+      "value": false,
       "room": 3,
       "x": 10,
       "y": 50,
-      "description": "Smart deurslot voordeur"
+      "description": "Smart deurslot voordeur",
+      "id": 3
     },
     {
       "name": "Woonkamer plafondlamp",
@@ -234,7 +230,6 @@
       "id": 4
     },
     {
-      "id": 5,
       "name": "Woonkamer staande lamp",
       "type": "light",
       "upcCode": "1234567890130",
@@ -249,10 +244,10 @@
       "room": 1,
       "x": 20,
       "y": 40,
-      "description": "Dimbare staande lamp"
+      "description": "Dimbare staande lamp",
+      "id": 5
     },
     {
-      "id": 6,
       "name": "Woonkamer verwarming",
       "type": "heating",
       "upcCode": "1234567890131",
@@ -260,12 +255,13 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 20
+        "temperature": 30
       },
       "room": 1,
       "x": 50,
       "y": 15,
-      "description": "Nest thermostaat"
+      "description": "Nest thermostaat",
+      "id": 6
     },
     {
       "name": "Keuken verwarming",
@@ -275,7 +271,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 20
+        "temperature": 30
       },
       "room": 2,
       "x": 90,
@@ -318,7 +314,6 @@
       "description": "Thermostaat hoofdslaapkamer"
     },
     {
-      "id": 10,
       "name": "Kinderkamer verlichting",
       "type": "light",
       "upcCode": "1234567890135",
@@ -327,13 +322,14 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
+        "on_off": true,
         "brightness": 80
       },
       "room": 6,
       "x": 72,
       "y": 27,
-      "description": "Gekleurde LED lamp"
+      "description": "Gekleurde LED lamp",
+      "id": 10
     },
     {
       "id": 11,
@@ -445,7 +441,7 @@
         "locked": false
       },
       "value": {
-        "locked": true
+        "locked": false
       },
       "room": 2,
       "x": 100,
@@ -1129,6 +1125,24 @@
       "oldValue": {},
       "newValue": {},
       "id": 26
+    },
+    {
+      "timestamp": "2025-10-27T18:33:20.299Z",
+      "action": "Scene 'Werkdag' activated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 27
+    },
+    {
+      "timestamp": "2025-10-27T18:33:31.730Z",
+      "action": "Scene 'Werkdag' deactivated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 28
     }
   ],
   "settings": [

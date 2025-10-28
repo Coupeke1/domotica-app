@@ -5,7 +5,6 @@ import {toast} from "sonner";
 import {QUERY_KEYS} from "@/hooks/useConstants.ts";
 
 
-
 export const useFloor = (id: number) => {
     return useQuery({
         queryKey: QUERY_KEYS.FLOOR(id),
@@ -27,7 +26,7 @@ export const useCreateFloor = () => {
     return useMutation({
         mutationFn: (floor: Omit<Floor, 'id'>) => apiService.createFloor(floor),
         onSuccess: () => {
-            void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.FLOORS });
+            void queryClient.invalidateQueries({queryKey: QUERY_KEYS.FLOORS});
             toast.success('Verdieping succesvol aangemaakt');
         },
         onError: (error: Error) => {
@@ -41,11 +40,11 @@ export const useUpdateFloor = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: ({ id, ...floor }: Partial<Floor> & { id: number }) =>
+        mutationFn: ({id, ...floor}: Partial<Floor> & { id: number }) =>
             apiService.updateFloor(id, floor),
         onSuccess: (_, variables) => {
-            void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.FLOORS });
-            void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.FLOOR(variables.id) });
+            void queryClient.invalidateQueries({queryKey: QUERY_KEYS.FLOORS});
+            void queryClient.invalidateQueries({queryKey: QUERY_KEYS.FLOOR(variables.id)});
             toast.success('Verdieping succesvol bijgewerkt');
         },
         onError: (error: Error) => {
@@ -60,7 +59,7 @@ export const useDeleteFloor = () => {
     return useMutation({
         mutationFn: (id: number) => apiService.deleteFloor(id),
         onSuccess: () => {
-            void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.FLOORS });
+            void queryClient.invalidateQueries({queryKey: QUERY_KEYS.FLOORS});
             toast.success('Verdieping succesvol verwijderd');
         },
         onError: (error: Error) => {
