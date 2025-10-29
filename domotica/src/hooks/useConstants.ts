@@ -13,4 +13,5 @@ export const QUERY_KEYS = {
     ADMIN_STATS: ['admin-stats'],
     RECENT_ACTIVITY: ['recent-activity'],
     ACTIVE_SCENES: ['active-scenes'],
+    LOGS: ['logs'],
 } as const;

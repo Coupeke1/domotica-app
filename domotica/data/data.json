@@ -172,8 +172,8 @@
         "playlist": "classic"
       },
       "value": {
-        "volume": 50,
-        "playlist": "ambient"
+        "volume": 0,
+        "playlist": "jazz"
       },
       "room": 1,
       "x": 30,
@@ -191,7 +191,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 69
+        "brightness": 100
       },
       "room": 2,
       "x": 80,
@@ -221,7 +221,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 34
+        "brightness": 60
       },
       "room": 1,
       "x": 35,
@@ -255,7 +255,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 30
+        "temperature": 22
       },
       "room": 1,
       "x": 50,
@@ -271,7 +271,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 30
+        "temperature": 20
       },
       "room": 2,
       "x": 90,
@@ -1143,6 +1143,60 @@
       "oldValue": {},
       "newValue": {},
       "id": 28
+    },
+    {
+      "timestamp": "2025-10-29T11:48:02.033Z",
+      "action": "Scene 'Werkdag' activated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 29
+    },
+    {
+      "timestamp": "2025-10-29T11:48:55.402Z",
+      "action": "Scene 'Werkdag' deactivated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 30
+    },
+    {
+      "timestamp": "2025-10-29T11:49:59.589Z",
+      "action": "Scene 'Weekend ontspanning' activated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 31
+    },
+    {
+      "timestamp": "2025-10-29T11:50:05.718Z",
+      "action": "Scene 'Weekend ontspanning' deactivated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {},
+      "newValue": {},
+      "id": 32
+    },
+    {
+      "timestamp": "2025-10-29T11:50:07.263Z",
+      "action": "Scene 'Koken' activated",
+      "user": "Jan Peters",
+      "controlId": 2,
+      "oldValue": {},
+      "newValue": {},
+      "id": 33
+    },
+    {
+      "timestamp": "2025-10-29T11:50:55.378Z",
+      "action": "Scene 'Koken' deactivated",
+      "user": "Jan Peters",
+      "controlId": 2,
+      "oldValue": {},
+      "newValue": {},
+      "id": 34
     }
   ],
   "settings": [

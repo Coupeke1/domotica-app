@@ -189,7 +189,6 @@ class ApiService {
             await this.updateUserScene(sceneId, {...scene, active: true});
         }
 
-        // werk controles bij
         const updatePromises = (scene.controls ?? []).map(({controlId, value}) => {
             return this.updateControlValue(controlId, value as any);
         });

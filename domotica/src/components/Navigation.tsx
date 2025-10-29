@@ -3,7 +3,7 @@ import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle} from '@/components/ui/sheet';
 import {useAuth} from '@/contexts/AuthContext';
-import {Building, Home, Layers, List, Palette, Settings, ToggleLeft, Users} from 'lucide-react';
+import {Building, Home, Layers, List, Logs, Palette, Settings, ToggleLeft, Users} from 'lucide-react';
 import domotica from "@/assets/domotica.svg";
 
 interface NavigationProps {
@@ -24,6 +24,7 @@ const adminNavItems = [
     {path: '/admin/apparaten', label: 'Apparaten', icon: ToggleLeft},
     {path: '/admin/gebruikers', label: 'Gebruikers', icon: Users},
     {path: '/admin/instellingen', label: 'Instellingen', icon: Settings},
+    {path: '/admin/logs', label: 'logs', icon: Logs},
 ];
 
 export const Navigation = ({isMobileMenuOpen, onMobileMenuClose}: NavigationProps) => {

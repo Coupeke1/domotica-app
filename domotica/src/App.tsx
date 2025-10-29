@@ -12,6 +12,7 @@ import {FloorsManagement} from '@/views/admin/FloorsManagement';
 import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
+import {LoggingViewPage} from '@/views/admin/LoggingView';
 import {Settings} from '@/views/admin/Settings';
 import {Controls} from "@/views/Controls.tsx";
 
@@ -137,6 +138,13 @@ const AppRoutes = () => {
                 <AdminRoute>
                     <Layout>
                         <Settings/>
+                    </Layout>
+                </AdminRoute>
+            }/>
+            <Route path="/admin/logs" element={
+                <AdminRoute>
+                    <Layout>
+                        <LoggingViewPage/>
                     </Layout>
                 </AdminRoute>
             }/>
