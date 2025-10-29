@@ -113,7 +113,7 @@ export const Dashboard = () => {
                 </TabsList>
 
                 <AnimatePresence mode="wait">
-                    {/* --- OVERVIEW TAB --- */}
+
                     <TabsContent value="overview" asChild>
                         <motion.div key="overview" initial="hidden" animate="visible" exit="hidden"
                                     variants={containerVariants} transition={smoothTransition} className="space-y-2">
@@ -138,7 +138,7 @@ export const Dashboard = () => {
                         </motion.div>
                     </TabsContent>
 
-                    {/* --- ADMIN TAB --- */}
+
                     {isAdmin && (
                         <TabsContent value="admin" asChild>
                             <motion.div key="admin" initial="hidden" animate="visible" exit="hidden"
