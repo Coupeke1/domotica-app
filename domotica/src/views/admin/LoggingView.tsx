@@ -1,5 +1,6 @@
 import {useMemo} from 'react';
 import {Button} from '@/components/ui/button';
+import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs';
 import {useControls, useLogs} from '@/hooks/logging/useLogging';
 import {type LoggingFilters, useLoggingFilters} from '@/hooks/logging/useLoggingFilters';
 import type {Control, Log} from '@/types';
@@ -8,7 +9,7 @@ import {TopLightsCard} from "@/components/logging/TopLightsCard.tsx";
 import {TempChartCard} from "@/components/logging/TempChartCard.tsx";
 import {RecentActivityCard} from "@/components/logging/RecentActivityCard.tsx";
 import {ActivityBarCard} from "@/components/logging/ActivityBarCard.tsx";
-import {RefreshCw} from 'lucide-react';
+import {Activity as ActivityIcon, BarChart3, RefreshCw, TrendingUp} from 'lucide-react';
 import {
     ActivityBarCardSkeleton,
     FiltersPanelSkeleton,
@@ -145,41 +146,98 @@ export const LoggingViewPage = () => {
                     )}
                 </div>
 
-                {/* Main Content Grid */}
-                <div className="lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-min">
-                    {/* Top Row - Charts */}
-                    <div className="lg:col-span-1">
-                        {loading ? (
-                            <TopLightsCardSkeleton/>
-                        ) : (
-                            <TopLightsCard items={topSwitchedLights}/>
-                        )}
-                    </div>
-                    <div className="lg:col-span-2">
-                        {loading ? (
-                            <TempChartCardSkeleton/>
-                        ) : (
-                            <TempChartCard series={temperatureSeries}/>
-                        )}
-                    </div>
+                <div className="lg:col-span-3">
+                    <Tabs defaultValue="overview" className="space-y-6">
+                        <TabsList className="grid w-full max-w-md grid-cols-3">
+                            <TabsTrigger value="overview" className="gap-2">
+                                <TrendingUp className="h-4 w-4"/>
+                                Overzicht
+                            </TabsTrigger>
+                            <TabsTrigger value="activity" className="gap-2">
+                                <ActivityIcon className="h-4 w-4"/>
+                                Activiteit
+                            </TabsTrigger>
+                            <TabsTrigger value="stats" className="gap-2">
+                                <BarChart3 className="h-4 w-4"/>
+                                Statistieken
+                            </TabsTrigger>
+                        </TabsList>
 
-                    {/* Bottom Row - Full Width */}
-                    <div className="lg:col-span-3 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div className="min-h-96">
+                        {/* Overview */}
+                        <TabsContent value="overview" className="space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div className="lg:col-span-1">
+                                    {loading ? (
+                                        <TopLightsCardSkeleton/>
+                                    ) : (
+                                        <TopLightsCard items={topSwitchedLights}/>
+                                    )}
+                                </div>
+                                <div className="lg:col-span-2">
+                                    {loading ? (
+                                        <TempChartCardSkeleton/>
+                                    ) : (
+                                        <TempChartCard series={temperatureSeries}/>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div className="min-h-96">
+                                    {loading ? (
+                                        <RecentActivityCardSkeleton/>
+                                    ) : (
+                                        // show only the latest 5 in overview (same as mock)
+                                        <RecentActivityCard rows={recentActivity.slice(0, 5)}/>
+                                    )}
+                                </div>
+                                <div className="min-h-96">
+                                    {loading ? (
+                                        <ActivityBarCardSkeleton/>
+                                    ) : (
+                                        <ActivityBarCard data={activityBarData}/>
+                                    )}
+                                </div>
+                            </div>
+                        </TabsContent>
+
+                        {/* Activity (full list) */}
+                        <TabsContent value="activity" className="space-y-6">
                             {loading ? (
                                 <RecentActivityCardSkeleton/>
                             ) : (
                                 <RecentActivityCard rows={recentActivity}/>
                             )}
-                        </div>
-                        <div className="min-h-96">
-                            {loading ? (
-                                <ActivityBarCardSkeleton/>
-                            ) : (
-                                <ActivityBarCard data={activityBarData}/>
-                            )}
-                        </div>
-                    </div>
+                        </TabsContent>
+
+                        {/* Stats */}
+                        <TabsContent value="stats" className="space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    {loading ? (
+                                        <TopLightsCardSkeleton/>
+                                    ) : (
+                                        <TopLightsCard items={topSwitchedLights}/>
+                                    )}
+                                </div>
+                                <div>
+                                    {loading ? (
+                                        <ActivityBarCardSkeleton/>
+                                    ) : (
+                                        <ActivityBarCard data={activityBarData}/>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div>
+                                {loading ? (
+                                    <TempChartCardSkeleton/>
+                                ) : (
+                                    <TempChartCard series={temperatureSeries}/>
+                                )}
+                            </div>
+                        </TabsContent>
+                    </Tabs>
                 </div>
             </div>
         </div>

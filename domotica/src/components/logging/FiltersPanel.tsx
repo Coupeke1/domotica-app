@@ -10,14 +10,16 @@ export function FiltersPanel({controls}: { controls: Control[] }) {
     const {search, controlId, controlType, from, to, set, reset} = useLoggingFilters();
 
     return (
-        <Card className="w-full h-full">
+        <Card className="w-full flex flex-col h-full max-h-[640px]">
             <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-semibold flex items-center gap-2">
                     <Filter className="h-5 w-5 text-muted-foreground"/>
                     Filters
                 </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+
+
+            <CardContent className="space-y-4 overflow-auto flex-1">
                 <div className="space-y-2">
                     <label className="text-sm font-medium">Zoeken</label>
                     <Input
