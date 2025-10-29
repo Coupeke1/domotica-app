@@ -1,6 +1,7 @@
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card.tsx";
 import {BarChart3} from "lucide-react";
 import {Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
+import {ChartWrapper} from "@/helpers/ChartWrapper.tsx";
 
 export function ActivityBarCard({data}: { data: { name: string; count: number }[] }) {
     const COLORS = [
@@ -22,6 +23,7 @@ export function ActivityBarCard({data}: { data: { name: string; count: number }[
                 </CardTitle>
                 <CardDescription>Totaal aantal acties per apparaat</CardDescription>
             </CardHeader>
+
             <CardContent>
                 {data.length === 0 ? (
                     <div
@@ -32,7 +34,7 @@ export function ActivityBarCard({data}: { data: { name: string; count: number }[
                         </div>
                     </div>
                 ) : (
-                    <div className="h-72">
+                    <ChartWrapper className="h-72 min-h-[200px]" minHeight={200}>
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={data} margin={{top: 5, right: 20, left: 10, bottom: 5}}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3}/>
@@ -57,20 +59,15 @@ export function ActivityBarCard({data}: { data: { name: string; count: number }[
                                     labelStyle={{color: 'hsl(var(--popover-foreground))'}}
                                     cursor={{fill: 'hsl(var(--accent))'}}
                                 />
-                                <Bar
-                                    dataKey="count"
-                                    radius={[6, 6, 0, 0]}
-                                >
+                                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                                     {data.map((_entry, index) => (
-                                        <Cell
-                                            key={`cell-${index}`}
-                                            fill={COLORS[index % COLORS.length] || 'hsl(var(--primary))'}
-                                        />
+                                        <Cell key={`cell-${index}`}
+                                              fill={COLORS[index % COLORS.length] || 'hsl(var(--primary))'}/>
                                     ))}
                                 </Bar>
                             </BarChart>
                         </ResponsiveContainer>
-                    </div>
+                    </ChartWrapper>
                 )}
             </CardContent>
         </Card>

@@ -1,6 +1,8 @@
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
 import {Thermometer} from 'lucide-react';
+import {ChartWrapper} from "@/helpers/ChartWrapper.tsx";
+
 
 export function TempChartCard({series}: { series: { time: string; temperature: number }[] }) {
     return (
@@ -14,6 +16,7 @@ export function TempChartCard({series}: { series: { time: string; temperature: n
                 </CardTitle>
                 <CardDescription>Gemiddelde temperatuur per uur</CardDescription>
             </CardHeader>
+
             <CardContent>
                 {series.length === 0 ? (
                     <div
@@ -24,7 +27,7 @@ export function TempChartCard({series}: { series: { time: string; temperature: n
                         </div>
                     </div>
                 ) : (
-                    <div className="h-64">
+                    <ChartWrapper className="h-64 min-h-[200px]" minHeight={200}>
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={series} margin={{top: 5, right: 20, left: 10, bottom: 5}}>
                                 <defs>
@@ -49,7 +52,7 @@ export function TempChartCard({series}: { series: { time: string; temperature: n
                                         value: '°C',
                                         angle: -90,
                                         position: 'insideLeft',
-                                        fill: 'hsl(var(--muted-foreground))'
+                                        fill: 'hsl(var(--muted-foreground))',
                                     }}
                                 />
                                 <Tooltip
@@ -71,12 +74,12 @@ export function TempChartCard({series}: { series: { time: string; temperature: n
                                         r: 5,
                                         strokeWidth: 2,
                                         stroke: 'hsl(var(--background))',
-                                        fill: 'hsl(var(--primary))'
+                                        fill: 'hsl(var(--primary))',
                                     }}
                                 />
                             </LineChart>
                         </ResponsiveContainer>
-                    </div>
+                    </ChartWrapper>
                 )}
             </CardContent>
         </Card>
