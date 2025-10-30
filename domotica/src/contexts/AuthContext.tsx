@@ -1,4 +1,5 @@
 import {createContext, type ReactNode, useContext, useState} from 'react';
+import apiService from "@/services/api.ts";
 
 interface User {
     id: number;
@@ -35,11 +36,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     const login = (user: User) => {
         setUser(user);
+        apiService.setCurrentUser(user)
         localStorage.setItem('user', JSON.stringify(user));
     };
 
     const logout = () => {
         setUser(null);
+        apiService.setCurrentUser(null);
         localStorage.removeItem('user');
     };
 

@@ -30,8 +30,3 @@ export interface Control {
     y: number;
     description?: string;
 }
-
-export interface Playlist {
-    id: number;
-    naam: string;
-}

@@ -72,7 +72,7 @@ export function getTemperatureSeries(filteredLogs: Log[]) {
 }
 
 export function getRecentActivity(filteredLogs: Log[], controls: Control[]) {
-    return filteredLogs.slice(0, 50).map((l: Log) => ({
+    return filteredLogs.slice(0, 50).reverse().map((l: Log) => ({
         id: l.id,
         time: new Date(l.timestamp).toLocaleString("nl-NL"),
         action: l.action,

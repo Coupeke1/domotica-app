@@ -9,7 +9,6 @@ type SimpleTooltipProps = {
     label?: string | number;
 };
 
-// Custom NL tooltip
 function CustomTooltip({active, payload, label}: SimpleTooltipProps) {
     if (active && payload && payload.length) {
         const value = payload[0]?.value ?? 0;
@@ -42,7 +41,7 @@ export function TempChartCard({series}: { series: { time: string; temperature: n
                     >
                         <Thermometer className="h-4 w-4" style={{color: 'var(--color-primary)'}}/>
                     </div>
-                    Temperatuurtrend
+                    Temperatuur
                 </CardTitle>
                 <CardDescription>Gemiddelde temperatuur per uur</CardDescription>
             </CardHeader>
