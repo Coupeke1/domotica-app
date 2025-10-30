@@ -86,7 +86,6 @@ export function RoomVisual({
                                     onControlClick(control);
                                 }}
                             >
-                                {/* Favorieten ster */}
                                 <Button
                                     variant="ghost"
                                     size="icon"

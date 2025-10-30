@@ -1,18 +1,12 @@
-import { type SubmitHandler, useForm } from "react-hook-form";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import {type SubmitHandler, useForm} from "react-hook-form";
+import {Button} from "@/components/ui/button";
+import {Input} from "@/components/ui/input";
+import {Label} from "@/components/ui/label";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import React from "react";
-import { getDefaultValuesForType } from "@/components/controls/controlUtils.tsx";
-import { useControls } from "@/hooks/controls/useControls.ts";
-import { Lock } from "lucide-react";
+import {getDefaultValuesForType} from "@/components/controls/controlUtils.tsx";
+import {useControls} from "@/hooks/controls/useControls.ts";
+import {Lock} from "lucide-react";
 
 export interface ControlFormValues {
     name: string;
@@ -39,15 +33,68 @@ const snapDoorToWall = (xPercent: number, yPercent: number) => {
 
     const min = Math.min(leftDist, rightDist, topDist, bottomDist);
     if (min === leftDist) {
-        return { wall: "links" as const, x: 0, y: clampIntPercent(yPercent) };
+        return {wall: "links" as const, x: 0, y: clampIntPercent(yPercent)};
     } else if (min === rightDist) {
-        return { wall: "rechts" as const, x: 100, y: clampIntPercent(yPercent) };
+        return {wall: "rechts" as const, x: 100, y: clampIntPercent(yPercent)};
     } else if (min === topDist) {
-        return { wall: "boven" as const, x: clampIntPercent(xPercent), y: 0 };
+        return {wall: "boven" as const, x: clampIntPercent(xPercent), y: 0};
     } else {
-        return { wall: "onder" as const, x: clampIntPercent(xPercent), y: 100 };
+        return {wall: "onder" as const, x: clampIntPercent(xPercent), y: 100};
     }
 };
+
+function mapFormValuesToControlValue(
+    form: ControlFormValues
+): { defaultValueObj: unknown; valueObj: unknown } {
+    const {type, defaultValue, value} = form;
+
+    switch (type) {
+        case "light": {
+            const defBrightness = Number(defaultValue || 0);
+            const valBrightness = Number(value || 0);
+            const defaultValueObj = {
+                on_off: defBrightness > 0,
+                brightness: clampIntPercent(defBrightness),
+            };
+            const valueObj = {
+                on_off: valBrightness > 0,
+                brightness: clampIntPercent(valBrightness),
+            };
+            return {defaultValueObj, valueObj};
+        }
+
+        case "heating": {
+            const defTemp = Number(defaultValue || 0);
+            const valTemp = Number(value || 0);
+            return {
+                defaultValueObj: {temperature: defTemp},
+                valueObj: {temperature: valTemp},
+            };
+        }
+
+        case "audio": {
+            const defVol = Number(defaultValue || 0);
+            const valVol = Number(value || 0);
+            // playlist is not in the form — preserve empty string (or extend form if needed)
+            return {
+                defaultValueObj: {volume: defVol, playlist: ""},
+                valueObj: {volume: valVol, playlist: ""},
+            };
+        }
+
+        case "doorlock": {
+            const defOpen = Boolean(defaultValue);
+            const valOpen = Boolean(value);
+            return {
+                defaultValueObj: {locked: !defOpen},
+                valueObj: {locked: !valOpen},
+            };
+        }
+
+        default:
+            return {defaultValueObj: form.defaultValue, valueObj: form.value};
+    }
+}
 
 export function ControlFormDialog({
                                       initialData,
@@ -55,10 +102,10 @@ export function ControlFormDialog({
                                       isLoading,
                                   }: {
     initialData?: ControlFormValues;
-    onSubmit: (data: ControlFormValues) => void;
+    onSubmit: (data: ControlFormValues & { defaultValue: unknown; value: unknown }) => void;
     isLoading?: boolean;
 }) {
-    const { data: controls = [] } = useControls();
+    const {data: controls = []} = useControls();
 
     const defaultValues: ControlFormValues = {
         name: "",
@@ -78,8 +125,8 @@ export function ControlFormDialog({
         reset,
         setValue,
         watch,
-        formState: { errors },
-    } = useForm<ControlFormValues>({ defaultValues });
+        formState: {errors},
+    } = useForm<ControlFormValues>({defaultValues});
 
     React.useEffect(() => {
         if (initialData) {
@@ -92,9 +139,17 @@ export function ControlFormDialog({
     }, [initialData, reset]);
 
     const handleFormSubmit: SubmitHandler<ControlFormValues> = (data) => {
+
         data.x = clampIntPercent(Number(data.x));
         data.y = clampIntPercent(Number(data.y));
-        onSubmit(data);
+
+        const {defaultValueObj, valueObj} = mapFormValuesToControlValue(data);
+
+        onSubmit({
+            ...data,
+            defaultValue: defaultValueObj,
+            value: valueObj,
+        } as any);
     };
 
     const selectedType = watch("type");
@@ -103,15 +158,12 @@ export function ControlFormDialog({
     const watchedY = watch("y");
 
     const isBooleanType = selectedType === "doorlock";
-    const isNumericType =
-        selectedType === "heating" ||
-        selectedType === "audio" ||
-        selectedType === "light";
+    const isNumericType = selectedType === "heating" || selectedType === "audio" || selectedType === "light";
 
     const numericProps = {
-        light: { min: 0, max: 100, step: 1 },
-        heating: { min: 15, max: 30, step: 0.5 },
-        audio: { min: 0, max: 100, step: 1 },
+        light: {min: 0, max: 100, step: 1},
+        heating: {min: 15, max: 30, step: 0.5},
+        audio: {min: 0, max: 100, step: 1},
     };
 
     const hasDoorlockInRoom = React.useMemo(() => {
@@ -134,10 +186,9 @@ export function ControlFormDialog({
         const x = Number(watchedX ?? 50);
         const y = Number(watchedY ?? 50);
         const snapped = snapDoorToWall(x, y);
-        setValue("x", snapped.x, { shouldDirty: true, shouldTouch: true });
-        setValue("y", snapped.y, { shouldDirty: true, shouldTouch: true });
+        setValue("x", snapped.x, {shouldDirty: true, shouldTouch: true});
+        setValue("y", snapped.y, {shouldDirty: true, shouldTouch: true});
     }, [watchedX, watchedY, setValue]);
-
 
     React.useEffect(() => {
         if (selectedType === "doorlock" && !initialData) {
@@ -147,25 +198,23 @@ export function ControlFormDialog({
 
     const onBlurClamp = (field: "x" | "y") => (e: React.FocusEvent<HTMLInputElement>) => {
         const val = Number(e.currentTarget.value);
-        setValue(field, clampIntPercent(val), { shouldDirty: true });
+        setValue(field, clampIntPercent(val), {shouldDirty: true});
     };
 
     return (
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="name">Naam *</Label>
-                <Input id="name" {...register("name", { required: "Naam is verplicht" })} />
+                <Input id="name" {...register("name", {required: "Naam is verplicht"})} />
                 {errors.name && <p className="text-red-500">{errors.name.message}</p>}
             </div>
 
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="type">Type *</Label>
-                <Select
-                    onValueChange={(value) => setValue("type", value as ControlFormValues["type"])}
-                    value={selectedType}
-                >
+                <Select onValueChange={(value) => setValue("type", value as ControlFormValues["type"])}
+                        value={selectedType}>
                     <SelectTrigger>
-                        <SelectValue placeholder="Selecteer type" />
+                        <SelectValue placeholder="Selecteer type"/>
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="light">Licht</SelectItem>
@@ -181,11 +230,11 @@ export function ControlFormDialog({
                     <div>
                         <Label>Snapped wall</Label>
                         <div className="flex items-center gap-2">
-                            <Lock className="w-4 h-4" />
+                            <Lock className="w-4 h-4"/>
                             {currentSnap ? (
                                 <span className="inline-block px-2 py-1 rounded bg-muted text-muted-foreground">
-                                    {currentSnap.wall.toUpperCase()}
-                                </span>
+                  {currentSnap.wall.toUpperCase()}
+                </span>
                             ) : (
                                 <span className="text-muted-foreground">—</span>
                             )}
@@ -204,12 +253,10 @@ export function ControlFormDialog({
                 <>
                     <div className="grid w-full max-w-lg items-center gap-1">
                         <Label>Standaardwaarde</Label>
-                        <Select
-                            onValueChange={(v) => setValue("defaultValue", v === "true")}
-                            value={String(watch("defaultValue"))}
-                        >
+                        <Select onValueChange={(v) => setValue("defaultValue", v === "true")}
+                                value={String(watch("defaultValue"))}>
                             <SelectTrigger>
-                                <SelectValue placeholder="Kies standaardwaarde" />
+                                <SelectValue placeholder="Kies standaardwaarde"/>
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="true">Open</SelectItem>
@@ -220,12 +267,9 @@ export function ControlFormDialog({
 
                     <div className="grid w-full max-w-lg items-center gap-1">
                         <Label>Huidige waarde</Label>
-                        <Select
-                            onValueChange={(v) => setValue("value", v === "true")}
-                            value={String(watch("value"))}
-                        >
+                        <Select onValueChange={(v) => setValue("value", v === "true")} value={String(watch("value"))}>
                             <SelectTrigger>
-                                <SelectValue placeholder="Kies waarde" />
+                                <SelectValue placeholder="Kies waarde"/>
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="true">Open</SelectItem>
@@ -240,33 +284,47 @@ export function ControlFormDialog({
                 <>
                     <div className="grid w-full max-w-lg items-center gap-1">
                         <Label>Standaardwaarde</Label>
-                        <Input type="number" step={numericProps[selectedType].step} min={numericProps[selectedType].min} max={numericProps[selectedType].max} {...register("defaultValue", { valueAsNumber: true })} />
+                        <Input
+                            type="number"
+                            step={numericProps[selectedType].step}
+                            min={numericProps[selectedType].min}
+                            max={numericProps[selectedType].max}
+                            {...register("defaultValue", {valueAsNumber: true})}
+                        />
                     </div>
 
                     <div className="grid w-full max-w-lg items-center gap-1">
                         <Label>Huidige waarde</Label>
-                        <Input type="number" step={numericProps[selectedType].step} min={numericProps[selectedType].min} max={numericProps[selectedType].max} {...register("value", { valueAsNumber: true })} />
+                        <Input
+                            type="number"
+                            step={numericProps[selectedType].step}
+                            min={numericProps[selectedType].min}
+                            max={numericProps[selectedType].max}
+                            {...register("value", {valueAsNumber: true})}
+                        />
                     </div>
                 </>
             )}
 
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="upcCode">UPC Code</Label>
-                <Input id="upcCode" {...register("upcCode", { required: "UPC Code is verplicht"})} />
+                <Input id="upcCode" {...register("upcCode", {required: "UPC Code is verplicht"})} />
             </div>
-²
+
             <div className="grid grid-cols-3 gap-2">
                 <div className="grid items-center gap-1">
                     <Label htmlFor="room">Kamer ID</Label>
-                    <Input type="number" id="room" {...register("room", { valueAsNumber: true })} />
+                    <Input type="number" id="room" {...register("room", {valueAsNumber: true})} />
                 </div>
                 <div className="grid items-center gap-1">
                     <Label htmlFor="x">Positie X</Label>
-                    <Input type="number" id="x" {...register("x", { valueAsNumber: true })} min={0} max={100} step={1} onBlur={onBlurClamp("x")} />
+                    <Input type="number" id="x" {...register("x", {valueAsNumber: true})} min={0} max={100} step={1}
+                           onBlur={onBlurClamp("x")}/>
                 </div>
                 <div className="grid items-center gap-1">
                     <Label htmlFor="y">Positie Y</Label>
-                    <Input type="number" id="y" {...register("y", { valueAsNumber: true })} min={0} max={100} step={1} onBlur={onBlurClamp("y")} />
+                    <Input type="number" id="y" {...register("y", {valueAsNumber: true})} min={0} max={100} step={1}
+                           onBlur={onBlurClamp("y")}/>
                 </div>
             </div>
 
@@ -276,9 +334,8 @@ export function ControlFormDialog({
             </div>
 
             {hasDoorlockInRoom && (
-                <p className="text-sm text-red-500">
-                    Er is al een deurslot in deze kamer — je kunt maar één deurslot per kamer aanmaken.
-                </p>
+                <p className="text-sm text-red-500">Er is al een deurslot in deze kamer — je kunt maar één deurslot per
+                    kamer aanmaken.</p>
             )}
 
             <div className="flex gap-1 pt-4">

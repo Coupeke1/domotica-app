@@ -1,18 +1,8 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import type {Control, ControlValue} from "@/types";
+import type {Control} from "@/types";
 import apiService from "@/services/api.ts";
 import {toast} from "sonner";
 import {QUERY_KEYS} from "@/hooks/useConstants.ts";
-
-
-export const useControl = (id: number) => {
-    return useQuery({
-        queryKey: QUERY_KEYS.CONTROL(id),
-        queryFn: () => apiService.getControlsByRoom(id),
-        enabled: !!id,
-    });
-};
-
 
 export const useControls = () => {
     return useQuery({
@@ -53,38 +43,6 @@ export const useUpdateControl = () => {
         },
     });
 };
-
-export const useUpdateControlValue = () => {
-    const queryClient = useQueryClient();
-
-    return useMutation({
-        mutationFn: async ({controlId, value}: { controlId: number; value: ControlValue }) => {
-
-            return apiService.updateControlValue(controlId, value);
-        },
-        onSuccess: (updatedControl) => {
-
-            queryClient.setQueryData<Control[]>(['controls'], (old) =>
-                old?.map(control =>
-                    control.id === updatedControl.id ? updatedControl : control
-                )
-            );
-
-            queryClient.setQueryData<Control[]>(
-                ['controls-by-room', updatedControl.room],
-                (old) => old?.map(control =>
-                    control.id === updatedControl.id ? updatedControl : control
-                )
-            );
-
-            toast.success(`Succesvol ${updatedControl.name} geüpdate`);
-        },
-        onError: () => {
-            toast.error('Niet gelukt om apparaat te updaten');
-        }
-    });
-};
-
 export const useDeleteControl = () => {
     const queryClient = useQueryClient();
 
