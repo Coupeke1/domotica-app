@@ -30,3 +30,15 @@ export interface Control {
     y: number;
     description?: string;
 }
+
+export interface ControlFormValues {
+    name: string;
+    type: "light" | "heating" | "audio" | "doorlock";
+    upcCode: string;
+    room: number;
+    x: number;
+    y: number;
+    description?: string;
+    defaultValue: boolean | number;
+    value: boolean | number;
+}

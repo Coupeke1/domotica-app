@@ -1,5 +1,12 @@
-import type {ControlFormValues} from "@/components/controls/ControlFormDialog.tsx";
-import type {AudioControl, Control, ControlValue, DoorLockControl, LightControl, TemperatureControl} from '@/types';
+import type {
+    AudioControl,
+    Control,
+    ControlFormValues,
+    ControlValue,
+    DoorLockControl,
+    LightControl,
+    TemperatureControl
+} from '@/types';
 import {Lightbulb, Lock, type LucideIcon, Music, Settings, Thermometer} from "lucide-react";
 
 export const clampIntPercent = (n: number) => {
