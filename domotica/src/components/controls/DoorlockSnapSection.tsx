@@ -18,11 +18,13 @@ const snapDoorToWall = (xPercent: number, yPercent: number) => {
     return {wall: "onder" as const, x: clampIntPercent(xPercent), y: 100};
 };
 
+export type SnapResult = ReturnType<typeof snapDoorToWall>;
+
 interface DoorlockSnapSectionProps {
     watchedX: number;
     watchedY: number;
     setValue: any;
-    currentSnap: ReturnType<typeof snapDoorToWall> | null;
+    currentSnap: SnapResult | null;
 }
 
 export function DoorlockSnapSection({watchedX, watchedY, setValue, currentSnap}: DoorlockSnapSectionProps) {
