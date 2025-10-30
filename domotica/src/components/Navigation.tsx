@@ -23,8 +23,8 @@ const adminNavItems = [
     {path: '/admin/ruimten', label: 'Ruimten', icon: Building},
     {path: '/admin/apparaten', label: 'Apparaten', icon: ToggleLeft},
     {path: '/admin/gebruikers', label: 'Gebruikers', icon: Users},
-    {path: '/admin/instellingen', label: 'Instellingen', icon: Settings},
     {path: '/admin/logs', label: 'logs', icon: Logs},
+    {path: '/admin/instellingen', label: 'Instellingen', icon: Settings},
 ];
 
 export const Navigation = ({isMobileMenuOpen, onMobileMenuClose}: NavigationProps) => {
@@ -48,8 +48,8 @@ export const Navigation = ({isMobileMenuOpen, onMobileMenuClose}: NavigationProp
                     {item.label}
                     {user?.role === 'admin' && isAdminRoute && (
                         <Badge
-                            variant="outline"
-                            className={`ml-auto text-xs ${isActive ? 'text-primary border-primary' : ''}`}
+                            variant="secondary"
+                            className="ml-auto text-xs font-medium"
                         >
                             Admin
                         </Badge>
@@ -61,7 +61,6 @@ export const Navigation = ({isMobileMenuOpen, onMobileMenuClose}: NavigationProp
 
     return (
         <>
-            {/* Desktop Navigation */}
             <nav className="hidden lg:block border-r bg-background w-64 min-h-[calc(100vh-73px)]">
                 <div className="space-y-2 p-4">
                     {navItems.map((item) => (

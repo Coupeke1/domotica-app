@@ -1,4 +1,5 @@
-import {createContext, type ReactNode, useContext, useState} from 'react';
+import {createContext, type ReactNode, useContext, useEffect, useState} from 'react';
+import apiService from "@/services/api.ts";
 
 interface User {
     id: number;
@@ -18,24 +19,27 @@ interface AuthProviderProps {
     children: ReactNode;
 }
 
-export const AuthProvider = ({ children }: AuthProviderProps) => {
+export const AuthProvider = ({children}: AuthProviderProps) => {
     const [user, setUser] = useState<User | null>(() => {
         const storedUser = localStorage.getItem('user');
         if (storedUser) {
             try {
-                return JSON.parse(storedUser);
+                return JSON.parse(storedUser) as User;
             } catch (e) {
                 console.error('Kon opgeslagen gebruiker niet parsen:', e);
                 localStorage.removeItem('user');
-                return null;
             }
         }
         return null;
     });
 
-    const login = (user: User) => {
-        setUser(user);
-        localStorage.setItem('user', JSON.stringify(user));
+    useEffect(() => {
+        apiService.setCurrentUser(user);
+    }, [user]);
+
+    const login = (u: User) => {
+        setUser(u);
+        localStorage.setItem('user', JSON.stringify(u));
     };
 
     const logout = () => {

@@ -14,8 +14,16 @@ import type {
     UserScene,
 } from '@/types';
 
-
 class ApiService {
+    private currentUser: User | null = null;
+
+    setCurrentUser(user: User | null) {
+        this.currentUser = user;
+    }
+
+    private getCurrentUser(): User | null {
+        return this.currentUser;
+    }
 
     private async get<T>(endpoint: string): Promise<T> {
         const response = await api.get(endpoint);
@@ -36,12 +44,28 @@ class ApiService {
         await api.delete(endpoint);
     }
 
+    private async logControlChange(
+        action: string,
+        controlId: number,
+        oldValue: ControlValue,
+        newValue: ControlValue
+    ): Promise<void> {
+        const user = this.getCurrentUser?.()?.username || 'System';
+
+        await this.createLog({
+            timestamp: new Date().toISOString(),
+            action,
+            user,
+            controlId,
+            oldValue: oldValue as ControlValue,
+            newValue: newValue as ControlValue,
+        });
+    }
 
     async getUsers(): Promise<User[]> {
         return this.get<User[]>(API_ENDPOINTS.USERS);
     }
 
-// Floor API
     async getFloors(): Promise<Floor[]> {
         return this.get<Floor[]>(API_ENDPOINTS.FLOORS);
     }
@@ -61,7 +85,6 @@ class ApiService {
     async deleteFloor(id: number): Promise<void> {
         return this.delete(API_ENDPOINTS.FLOOR_BY_ID(id));
     }
-
 
     async getRooms(): Promise<Room[]> {
         return this.get<Room[]>(API_ENDPOINTS.ROOMS);
@@ -83,7 +106,6 @@ class ApiService {
         return this.delete(API_ENDPOINTS.ROOM_BY_ID(id));
     }
 
-    // Control API
     async getControls(): Promise<Control[]> {
         return this.get<Control[]>(API_ENDPOINTS.CONTROLS);
     }
@@ -93,7 +115,16 @@ class ApiService {
     }
 
     async createControl(control: Omit<Control, 'id'>): Promise<Control> {
-        return this.post<Control>(API_ENDPOINTS.CONTROLS, control);
+        const newControl = await this.post<Control>(API_ENDPOINTS.CONTROLS, control);
+
+        await this.logControlChange(
+            `Control '${newControl.name}' created`,
+            newControl.id,
+            newControl.defaultValue,
+            newControl.value
+        );
+
+        return newControl;
     }
 
     async updateControlValue(id: number, value: ControlValue): Promise<Control> {
@@ -106,18 +137,47 @@ class ApiService {
             ...existing,
             value: mergedValue,
         };
-        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), updatedControl);
+
+        const result = await this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), updatedControl);
+
+        await this.logControlChange(
+            `Control '${existing.name}' value updated`,
+            id,
+            existing.value,
+            mergedValue
+        );
+
+        return result;
     }
 
-    updateControl(id: number, Control: Omit<Partial<Control> & { id: number }, "id">) {
-        return this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), Control);
+    async updateControl(id: number, control: Omit<Partial<Control> & { id: number }, "id">): Promise<Control> {
+        const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(id));
+        const result = await this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), control);
+
+
+        await this.logControlChange(
+            `Control '${existing.name}' properties updated`,
+            id,
+            existing.value,
+            result.value
+        );
+
+        return result;
     }
 
-    deleteControl(id: number) {
-        return this.delete(API_ENDPOINTS.CONTROL_BY_ID(id));
+    async deleteControl(id: number): Promise<void> {
+        const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(id));
+
+        await this.delete(API_ENDPOINTS.CONTROL_BY_ID(id));
+
+        await this.logControlChange(
+            `Control '${existing.name}' deleted`,
+            id,
+            existing.value,
+            existing.value
+        );
     }
 
-    // Scenes
     async getGlobalScenes(): Promise<GlobalScene[]> {
         return this.get<GlobalScene[]>(API_ENDPOINTS.GLOBAL_SCENES);
     }
@@ -162,7 +222,7 @@ class ApiService {
         return this.delete(API_ENDPOINTS.SCENE_BY_ID(id, true));
     }
 
-    async activateScene(sceneId: number, isGlobal: boolean): Promise<void> {
+    async activateScene(sceneId: number, isGlobal: boolean, activatedBy?: string | null): Promise<void> {
         const scene = isGlobal
             ? await this.get<GlobalScene>(`${API_ENDPOINTS.GLOBAL_SCENES}/${sceneId}`)
             : await this.get<UserScene>(`${API_ENDPOINTS.USER_SCENES}/${sceneId}`);
@@ -183,46 +243,71 @@ class ApiService {
 
         await Promise.all(deactivationPromises);
 
+        const activatePayload = {
+            ...scene,
+            active: true,
+            ...(activatedBy !== undefined ? {activatedBy} : {}),
+        };
+
         if (isGlobal) {
-            await this.updateGlobalScene(sceneId, {...scene, active: true});
+            await this.updateGlobalScene(sceneId, activatePayload);
         } else {
-            await this.updateUserScene(sceneId, {...scene, active: true});
+            await this.updateUserScene(sceneId, activatePayload);
         }
 
-        const updatePromises = (scene.controls ?? []).map(({controlId, value}) => {
-            return this.updateControlValue(controlId, value as any);
+        const updatePromises = (scene.controls ?? []).map(async ({controlId, value}) => {
+            const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(controlId));
+            const mergedValue = {
+                ...(existing?.value ?? {}),
+                ...(value ?? {}),
+            };
+            const updatedControl: Partial<Control> = {
+                ...existing,
+                value: mergedValue,
+            };
+
+            const response = await api.put(API_ENDPOINTS.CONTROL_BY_ID(controlId), updatedControl);
+            return response.data;
         });
 
         await Promise.all(updatePromises);
 
+        const user = this.getCurrentUser?.()?.username || 'System';
         await this.createLog({
             timestamp: new Date().toISOString(),
-            action: `Scene '${scene.name ?? scene.id}' activated`,
-            user: scene.owner ?? 'Unknown',
-            controlId: scene.controls?.[0]?.controlId || 0,
-            oldValue: {} as any,
-            newValue: {} as any,
+            action: `Scene '${scene.name ?? scene.id}' activated (${scene.controls?.length ?? 0} controls updated)`,
+            user: user,
+            controlId: 0,
+            oldValue: {} as ControlValue,
+            newValue: {} as ControlValue,
         });
     }
 
-    async deactivateScene(sceneId: number, isGlobal: boolean): Promise<void> {
+    async deactivateScene(sceneId: number, isGlobal: boolean, activatedBy?: string | null): Promise<void> {
         const scene = isGlobal
             ? await this.get<GlobalScene>(`${API_ENDPOINTS.GLOBAL_SCENES}/${sceneId}`)
             : await this.get<UserScene>(`${API_ENDPOINTS.USER_SCENES}/${sceneId}`);
 
+        const deactivatePayload = {
+            ...scene,
+            active: false,
+            ...(activatedBy !== undefined ? {activatedBy} : {}),
+        };
+
         if (isGlobal) {
-            await this.updateGlobalScene(sceneId, {...scene, active: false});
+            await this.updateGlobalScene(sceneId, deactivatePayload);
         } else {
-            await this.updateUserScene(sceneId, {...scene, active: false});
+            await this.updateUserScene(sceneId, deactivatePayload);
         }
 
+        const user = this.getCurrentUser?.()?.username || 'System';
         await this.createLog({
             timestamp: new Date().toISOString(),
             action: `Scene '${scene.name ?? scene.id}' deactivated`,
-            user: scene.owner ?? 'Unknown',
-            controlId: scene.controls?.[0]?.controlId || 0,
-            oldValue: {} as any,
-            newValue: {} as any,
+            user: user,
+            controlId: 0,
+            oldValue: {} as ControlValue,
+            newValue: {} as ControlValue,
         });
     }
 
@@ -234,7 +319,6 @@ class ApiService {
         return this.post<Log>(API_ENDPOINTS.LOGS, log);
     }
 
-    // Settings API
     async getSettings(): Promise<SystemSettings> {
         const settings = await this.get<SystemSettings[]>(API_ENDPOINTS.SETTINGS);
         return settings[0];
@@ -244,7 +328,6 @@ class ApiService {
         return this.put<SystemSettings>(API_ENDPOINTS.SETTINGS_BY_ID('1'), settings);
     }
 
-    // Dashboard API
     async getDashboardStats(): Promise<DashboardStats> {
         const controls = await this.getControls();
 
@@ -311,7 +394,6 @@ class ApiService {
             }));
     }
 }
-
 
 export const apiService = new ApiService();
 export default apiService;

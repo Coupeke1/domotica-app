@@ -86,7 +86,7 @@ export const useDeleteScene = () => {
                 return apiService.deleteUserScene(id);
             }
         },
-            onSuccess: () => {
+        onSuccess: () => {
             void qc.invalidateQueries({queryKey: QUERY_KEYS.USER_SCENES_ALL});
             void qc.invalidateQueries({queryKey: QUERY_KEYS.GLOBAL_SCENES});
             toast.success("Scène succesvol verwijderd");
@@ -100,8 +100,12 @@ export const useDeleteScene = () => {
 export const useActivateScene = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: async ({id, isGlobal}: { id: number; isGlobal: boolean }) => {
-            return apiService.activateScene(id, isGlobal);
+        mutationFn: async ({id, isGlobal, activatedBy}: {
+            id: number;
+            isGlobal: boolean,
+            activatedBy: string | null
+        }) => {
+            return apiService.activateScene(id, isGlobal, activatedBy);
         },
         onSuccess: () => {
             void qc.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
@@ -118,13 +122,17 @@ export const useActivateScene = () => {
 export const useDeactivateScene = () => {
     const qc = useQueryClient();
     return useMutation({
-        mutationFn: async ({ id, isGlobal }: { id: number; isGlobal: boolean }) => {
-            return apiService.deactivateScene(id, isGlobal);
+        mutationFn: async ({id, isGlobal, deactivatedBy}: {
+            id: number;
+            isGlobal: boolean,
+            deactivatedBy: string | null
+        }) => {
+            return apiService.deactivateScene(id, isGlobal, deactivatedBy);
         },
         onSuccess: () => {
-            void qc.invalidateQueries({ queryKey: QUERY_KEYS.CONTROLS });
-            void qc.invalidateQueries({ queryKey: QUERY_KEYS.USER_SCENES_ALL });
-            void qc.invalidateQueries({ queryKey: QUERY_KEYS.GLOBAL_SCENES });
+            void qc.invalidateQueries({queryKey: QUERY_KEYS.CONTROLS});
+            void qc.invalidateQueries({queryKey: QUERY_KEYS.USER_SCENES_ALL});
+            void qc.invalidateQueries({queryKey: QUERY_KEYS.GLOBAL_SCENES});
             toast.success("Scène gedeactiveerd");
         },
         onError: (error: any) => {

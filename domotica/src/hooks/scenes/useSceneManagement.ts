@@ -88,7 +88,11 @@ export const useSceneManagement = () => {
     const handleActivate = async (id: number, isGlobal?: boolean) => {
         setActivatingSceneId(id);
         try {
-            await activateScene.mutateAsync({id, isGlobal: !!isGlobal});
+            await activateScene.mutateAsync({
+                id,
+                isGlobal: !!isGlobal,
+                activatedBy: user?.username ?? null,
+            });
         } catch (err) {
             console.error("Failed to activate", err);
         } finally {
@@ -99,7 +103,7 @@ export const useSceneManagement = () => {
     const handleDeactivate = async (id: number, isGlobal?: boolean) => {
         setDeactivatingSceneId(id);
         try {
-            await deactivateScene.mutateAsync({id, isGlobal: !!isGlobal});
+            await deactivateScene.mutateAsync({id, isGlobal: !!isGlobal, deactivatedBy: user?.username ?? null});
         } catch (err) {
             console.error("Failed to deactivate", err);
         } finally {
