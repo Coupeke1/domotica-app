@@ -151,15 +151,14 @@
       "type": "other"
     },
     {
-      "id": 10,
       "name": "Wasruimte",
-      "floor": 3,
       "width": 30,
       "height": 25,
       "x": 45,
       "y": 10,
       "description": "Wasruimte met wasmachine en droger",
-      "type": "other"
+      "type": "other",
+      "id": 10
     }
   ],
   "controls": [
@@ -191,7 +190,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 100
+        "brightness": 69
       },
       "room": 2,
       "x": 80,
@@ -255,7 +254,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 22
+        "temperature": 10
       },
       "room": 1,
       "x": 50,
@@ -271,7 +270,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 20
+        "temperature": 10
       },
       "room": 2,
       "x": 90,
@@ -773,7 +772,7 @@
       "name": "Werkdag",
       "userId": 1,
       "owner": "Mathias Meeus",
-      "active": false,
+      "active": true,
       "description": "Perfecte werksfeer",
       "image": null,
       "controls": [
@@ -1197,6 +1196,15 @@
       "oldValue": {},
       "newValue": {},
       "id": 34
+    },
+    {
+      "timestamp": "2025-10-29T19:47:27.444Z",
+      "action": "Scene 'Werkdag' activated",
+      "user": "Mathias Meeus",
+      "controlId": 14,
+      "oldValue": {},
+      "newValue": {},
+      "id": 35
     }
   ],
   "settings": [

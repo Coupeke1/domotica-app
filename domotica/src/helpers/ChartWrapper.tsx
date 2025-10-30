@@ -12,7 +12,6 @@ export function ChartWrapper({children, className, minHeight = 200}: {
         const el = ref.current;
         if (!el) return;
 
-        // If ResizeObserver is missing (older envs), fall back to mount after a tick
         if (typeof ResizeObserver === 'undefined') {
             const t = setTimeout(() => setReady(el.clientWidth > 0 && el.clientHeight > 0), 50);
             return () => clearTimeout(t);
@@ -27,7 +26,6 @@ export function ChartWrapper({children, className, minHeight = 200}: {
         });
 
         ro.observe(el);
-        // initial check
         setReady(el.clientWidth > 0 && el.clientHeight > 0);
 
         return () => ro.disconnect();
@@ -38,7 +36,6 @@ export function ChartWrapper({children, className, minHeight = 200}: {
             ref={ref}
             className={`min-w-0 ${className ?? ''}`}
             style={{minHeight}}
-            // ensure non-zero CSS baseline and allow Recharts to find proper size once ready
         >
             {ready ? children : null}
         </div>

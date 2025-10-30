@@ -1,11 +1,16 @@
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Activity} from 'lucide-react';
-import {ScrollArea} from "@radix-ui/react-scroll-area";
-import {Badge} from "@/components/ui/badge.tsx";
+import {ScrollArea} from '@/components/ui/scroll-area';
+import {Badge} from "@/components/ui/badge";
+import {Avatar, AvatarFallback} from '@/components/ui/avatar';
 
 export function RecentActivityCard({rows}: {
     rows: { id?: number; time: string; action: string; user: string; control: string }[]
 }) {
+    const getInitials = (name: string) => {
+        return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    };
+
     return (
         <Card className="shadow-sm hover:shadow-md transition-shadow duration-300">
             <CardHeader className="pb-3">
@@ -29,36 +34,34 @@ export function RecentActivityCard({rows}: {
                 ) : (
                     <div className="rounded-lg border">
                         <ScrollArea className="h-[400px]">
-                            <div className="p-1">
-                                <table className="w-full text-sm">
-                                    <thead className="sticky top-0 bg-muted z-10">
-                                    <tr className="border-b">
-                                        <th className="text-left p-3 font-semibold text-muted-foreground text-xs uppercase tracking-wider whitespace-nowrap">Tijd</th>
-                                        <th className="text-left p-3 font-semibold text-muted-foreground text-xs uppercase tracking-wider">Actie</th>
-                                        <th className="text-left p-3 font-semibold text-muted-foreground text-xs uppercase tracking-wider">Gebruiker</th>
-                                        <th className="text-left p-3 font-semibold text-muted-foreground text-xs uppercase tracking-wider">Apparaat</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    {rows.map((row, index) => (
-                                        <tr
-                                            key={String(row.id) + row.time}
-                                            className={`border-b last:border-b-0 hover:bg-accent transition-colors ${
-                                                index % 2 === 0 ? 'bg-background' : 'bg-muted/30'
-                                            }`}
-                                        >
-                                            <td className="p-3 font-mono text-xs text-muted-foreground whitespace-nowrap">{row.time}</td>
-                                            <td className="p-3 font-medium break-words max-w-[200px]">{row.action}</td>
-                                            <td className="p-3 font-medium break-words">{row.user}</td>
-                                            <td className="p-3">
-                                                <Badge variant="secondary" className="whitespace-nowrap">
+                            <div className="p-4 space-y-4">
+                                {rows.map((row) => (
+                                    <div
+                                        key={String(row.id) + row.time}
+                                        className="flex items-start gap-4 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-all duration-200 group"
+                                    >
+                                        <Avatar className="h-8 w-8 border">
+                                            <AvatarFallback className="text-xs">
+                                                {getInitials(row.user)}
+                                            </AvatarFallback>
+                                        </Avatar>
+
+                                        <div className="flex-1 space-y-1.5 min-w-0">
+                                            <div className="flex items-center gap-2 flex-wrap">
+                                                <span className="font-medium text-sm">{row.user}</span>
+                                                <Badge variant="secondary" className="text-xs">
                                                     {row.control}
                                                 </Badge>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                    </tbody>
-                                </table>
+                                                <span className="text-xs text-muted-foreground font-mono ml-auto">
+                                                    {row.time}
+                                                </span>
+                                            </div>
+                                            <p className="text-sm text-foreground leading-relaxed">
+                                                {row.action}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </ScrollArea>
                     </div>
