@@ -49,9 +49,11 @@ export function RecentActivityCard({rows}: {
                                         <div className="flex-1 space-y-1.5 min-w-0">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="font-medium text-sm">{row.user}</span>
-                                                <Badge variant="secondary" className="text-xs">
-                                                    {row.control}
-                                                </Badge>
+                                                {row.control && row.control !== "#0" && (
+                                                    <Badge variant="secondary" className="text-xs">
+                                                        {row.control}
+                                                    </Badge>
+                                                )}
                                                 <span className="text-xs text-muted-foreground font-mono ml-auto">
                                                     {row.time}
                                                 </span>

@@ -22,6 +22,7 @@ export interface BaseScene {
 
     isGlobal?: boolean;
     active?: boolean;
+    activatedBy?: string | null;
 }
 
 export type GlobalScene = BaseScene;
