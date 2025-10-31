@@ -787,7 +787,7 @@
       "owner": "Mathias Meeus",
       "active": false,
       "description": "Perfecte werksfeer",
-      "image": null,
+      "image": "https://www.sjr.be/images/com_eventbooking/work-day-5iwbee-clipart.png",
       "controls": [
         {
           "controlId": 14,
@@ -812,7 +812,8 @@
       ],
       "isGlobal": false,
       "startHour": "21:35",
-      "endHour": "21:36"
+      "endHour": "21:36",
+      "activatedBy": "Mathias Meeus"
     },
     {
       "id": 2,
@@ -821,7 +822,7 @@
       "owner": "Lee Coppens",
       "active": false,
       "description": "Relaxte weekend vibes",
-      "image": null,
+      "image": "https://topstate.nl/wp-content/uploads/2023/02/Weekend-Website.jpg.webp",
       "controls": [
         {
           "controlId": 1,
@@ -882,26 +883,6 @@
       "isGlobal": false,
       "startHour": "",
       "endHour": ""
-    },
-    {
-      "name": "testing",
-      "description": null,
-      "image": "https://i.ibb.co/bRYwsKBk/visualisation-cypher-1.png",
-      "isGlobal": false,
-      "controls": [
-        {
-          "controlId": 1,
-          "value": {
-            "volume": 0,
-            "playlist": "classic"
-          }
-        }
-      ],
-      "startHour": "",
-      "endHour": null,
-      "userId": 1,
-      "owner": "Mathias Meeus",
-      "id": 4
     }
   ],
   "logs": [
@@ -1190,15 +1171,6 @@
         "brightness": 17
       },
       "id": 24
-    },
-    {
-      "timestamp": "2025-10-31T13:30:35.647Z",
-      "action": "Scene 'Weekend ontspanning' deactivated",
-      "user": "Mathias Meeus",
-      "controlId": 0,
-      "oldValue": {},
-      "newValue": {},
-      "id": 25
     }
   ],
   "settings": [
