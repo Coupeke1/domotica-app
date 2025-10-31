@@ -49,7 +49,6 @@ export const API_ENDPOINTS = {
     FLOORS: '/floors',
     FLOOR_BY_ID: (id: number) => `/floors/${id}`,
 
-    // Rooms
     ROOMS: '/rooms',
     ROOM_BY_ID: (id: number) => `/rooms/${id}`,
 

@@ -53,7 +53,6 @@ export function RoomPreview({
                     ref={previewRef}
                     className="relative w-full h-[400px] bg-white dark:bg-gray-950 rounded-lg border-2 border-dashed border-border overflow-hidden shadow-inner select-none"
                 >
-                    {/* Existing rooms */}
                     {roomsOnCurrentFloor.map(room => (
                         <div
                             key={room.id}
@@ -75,7 +74,6 @@ export function RoomPreview({
                         </div>
                     ))}
 
-                    {/* Current room preview */}
                     <div
                         className={`absolute rounded transition-all ${interactionMode ? 'duration-0' : 'duration-300'} ${getRoomColor(watchedValues.type, false, true)} ${interactionMode === 'drag' ? 'cursor-grabbing' : 'cursor-grab'}`}
                         style={{

@@ -98,7 +98,7 @@ export function ControlFormDialog({initialData, onSubmit, isLoading}: ControlFor
 
     return (
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
-            {/* Basic Fields */}
+
             <div className="grid w-full max-w-lg items-center gap-1">
                 <Label htmlFor="name">Naam *</Label>
                 <Input id="name" {...register("name", {required: "Naam is verplicht"})} />

@@ -24,7 +24,6 @@ const queryClient = new QueryClient({
     },
 });
 
-// Protected Route component
 const ProtectedRoute = ({children}: { children: React.ReactNode }) => {
     const {user} = useAuth();
 
@@ -35,7 +34,6 @@ const ProtectedRoute = ({children}: { children: React.ReactNode }) => {
     return <>{children}</>;
 };
 
-// Admin Route component
 const AdminRoute = ({children}: { children: React.ReactNode }) => {
     const {user} = useAuth();
 

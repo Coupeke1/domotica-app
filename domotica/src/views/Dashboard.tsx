@@ -139,7 +139,6 @@ export const Dashboard = () => {
                     </div>
                 </TabsContent>
 
-                {/* ADMIN TAB */}
                 {isAdmin && (
                     <TabsContent value="admin">
                         <div className="space-y-2">

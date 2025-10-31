@@ -78,7 +78,6 @@ export function RoomDetailsPanel({
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">
-                    {/* Quick actions */}
                     <div className="flex gap-2">
                         <Button onClick={onToggleAllLights} size="sm">
                             Alle lampen aan/uit
@@ -88,7 +87,6 @@ export function RoomDetailsPanel({
                         </Button>
                     </div>
 
-                    {/* Favorieten sectie */}
                     {hasFavorites && (
                         <div className="space-y-3">
                             <div
@@ -117,7 +115,6 @@ export function RoomDetailsPanel({
                         </div>
                     )}
 
-                    {/* Alle controls */}
                     {hasControls ? (
                         roomControls
                             .filter(control => !favoriteControlsInRoom.includes(control))

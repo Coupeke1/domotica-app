@@ -23,7 +23,6 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
     return (
         <div className="overflow-y-auto pr-4 max-h-[70vh]">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 pb-4">
-                {/* Basic Info Section */}
                 <div className="space-y-4">
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
                         Basis Informatie
@@ -95,7 +94,6 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
 
                 <Separator/>
 
-                {/* Dimensions Section */}
                 <div className="space-y-4">
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-2">
                         <Maximize2 className="w-4 h-4"/>
@@ -147,7 +145,6 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
 
                 <Separator/>
 
-                {/* Position Section */}
                 <div className="space-y-4">
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-2">
                         <Move className="w-4 h-4"/>
@@ -199,7 +196,6 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
 
                 <Separator/>
 
-                {/* Description Section */}
                 <div className="space-y-2">
                     <Label htmlFor="omschrijving" className="text-sm font-medium">
                         Omschrijving <span className="text-muted-foreground text-xs">(optioneel)</span>
@@ -212,7 +208,6 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
                     />
                 </div>
 
-                {/* Submit Button */}
                 <div className="pt-4">
                     <Button
                         type="submit"

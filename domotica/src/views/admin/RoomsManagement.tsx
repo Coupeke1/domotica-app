@@ -137,7 +137,6 @@ export const RoomsManagement = () => {
                 </Card>
             )}
 
-            {/* Create Dialog */}
             <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
                 <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>
@@ -152,7 +151,6 @@ export const RoomsManagement = () => {
                 </DialogContent>
             </Dialog>
 
-            {/* Edit Dialog */}
             <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
                 <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>

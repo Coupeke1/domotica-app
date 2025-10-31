@@ -18,7 +18,7 @@ interface RecentActivityCardProps {
 
 export const RecentActivityCard = ({activities, isLoading}: RecentActivityCardProps) => {
     const navigate = useNavigate();
-    const goToHistory = () => navigate("/history"); //TODO fix route
+    const goToHistory = () => navigate("/admin/logs");
 
     return (
         <Card className="h-full flex flex-col">

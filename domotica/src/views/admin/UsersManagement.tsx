@@ -198,7 +198,6 @@ export const UsersManagement = () => {
                 </Dialog>
             </div>
 
-            {/* Overview Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <Card>
                     <CardContent className="p-4">
@@ -249,7 +248,6 @@ export const UsersManagement = () => {
                 </Card>
             </div>
 
-            {/* Search */}
             <div className="relative max-w-md">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground"/>
                 <Input
@@ -260,7 +258,6 @@ export const UsersManagement = () => {
                 />
             </div>
 
-            {/* Users Table */}
             <Card>
                 <CardHeader>
                     <CardTitle>Gebruikers overzicht</CardTitle>
@@ -345,7 +342,6 @@ export const UsersManagement = () => {
                 </CardContent>
             </Card>
 
-            {/* Empty State */}
             {filteredUsers.length === 0 && searchTerm && (
                 <Card>
                     <CardContent className="p-8 text-center">

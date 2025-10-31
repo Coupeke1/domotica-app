@@ -6,7 +6,7 @@ import {CANVAS_HEIGHT, CANVAS_WIDTH, MIN_ROOM_SIZE} from "@/components/rooms/con
 export function useDragAndResize(
     setValue: UseFormSetValue<RoomFormValues>,
     watchedValues: RoomFormValues,
-    previewRef: React.RefObject<HTMLDivElement | null> // <- nullable toegevoegd
+    previewRef: React.RefObject<HTMLDivElement | null>
 ) {
     const [interactionMode, setInteractionMode] = useState<string | null>(null)
     const [dragStart, setDragStart] = useState<DragState>({

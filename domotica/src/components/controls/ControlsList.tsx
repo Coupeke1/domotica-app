@@ -68,7 +68,6 @@ export const ControlsList = ({favorites}: ControlsListProps) => {
                 <p className="text-muted-foreground">Lijst- en boomweergave van alle apparaten</p>
             </div>
 
-            {/* Search and Filter */}
             <div className="flex flex-col sm:flex-row gap-3 lg:gap-4">
                 <div className="relative flex-1 sm:max-w-md">
                     <Search
@@ -95,7 +94,6 @@ export const ControlsList = ({favorites}: ControlsListProps) => {
                 </Select>
             </div>
 
-            {/* Controls Tree */}
             <div className="space-y-4">
                 {filteredData.map((floor, floorIndex) => (
                     <FloorSection
