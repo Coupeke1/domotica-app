@@ -9,7 +9,6 @@ import type {
     Log,
     RecentActivity,
     Room,
-    SystemSettings,
     User,
     UserScene,
 } from '@/types';
@@ -70,10 +69,6 @@ class ApiService {
         return this.get<Floor[]>(API_ENDPOINTS.FLOORS);
     }
 
-    async getFloorById(id: number): Promise<Floor> {
-        return this.get<Floor>(API_ENDPOINTS.FLOOR_BY_ID(id));
-    }
-
     async createFloor(floor: Omit<Floor, 'id'>): Promise<Floor> {
         return this.post<Floor>(API_ENDPOINTS.FLOORS, floor);
     }
@@ -88,10 +83,6 @@ class ApiService {
 
     async getRooms(): Promise<Room[]> {
         return this.get<Room[]>(API_ENDPOINTS.ROOMS);
-    }
-
-    async getRoomsByFloor(floorId: number): Promise<Room[]> {
-        return this.get<Room[]>(API_ENDPOINTS.ROOMS_BY_FLOOR(floorId));
     }
 
     async createRoom(room: Omit<Room, 'id'>): Promise<Room> {
@@ -110,10 +101,6 @@ class ApiService {
         return this.get<Control[]>(API_ENDPOINTS.CONTROLS);
     }
 
-    async getControlsByRoom(roomId: number): Promise<Control[]> {
-        return this.get<Control[]>(API_ENDPOINTS.CONTROLS_BY_ROOM(roomId));
-    }
-
     async createControl(control: Omit<Control, 'id'>): Promise<Control> {
         const newControl = await this.post<Control>(API_ENDPOINTS.CONTROLS, control);
 
@@ -125,29 +112,6 @@ class ApiService {
         );
 
         return newControl;
-    }
-
-    async updateControlValue(id: number, value: ControlValue): Promise<Control> {
-        const existing = await this.get<Control>(API_ENDPOINTS.CONTROL_BY_ID(id));
-        const mergedValue = {
-            ...(existing?.value ?? {}),
-            ...(value ?? {}),
-        };
-        const updatedControl: Partial<Control> = {
-            ...existing,
-            value: mergedValue,
-        };
-
-        const result = await this.put<Control>(API_ENDPOINTS.CONTROL_BY_ID(id), updatedControl);
-
-        await this.logControlChange(
-            `Control '${existing.name}' value updated`,
-            id,
-            existing.value,
-            mergedValue
-        );
-
-        return result;
     }
 
     async updateControl(id: number, control: Omit<Partial<Control> & { id: number }, "id">): Promise<Control> {
@@ -317,15 +281,6 @@ class ApiService {
 
     async createLog(log: Omit<Log, 'id'>): Promise<Log> {
         return this.post<Log>(API_ENDPOINTS.LOGS, log);
-    }
-
-    async getSettings(): Promise<SystemSettings> {
-        const settings = await this.get<SystemSettings[]>(API_ENDPOINTS.SETTINGS);
-        return settings[0];
-    }
-
-    async updateSettings(settings: Partial<SystemSettings>): Promise<SystemSettings> {
-        return this.put<SystemSettings>(API_ENDPOINTS.SETTINGS_BY_ID('1'), settings);
     }
 
     async getDashboardStats(): Promise<DashboardStats> {

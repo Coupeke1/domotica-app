@@ -103,7 +103,6 @@ export function RoomVisual({
                                     />
                                 </Button>
 
-                                {/* Control icoon */}
                                 <div
                                     className={`w-6 h-6 flex items-center justify-center rounded-full bg-background shadow-sm border ${
                                         isFavorite

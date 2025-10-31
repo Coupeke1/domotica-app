@@ -45,20 +45,16 @@ api.interceptors.response.use(
 export const API_ENDPOINTS = {
 
     USERS: '/users',
-    USER_BY_ID: (id: number) => `/users/${id}`,
 
     FLOORS: '/floors',
     FLOOR_BY_ID: (id: number) => `/floors/${id}`,
 
-    // Rooms
     ROOMS: '/rooms',
     ROOM_BY_ID: (id: number) => `/rooms/${id}`,
-    ROOMS_BY_FLOOR: (floorId: number) => `/rooms?verdieping=${floorId}`,
 
 
     CONTROLS: '/controls',
     CONTROL_BY_ID: (id: number) => `/controls/${id}`,
-    CONTROLS_BY_ROOM: (roomId: number) => `/controls?kamer=${roomId}`,
 
 
     PLAYLISTS: '/playlists',
@@ -66,13 +62,10 @@ export const API_ENDPOINTS = {
 
     GLOBAL_SCENES: '/globalScenes',
     USER_SCENES: '/userScenes',
-    USER_SCENES_BY_USER: (userId: number) => `/userScenes?userId=${userId}`,
     SCENE_BY_ID: (id: number, isGlobal: boolean) =>
         isGlobal ? `/globalScenes/${id}` : `/userScenes/${id}`,
 
     LOGS: '/logs',
 
 
-    SETTINGS: '/settings',
-    SETTINGS_BY_ID: (id: string) => `/settings/${id}`,
 } as const;

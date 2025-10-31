@@ -19,7 +19,7 @@ export function FiltersPanel({controls}: { controls: Control[] }) {
             </CardHeader>
 
             <CardContent className="space-y-4 overflow-auto flex-1">
-                {/* Zoekveld */}
+
                 <div className="space-y-2">
                     <label className="text-sm font-medium">Zoeken</label>
                     <Input
@@ -30,7 +30,6 @@ export function FiltersPanel({controls}: { controls: Control[] }) {
                     />
                 </div>
 
-                {/* Apparaat & Type */}
                 <div className="grid grid-cols-1 gap-4">
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Apparaat</label>
@@ -76,7 +75,6 @@ export function FiltersPanel({controls}: { controls: Control[] }) {
                     </div>
                 </div>
 
-                {/* Vanaf & Tot (flexibel layout) */}
                 <div className="flex flex-wrap gap-4">
                     <div className="flex-1 min-w-[220px] space-y-2">
                         <label className="text-sm font-medium">Vanaf</label>
@@ -99,7 +97,6 @@ export function FiltersPanel({controls}: { controls: Control[] }) {
                     </div>
                 </div>
 
-                {/* Resetknop */}
                 <div className="flex justify-end pt-2">
                     <Button
                         variant="outline"

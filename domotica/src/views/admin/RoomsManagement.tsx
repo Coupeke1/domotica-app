@@ -3,14 +3,18 @@ import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Building, Plus} from 'lucide-react';
 import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/rooms/useRoom.ts";
+import {useFloors} from "@/hooks/floors/useFloor.ts";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.ts";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
-import {RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 import {RoomCard} from "@/components/rooms/RoomCard.tsx";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog.tsx";
+import type {RoomFormValues} from "@/components/rooms/roomTypes.ts";
+import {CANVAS_HEIGHT, CANVAS_WIDTH} from "@/components/rooms/constants.ts";
+import {RoomFormDialog} from "@/components/rooms/RoomFormDialog.tsx";
 
 export const RoomsManagement = () => {
     const {data: rooms, isLoading, error} = useRooms();
+    const {data: floors = []} = useFloors();
     const createRoom = useCreateRoom();
     const updateRoom = useUpdateRoom();
     const deleteRoom = useDeleteRoom();
@@ -27,11 +31,11 @@ export const RoomsManagement = () => {
         createRoom.mutate(
             {
                 name: data.name,
-                width: data.width,
-                height: data.heigth,
+                width: (data.width / CANVAS_WIDTH) * 100,
+                height: (data.height / CANVAS_HEIGHT) * 100,
                 floor: data.floor,
-                x: data.x,
-                y: data.y,
+                x: (data.x / CANVAS_WIDTH) * 100,
+                y: (data.y / CANVAS_HEIGHT) * 100,
                 description: data.description,
                 type: data.type,
             },
@@ -45,10 +49,10 @@ export const RoomsManagement = () => {
             {
                 id: editingRoom.id,
                 name: data.name,
-                width: data.width,
-                height: data.heigth,
-                x: data.x,
-                y: data.y,
+                width: (data.width / CANVAS_WIDTH) * 100,
+                height: (data.height / CANVAS_HEIGHT) * 100,
+                x: (data.x / CANVAS_WIDTH) * 100,
+                y: (data.y / CANVAS_HEIGHT) * 100,
                 description: data.description,
                 type: data.type
             },
@@ -133,19 +137,22 @@ export const RoomsManagement = () => {
                 </Card>
             )}
 
-            {/* Create Dialog */}
             <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
-                <DialogContent>
+                <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Nieuwe ruimte maken</DialogTitle>
                     </DialogHeader>
-                    <RoomFormDialog onSubmit={handleCreate} isLoading={createRoom.isPending}/>
+                    <RoomFormDialog
+                        onSubmit={handleCreate}
+                        isLoading={createRoom.isPending}
+                        existingRooms={rooms}
+                        floors={floors}
+                    />
                 </DialogContent>
             </Dialog>
 
-            {/* Edit Dialog */}
             <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
-                <DialogContent>
+                <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Ruimte bewerken</DialogTitle>
                     </DialogHeader>
@@ -154,7 +161,7 @@ export const RoomsManagement = () => {
                             editingRoom ? {
                                 name: editingRoom.name,
                                 width: editingRoom.width,
-                                heigth: editingRoom.height,
+                                height: editingRoom.height,
                                 floor: editingRoom.floor,
                                 x: editingRoom.x,
                                 y: editingRoom.y,
@@ -164,9 +171,12 @@ export const RoomsManagement = () => {
                         }
                         onSubmit={handleUpdate}
                         isLoading={updateRoom.isPending}
+                        existingRooms={rooms}
+                        floors={floors}
                     />
                 </DialogContent>
             </Dialog>
+
         </div>
     );
-};
+}

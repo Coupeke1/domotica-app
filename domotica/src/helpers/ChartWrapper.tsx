@@ -20,7 +20,6 @@ export function ChartWrapper({children, className, minHeight = 200}: {
         const ro = new ResizeObserver((entries) => {
             for (const entry of entries) {
                 const {width, height} = entry.contentRect;
-                // only set ready when both > 0
                 setReady(width > 0 && height > 0);
             }
         });

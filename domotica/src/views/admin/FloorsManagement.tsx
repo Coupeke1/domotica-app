@@ -88,7 +88,6 @@ export const FloorsManagement = () => {
                 </div>
             ) : (
                 <>
-                    {/* Header */}
                     <div className="flex items-center justify-between">
                         <div>
                             <h2>Verdiepingen beheren</h2>
@@ -104,7 +103,6 @@ export const FloorsManagement = () => {
                         </Dialog>
                     </div>
 
-                    {/* Floors list or empty state */}
                     {floors && floors.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {floors.map((floor) => (
@@ -132,7 +130,6 @@ export const FloorsManagement = () => {
                         </Card>
                     )}
 
-                    {/* Create Dialog */}
                     <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
                         <DialogContent>
                             <DialogHeader>
@@ -142,7 +139,6 @@ export const FloorsManagement = () => {
                         </DialogContent>
                     </Dialog>
 
-                    {/* Edit Dialog */}
                     <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
                         <DialogContent>
                             <DialogHeader>

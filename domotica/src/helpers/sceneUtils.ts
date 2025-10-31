@@ -6,13 +6,6 @@ export const getDeviceCount = (scene: BaseScene): number => {
     return Array.isArray(scene.controls) ? scene.controls.length : 0;
 };
 
-export const getRoomsDisplay = (scene: BaseScene): string => {
-    if (!scene.rooms || scene.rooms.length === 0) return "—";
-    return scene.rooms
-        .map(r => (typeof r === "string" ? r : typeof r === "number" ? String(r) : (r as any).name ?? String((r as any).id)))
-        .join(", ");
-};
-
 export const filterUserScenes = (scenes: BaseScene[], isAdmin: boolean, userId?: string | number) => {
     if (isAdmin) return scenes;
     const userIdNum = typeof userId === 'string' ? Number(userId) : userId;

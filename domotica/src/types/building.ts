@@ -19,3 +19,4 @@ export interface Room {
     description?: string;
     type: 'living' | 'bedroom' | 'kitchen' | 'bathroom' | 'office' | 'other';
 }
+

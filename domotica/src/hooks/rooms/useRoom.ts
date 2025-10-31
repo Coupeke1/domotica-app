@@ -4,15 +4,6 @@ import apiService from "@/services/api.ts";
 import {toast} from "sonner";
 import {QUERY_KEYS} from "@/hooks/useConstants.ts";
 
-
-export const useRoom = (id: number) => {
-    return useQuery({
-        queryKey: QUERY_KEYS.ROOM(id),
-        queryFn: () => apiService.getRoomsByFloor(id),
-        enabled: !!id,
-    });
-};
-
 export const useRooms = () => {
     return useQuery({
         queryKey: QUERY_KEYS.ROOMS,

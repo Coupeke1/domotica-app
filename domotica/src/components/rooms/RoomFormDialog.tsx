@@ -1,134 +1,104 @@
-"use client"
-
-import React from "react"
-import {Controller, type SubmitHandler, useForm} from "react-hook-form"
-import {Button} from "@/components/ui/button"
-import {Input} from "@/components/ui/input"
-import {Label} from "@/components/ui/label"
-import {RoomComboboxPopover, type RoomType} from "@/components/rooms/RoomPopOver"
-
-export interface RoomFormValues {
-    name: string
-    width: number
-    heigth: number
-    floor: number
-    x: number
-    y: number
-    description: string
-    type: RoomType
-}
+import React, {useRef} from "react"
+import {useForm} from "react-hook-form"
+import {CANVAS_HEIGHT, CANVAS_WIDTH} from "./constants"
+import {RoomPreview} from "./RoomPreview"
+import {RoomFormFields} from "./RoomFormFields"
+import type {RoomFormDialogProps, RoomFormValues} from "@/components/rooms/roomTypes.ts";
+import {useDragAndResize} from "@/hooks/rooms/useDragAndResize.ts";
 
 export function RoomFormDialog({
                                    initialData,
                                    onSubmit,
                                    isLoading,
-                               }: {
-    initialData?: RoomFormValues
-    onSubmit: (data: RoomFormValues) => void
-    isLoading?: boolean
-}) {
-    const {
-        register,
-        handleSubmit,
-        control,
-        reset,
-        formState: {errors},
-    } = useForm<RoomFormValues>({
+                                   existingRooms = [],
+                                   floors = [],
+                               }: RoomFormDialogProps) {
+    const defaultFloor = floors.find(f => f.id === 1) || floors[0]
+    const previewRef = useRef<HTMLDivElement>(null)
+
+    const form = useForm<RoomFormValues>({
         defaultValues: initialData || {
             name: "",
             width: 800,
-            heigth: 600,
-            floor: 0,
-            x: 0,
-            y: 0,
+            height: 600,
+            floor: defaultFloor?.id || 1,
+            x: 100,
+            y: 100,
             description: "",
             type: "other",
         },
     })
 
-    React.useEffect(() => {
-        reset(initialData || {})
-    }, [initialData, reset])
+    const {reset, watch, setValue} = form
+    const watchedValues = watch()
 
-    const handleFormSubmit: SubmitHandler<RoomFormValues> = (data) => {
-        onSubmit(data)
-    }
+    React.useEffect(() => {
+        if (initialData) {
+            reset({
+                name: initialData.name,
+                width: Math.round((initialData.width / 100) * CANVAS_WIDTH),
+                height: Math.round((initialData.height / 100) * CANVAS_HEIGHT),
+                floor: initialData.floor,
+                x: Math.round((initialData.x / 100) * CANVAS_WIDTH),
+                y: Math.round((initialData.y / 100) * CANVAS_HEIGHT),
+                description: initialData.description,
+                type: initialData.type,
+            })
+        } else {
+            reset({
+                name: "",
+                width: 800,
+                height: 600,
+                floor: defaultFloor?.id || 1,
+                x: 100,
+                y: 100,
+                description: "",
+                type: "other",
+            })
+        }
+    }, [initialData, reset, defaultFloor])
+
+    const {interactionMode, handleMouseDown} = useDragAndResize(setValue, watchedValues, previewRef)
+
+    const toPercent = (value: number, max: number) => (value / max) * 100
+    const xPercent = toPercent(watchedValues.x, CANVAS_WIDTH)
+    const yPercent = toPercent(watchedValues.y, CANVAS_HEIGHT)
+    const widthPercent = toPercent(watchedValues.width, CANVAS_WIDTH)
+    const heightPercent = toPercent(watchedValues.height, CANVAS_HEIGHT)
+
+    const roomsOnCurrentFloor = existingRooms
+        .filter(room => room.floor === watchedValues.floor && room.id !== (initialData as any)?.id)
+        .map(room => ({
+            ...room,
+            xPercent: room.x,
+            yPercent: room.y,
+            widthPercent: room.width,
+            heightPercent: room.height
+        }))
+
+    const currentFloor = floors.find(f => f.id === watchedValues.floor)
 
     return (
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
-            <div className="grid grid-cols-2 gap-2">
-                {/* Naam */}
-                <div className="grid w-full max-w-sm items-center gap-2">
-                    <Label htmlFor="naam">Naam *</Label>
-                    <Input
-                        id="naam"
-                        {...register("name", {required: "Naam is verplicht"})}
-                    />
-                    {errors.name && (
-                        <p className="text-red-500 text-sm">{errors.name.message}</p>
-                    )}
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-h-[70vh]">
+            <RoomPreview
+                previewRef={previewRef}
+                watchedValues={watchedValues}
+                xPercent={xPercent}
+                yPercent={yPercent}
+                widthPercent={widthPercent}
+                heightPercent={heightPercent}
+                roomsOnCurrentFloor={roomsOnCurrentFloor}
+                currentFloorName={currentFloor?.name}
+                interactionMode={interactionMode}
+                onMouseDown={handleMouseDown}
+            />
 
-                {/* Type */}
-                <Controller
-                    name="type"
-                    control={control}
-                    render={({field}) => (
-                        <RoomComboboxPopover value={field.value} onChange={field.onChange}/>
-                    )}
-                />
-
-                {/* Breedte & Hoogte */}
-                <div className="grid w-full max-w-sm items-center gap-2">
-                    <Label htmlFor="breedte">Breedte</Label>
-                    <Input
-                        type="number"
-                        id="breedte"
-                        {...register("width", {valueAsNumber: true})}
-                    />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-2">
-                    <Label htmlFor="hoogte">Hoogte</Label>
-                    <Input
-                        type="number"
-                        id="hoogte"
-                        {...register("heigth", {valueAsNumber: true})}
-                    />
-                </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-                {/* Positie X & Y */}
-                <div className="grid w-full max-w-sm items-center gap-2">
-                    <Label htmlFor="positieX">Positie X</Label>
-                    <Input
-                        type="number"
-                        id="positieX"
-                        {...register("x", {valueAsNumber: true})}
-                    />
-                </div>
-                <div className="grid w-full max-w-sm items-center gap-2">
-                    <Label htmlFor="positieY">Positie Y</Label>
-                    <Input
-                        type="number"
-                        id="positieY"
-                        {...register("y", {valueAsNumber: true})}
-                    />
-                </div>
-            </div>
-
-            {/* Omschrijving */}
-            <div className="grid w-full items-center gap-2">
-                <Label htmlFor="omschrijving">Omschrijving</Label>
-                <Input id="omschrijving" {...register("description")} />
-            </div>
-
-            {/* Submitknop */}
-            <div className="flex gap-2 pt-2">
-                <Button type="submit" className="flex-1" disabled={isLoading}>
-                    {isLoading ? "Bezig..." : "Opslaan"}
-                </Button>
-            </div>
-        </form>
+            <RoomFormFields
+                form={form}
+                floors={floors}
+                isLoading={isLoading}
+                onSubmit={onSubmit}
+            />
+        </div>
     )
 }

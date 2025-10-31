@@ -32,32 +32,3 @@ export const isTimeInSlot = (
     }
     return normalizedCheckMinutes >= slotStartMinutes || normalizedCheckMinutes < slotEndMinutes;
 };
-
-const decomposeSlotToIntervals = (slotStartMinutes: number, slotEndMinutes: number): Array<[number, number]> => {
-    if (slotStartMinutes === slotEndMinutes) return [[0, 1440]];
-    if (slotStartMinutes < slotEndMinutes) return [[slotStartMinutes, slotEndMinutes]];
-    return [[slotStartMinutes, 1440], [0, slotEndMinutes]];
-};
-
-export const slotsOverlap = (
-    slotAStart: string,
-    slotAEnd: string,
-    slotBStart: string,
-    slotBEnd: string
-): boolean => {
-    const slotAStartMinutes = parseTimeToMinutes(slotAStart);
-    const slotAEndMinutes = parseTimeToMinutes(slotAEnd);
-    const slotBStartMinutes = parseTimeToMinutes(slotBStart);
-    const slotBEndMinutes = parseTimeToMinutes(slotBEnd);
-
-    const slotAIntervals = decomposeSlotToIntervals(slotAStartMinutes, slotAEndMinutes);
-    const slotBIntervals = decomposeSlotToIntervals(slotBStartMinutes, slotBEndMinutes);
-
-    for (const [aStart, aEnd] of slotAIntervals) {
-        for (const [bStart, bEnd] of slotBIntervals) {
-            if (Math.max(aStart, bStart) < Math.min(aEnd, bEnd)) return true;
-        }
-    }
-
-    return false;
-};
