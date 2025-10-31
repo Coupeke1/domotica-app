@@ -3,6 +3,7 @@ import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
 import {Building, Plus} from 'lucide-react';
 import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/rooms/useRoom.ts";
+import {useFloors} from "@/hooks/floors/useFloor.ts";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.ts";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
 import {RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
@@ -11,6 +12,7 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@
 
 export const RoomsManagement = () => {
     const {data: rooms, isLoading, error} = useRooms();
+    const {data: floors = []} = useFloors();
     const createRoom = useCreateRoom();
     const updateRoom = useUpdateRoom();
     const deleteRoom = useDeleteRoom();
@@ -135,17 +137,22 @@ export const RoomsManagement = () => {
 
             {/* Create Dialog */}
             <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
-                <DialogContent>
+                <DialogContent className="max-w-3xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Nieuwe ruimte maken</DialogTitle>
                     </DialogHeader>
-                    <RoomFormDialog onSubmit={handleCreate} isLoading={createRoom.isPending}/>
+                    <RoomFormDialog
+                        onSubmit={handleCreate}
+                        isLoading={createRoom.isPending}
+                        existingRooms={rooms}
+                        floors={floors}
+                    />
                 </DialogContent>
             </Dialog>
 
             {/* Edit Dialog */}
             <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
-                <DialogContent>
+                <DialogContent className="max-w-3xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Ruimte bewerken</DialogTitle>
                     </DialogHeader>
@@ -164,6 +171,8 @@ export const RoomsManagement = () => {
                         }
                         onSubmit={handleUpdate}
                         isLoading={updateRoom.isPending}
+                        existingRooms={rooms}
+                        floors={floors}
                     />
                 </DialogContent>
             </Dialog>
