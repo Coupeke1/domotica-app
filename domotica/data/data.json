@@ -159,6 +159,17 @@
       "description": "Wasruimte met wasmachine en droger",
       "type": "other",
       "id": 10
+    },
+    {
+      "name": "testing",
+      "width": 34.53125,
+      "height": 20.555555555555554,
+      "floor": 1,
+      "x": 24.635416666666668,
+      "y": 64.53703703703704,
+      "description": "",
+      "type": "other",
+      "id": 11
     }
   ],
   "controls": [

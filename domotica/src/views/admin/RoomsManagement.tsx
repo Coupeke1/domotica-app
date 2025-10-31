@@ -6,9 +6,11 @@ import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/roo
 import {useFloors} from "@/hooks/floors/useFloor.ts";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.ts";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
-import {CANVAS_HEIGHT, CANVAS_WIDTH, RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 import {RoomCard} from "@/components/rooms/RoomCard.tsx";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog.tsx";
+import type {RoomFormValues} from "@/components/rooms/roomTypes.ts";
+import {CANVAS_HEIGHT, CANVAS_WIDTH} from "@/components/rooms/constants.ts";
+import {RoomFormDialog} from "@/components/rooms/RoomFormDialog.tsx";
 
 export const RoomsManagement = () => {
     const {data: rooms, isLoading, error} = useRooms();
