@@ -1,6 +1,7 @@
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
-import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog';
+import {ControlFormDialog} from '@/components/controls/ControlFormDialog';
 import {getDefaultValuesForType} from '@/components/controls/controlUtils';
+import type {ControlFormValues} from "@/types";
 
 interface ControlDialogsProps {
     isCreateOpen: boolean;

@@ -9,10 +9,10 @@ import {DoorOpen, Lightbulb, Music, Settings, Thermometer, Trash2} from 'lucide-
 import {useControls, useDeleteControl, useUpdateControl} from '@/hooks/controls/useControls.ts';
 import {useRooms} from '@/hooks/rooms/useRoom.ts';
 import {useControlFormStore} from '@/hooks/controls/useControlForm.ts';
-import {ControlFormDialog, type ControlFormValues} from '@/components/controls/ControlFormDialog.tsx';
+import {ControlFormDialog} from '@/components/controls/ControlFormDialog.tsx';
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 import {confirmDelete} from '@/components/ConfirmDelete';
-import type {Control} from '@/types';
+import type {Control, ControlFormValues} from '@/types';
 import {mapFormValuesToControlValue} from '@/components/controls/controlUtils.tsx';
 
 const deviceConfig = {
