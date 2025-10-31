@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# < DOMOTICA >
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Uitdagingen & Prestaties
 
-Currently, two official plugins are available:
+Beschrijf:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Hoe je een correct een hook schrijft zonder dit teveel te overengineeren
+- State management en dan vooral bij forms
+- Drag and drop implementeren
+- visualisatie van de kamers in een verdieping
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✅ Afgewerkte Functionaliteiten
 
-## Expanding the ESLint configuration
+Lijst van alle functies die met succes zijn geïmplementeerd en getest.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [x] [US1] Verdiepingen beheren (CRUD) om een gebouw met meerdere verdiepingen te structureren.
+- [x] [US2] Kamers beheren (CRUD) om een grondplan (bovenaanzicht) per verdieping aan te maken.
+- [x] [US3] Domotica controls beheren (CRUD) zodat deze beschikbaar zijn voor gebruikers.
+- [x] [US4] Globale scenes beheren (CRUD) zodat deze toegankelijk zijn voor alle gebruikers
+- [x] [US5] Tijdsloten koppelen aan scènes (CRUD) zodat deze periodiek actief worden
+- [x] [US6] Domotica controls zoeken, filteren, bekijken en aanpassen
+- [x] [US7] Scenes (CRUD) beheren om eenvoudig eigen voorkeuren in te stellen
+- [x] [US8] Scenes activeren en deactiveren om onmiddellijk een bepaalde situatie of sfeer te bekomen
+- [x] [US9] De interface in dark/light/system modus zetten (system volgt het dark/light schema van het systeem van de
+  gebruiker)
+- [x] [US10] Een logging view met data die de wijzigingen aan controlsdata. bevat in verschillende views oa. een grafiek
+  view en wat interessante data. (meest geschakelde lampen, temperatuurverloop over de tijd)
+- [x] [US11] Je kan een kamer aanmaken via drag and drop
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ❌ Onvoltooide / Geplande Functionaliteiten
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Zaken die gepland zijn, in ontwikkeling zijn of nog niet zijn geïmplementeerd.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- [x] [US12] Ondersteuning van voice commando’s om de waarde van controls aan te passen of om scenes te activeren
+- [x] [US15] Integratie met een LLM om de applicatie via chat te bevragen en bedienen
