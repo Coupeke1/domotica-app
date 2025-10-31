@@ -20,7 +20,7 @@ export function RoomFormDialog({
         defaultValues: initialData || {
             name: "",
             width: 800,
-            heigth: 600,
+            height: 600,
             floor: defaultFloor?.id || 1,
             x: 100,
             y: 100,
@@ -37,7 +37,7 @@ export function RoomFormDialog({
             reset({
                 name: initialData.name,
                 width: Math.round((initialData.width / 100) * CANVAS_WIDTH),
-                heigth: Math.round((initialData.heigth / 100) * CANVAS_HEIGHT),
+                height: Math.round((initialData.height / 100) * CANVAS_HEIGHT),
                 floor: initialData.floor,
                 x: Math.round((initialData.x / 100) * CANVAS_WIDTH),
                 y: Math.round((initialData.y / 100) * CANVAS_HEIGHT),
@@ -48,7 +48,7 @@ export function RoomFormDialog({
             reset({
                 name: "",
                 width: 800,
-                heigth: 600,
+                height: 600,
                 floor: defaultFloor?.id || 1,
                 x: 100,
                 y: 100,
@@ -64,7 +64,7 @@ export function RoomFormDialog({
     const xPercent = toPercent(watchedValues.x, CANVAS_WIDTH)
     const yPercent = toPercent(watchedValues.y, CANVAS_HEIGHT)
     const widthPercent = toPercent(watchedValues.width, CANVAS_WIDTH)
-    const heightPercent = toPercent(watchedValues.heigth, CANVAS_HEIGHT)
+    const heightPercent = toPercent(watchedValues.height, CANVAS_HEIGHT)
 
     const roomsOnCurrentFloor = existingRooms
         .filter(room => room.floor === watchedValues.floor && room.id !== (initialData as any)?.id)

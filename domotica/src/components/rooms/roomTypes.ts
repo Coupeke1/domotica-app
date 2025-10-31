@@ -4,7 +4,7 @@ import type { Floor, Room } from "@/types/building.ts"
 export interface RoomFormValues {
     name: string
     width: number
-    heigth: number
+    height: number
     floor: number
     x: number
     y: number

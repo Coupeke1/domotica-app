@@ -132,13 +132,13 @@ export function RoomFormFields({form, floors, isLoading, onSubmit}: RoomFormFiel
                                 max={CANVAS_HEIGHT}
                                 placeholder="600"
                                 className="h-11"
-                                {...register("heigth", {
+                                {...register("height", {
                                     valueAsNumber: true,
                                     min: 50,
                                     max: CANVAS_HEIGHT
                                 })}
                             />
-                            {errors.heigth && (
+                            {errors.height && (
                                 <p className="text-red-500 text-xs">Tussen 50 en {CANVAS_HEIGHT}</p>
                             )}
                         </div>

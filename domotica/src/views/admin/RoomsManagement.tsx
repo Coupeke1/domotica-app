@@ -32,7 +32,7 @@ export const RoomsManagement = () => {
             {
                 name: data.name,
                 width: (data.width / CANVAS_WIDTH) * 100,
-                height: (data.heigth / CANVAS_HEIGHT) * 100,
+                height: (data.height / CANVAS_HEIGHT) * 100,
                 floor: data.floor,
                 x: (data.x / CANVAS_WIDTH) * 100,
                 y: (data.y / CANVAS_HEIGHT) * 100,
@@ -50,7 +50,7 @@ export const RoomsManagement = () => {
                 id: editingRoom.id,
                 name: data.name,
                 width: (data.width / CANVAS_WIDTH) * 100,
-                height: (data.heigth / CANVAS_HEIGHT) * 100,
+                height: (data.height / CANVAS_HEIGHT) * 100,
                 x: (data.x / CANVAS_WIDTH) * 100,
                 y: (data.y / CANVAS_HEIGHT) * 100,
                 description: data.description,
@@ -163,7 +163,7 @@ export const RoomsManagement = () => {
                             editingRoom ? {
                                 name: editingRoom.name,
                                 width: editingRoom.width,
-                                heigth: editingRoom.height,
+                                height: editingRoom.height,
                                 floor: editingRoom.floor,
                                 x: editingRoom.x,
                                 y: editingRoom.y,

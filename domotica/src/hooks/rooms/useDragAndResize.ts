@@ -36,7 +36,7 @@ export function useDragAndResize(
             roomX: watchedValues.x,
             roomY: watchedValues.y,
             roomWidth: watchedValues.width,
-            roomHeight: watchedValues.heigth
+            roomHeight: watchedValues.height
         })
     }
 
@@ -49,7 +49,7 @@ export function useDragAndResize(
 
         if (interactionMode === 'drag') {
             const newX = Math.max(0, Math.min(CANVAS_WIDTH - watchedValues.width, dragStart.roomX + deltaX))
-            const newY = Math.max(0, Math.min(CANVAS_HEIGHT - watchedValues.heigth, dragStart.roomY + deltaY))
+            const newY = Math.max(0, Math.min(CANVAS_HEIGHT - watchedValues.height, dragStart.roomY + deltaY))
             setValue('x', Math.round(newX))
             setValue('y', Math.round(newY))
         } else if (interactionMode.startsWith('resize-')) {
@@ -81,7 +81,7 @@ export function useDragAndResize(
             setValue('x', Math.round(newX))
             setValue('y', Math.round(newY))
             setValue('width', Math.round(newWidth))
-            setValue('heigth', Math.round(newHeight))
+            setValue('height', Math.round(newHeight))
         }
     }
 

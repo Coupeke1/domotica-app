@@ -106,7 +106,7 @@ export function RoomPreview({
                         </span>
                         <span className="flex items-center gap-1">
                             <Maximize2 className="w-3 h-3"/>
-                            {watchedValues.width} × {watchedValues.heigth}
+                            {watchedValues.width} × {watchedValues.height}
                         </span>
                     </div>
                     <span className="text-blue-600 dark:text-blue-400 font-semibold">
