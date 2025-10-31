@@ -8,7 +8,7 @@ export interface SceneControlForm {
 export interface SceneFormValues {
     name: string;
     description?: string | null;
-    image?: string | null;
+    image?: string;
     isGlobal?: boolean;
     controls: SceneControlForm[];
     startHour?: string | null;

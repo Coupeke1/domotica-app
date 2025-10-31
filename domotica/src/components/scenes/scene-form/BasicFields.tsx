@@ -7,9 +7,10 @@ interface BasicFieldsProps {
     register: any;
     errors: any;
     control: any;
+    watch: any;
 }
 
-export function BasicFields({register, errors, control}: BasicFieldsProps) {
+export function BasicFields({register, errors, control,watch}: BasicFieldsProps) {
     return (
         <>
             <div className="grid w-full max-w-lg gap-1">
@@ -24,8 +25,23 @@ export function BasicFields({register, errors, control}: BasicFieldsProps) {
             </div>
 
             <div className="grid w-full max-w-lg gap-1">
-                <Label htmlFor="image" className="text-sm font-medium">Afbeelding (URL)</Label>
-                <Input id="image" {...register("image")} placeholder="https://..."/>
+                <Label htmlFor="image" className="text-sm font-medium">
+                    Afbeelding (URL)
+                </Label>
+                <Input id="image" {...register("image")} placeholder="https://..." />
+
+                {watch("image") && watch("image").trim() !== "" && (
+                    <div className="mt-2">
+                        <img
+                            src={watch("image")}
+                            alt="Voorbeeld van scène-afbeelding"
+                            className="w-32 h-32 object-cover rounded-md border"
+                            onError={(e) => {
+                                e.currentTarget.src = "../../../../../sketches/Login_wireframe.png";
+                            }}
+                        />
+                    </div>
+                )}
             </div>
 
             <div className="flex items-center gap-2 pt-1">

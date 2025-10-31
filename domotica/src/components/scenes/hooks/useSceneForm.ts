@@ -7,7 +7,7 @@ export function useSceneForm(initialData?: Partial<UserScene> | Partial<GlobalSc
     const defaultValues: SceneFormValues = {
         name: "",
         description: null,
-        image: null,
+        image: "",
         isGlobal: false,
         controls: [],
         startHour: null,
@@ -32,12 +32,12 @@ export function useSceneForm(initialData?: Partial<UserScene> | Partial<GlobalSc
             })) as SceneControlForm[];
             return {
                 name: d.name ?? "",
-                description: d.description ?? null,
-                image: d.image ?? null,
+                description: d.description ?? "",
+                image: d.image ?? "",
                 isGlobal: (d as any).isGlobal ?? false,
                 controls: mappedControls,
-                startHour: (d as any).startHour ?? null,
-                endHour: (d as any).endHour ?? null,
+                startHour: (d as any).startHour ?? "",
+                endHour: (d as any).endHour ?? "",
             } as SceneFormValues;
         };
 
