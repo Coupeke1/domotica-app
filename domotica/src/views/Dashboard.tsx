@@ -1,5 +1,3 @@
-"use client";
-
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {useAuth} from "@/contexts/AuthContext";
 import {
@@ -112,66 +110,78 @@ export const Dashboard = () => {
                     {isAdmin && <TabsTrigger value="admin">Beheer</TabsTrigger>}
                 </TabsList>
 
-                <AnimatePresence mode="wait">
+                <TabsContent value="overview">
+                    <div className="space-y-2">
+                        <h3 className="text-lg font-semibold">Overzicht</h3>
+                        <p className="text-muted-foreground mb-2">Statistieken voor uw gebouw</p>
 
-                    <TabsContent value="overview" asChild>
-                        <motion.div key="overview" initial="hidden" animate="visible" exit="hidden"
-                                    variants={containerVariants} transition={smoothTransition} className="space-y-2">
-                            <div>
-                                <h3 className="text-lg font-semibold">Overzicht</h3>
-                                <p className="text-muted-foreground mb-2">Statistieken voor uw gebouw</p>
-                            </div>
-
-                            <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4" variants={containerVariants}>
+                        <motion.div
+                            className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+                            variants={containerVariants}
+                            initial="hidden"
+                            animate="visible"
+                            transition={smoothTransition}
+                        >
+                            <AnimatePresence>
                                 {isLoadingStats
                                     ? Array.from({length: 4}).map((_, i) => (
-                                        <motion.div key={i} variants={itemVariants}>
+                                        <motion.div key={`skeleton-${i}`} variants={itemVariants}>
                                             <StatSkeleton/>
                                         </motion.div>
                                     ))
-                                    : overviewItems.map((item, i) => (
-                                        <motion.div key={i} variants={itemVariants}>
+                                    : overviewItems.map((item) => (
+                                        <motion.div key={item.label} variants={itemVariants}>
                                             <StatCard {...item} />
                                         </motion.div>
                                     ))}
-                            </motion.div>
+                            </AnimatePresence>
                         </motion.div>
-                    </TabsContent>
+                    </div>
+                </TabsContent>
 
+                {/* ADMIN TAB */}
+                {isAdmin && (
+                    <TabsContent value="admin">
+                        <div className="space-y-2">
+                            <h3 className="text-lg font-semibold">Beheer Overzicht</h3>
+                            <p className="text-muted-foreground mb-2">Statistieken voor systeembeheer</p>
 
-                    {isAdmin && (
-                        <TabsContent value="admin" asChild>
-                            <motion.div key="admin" initial="hidden" animate="visible" exit="hidden"
-                                        variants={containerVariants} transition={smoothTransition}
-                                        className="space-y-2">
-                                <h3 className="text-lg font-semibold">Beheer Overzicht</h3>
-                                <p className="text-muted-foreground mb-2">Statistieken voor systeembeheer</p>
-
-                                <motion.div className="grid grid-cols-2 lg:grid-cols-4 gap-4"
-                                            variants={containerVariants}>
+                            <motion.div
+                                className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+                                variants={containerVariants}
+                                initial="hidden"
+                                animate="visible"
+                                transition={smoothTransition}
+                            >
+                                <AnimatePresence>
                                     {isLoadingAdminStats
                                         ? Array.from({length: 4}).map((_, i) => (
-                                            <motion.div key={i} variants={itemVariants}>
+                                            <motion.div key={`admin-skeleton-${i}`} variants={itemVariants}>
                                                 <StatSkeleton/>
                                             </motion.div>
                                         ))
-                                        : adminItems.map((item, i) => (
-                                            <motion.div key={i} variants={itemVariants}>
+                                        : adminItems.map((item) => (
+                                            <motion.div key={item.label} variants={itemVariants}>
                                                 <StatCard {...item} />
                                             </motion.div>
                                         ))}
-                                </motion.div>
+                                </AnimatePresence>
                             </motion.div>
-                        </TabsContent>
-                    )}
-                </AnimatePresence>
+                        </div>
+                    </TabsContent>
+                )}
             </Tabs>
 
-            <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-6" initial={{opacity: 0}}
-                        animate={{opacity: 1}} transition={{delay: 0.2, ...smoothTransition}}>
+            <motion.div
+                layout
+                className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+                initial={{opacity: 0}}
+                animate={{opacity: 1}}
+                transition={{delay: 0.2, ...smoothTransition}}
+            >
                 <ActiveScenesCard scenes={activeScenes} isLoading={isLoadingScenes}/>
                 <RecentActivityCard activities={recentActivity} isLoading={isLoadingActivity}/>
             </motion.div>
         </div>
     );
-};
+}

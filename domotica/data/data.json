@@ -218,14 +218,14 @@
       "upcCode": "1234567890129",
       "defaultValue": {
         "on_off": false,
-        "brightness": 100
+        "brightness": 0
       },
       "value": {
         "on_off": true,
-        "brightness": 60
+        "brightness": 21
       },
       "room": 1,
-      "x": 35,
+      "x": 40,
       "y": 30,
       "description": "Philips Hue plafondlamp",
       "id": 4
@@ -239,8 +239,8 @@
         "brightness": 100
       },
       "value": {
-        "on_off": false,
-        "brightness": 0
+        "on_off": true,
+        "brightness": 17
       },
       "room": 1,
       "x": 20,
@@ -1098,6 +1098,66 @@
       "controlId": 14,
       "oldValue": {},
       "newValue": {}
+    },
+    {
+      "timestamp": "2025-10-31T13:17:59.982Z",
+      "action": "Control 'Woonkamer plafondlamp' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 4,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "id": 21
+    },
+    {
+      "timestamp": "2025-10-31T13:18:05.565Z",
+      "action": "Control 'Woonkamer staande lamp' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 5,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 17
+      },
+      "id": 22
+    },
+    {
+      "timestamp": "2025-10-31T13:18:07.298Z",
+      "action": "Control 'Woonkamer plafondlamp' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 4,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 0
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 21
+      },
+      "id": 23
+    },
+    {
+      "timestamp": "2025-10-31T13:18:07.783Z",
+      "action": "Control 'Woonkamer staande lamp' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 5,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 17
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 17
+      },
+      "id": 24
     }
   ],
   "settings": [

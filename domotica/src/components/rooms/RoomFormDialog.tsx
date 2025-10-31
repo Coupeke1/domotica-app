@@ -1,5 +1,3 @@
-"use client"
-
 import React from "react"
 import {Controller, type SubmitHandler, useForm} from "react-hook-form"
 import {Button} from "@/components/ui/button"
@@ -57,7 +55,7 @@ export function RoomFormDialog({
     return (
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
             <div className="grid grid-cols-2 gap-2">
-                {/* Naam */}
+
                 <div className="grid w-full max-w-sm items-center gap-2">
                     <Label htmlFor="naam">Naam *</Label>
                     <Input
@@ -69,7 +67,6 @@ export function RoomFormDialog({
                     )}
                 </div>
 
-                {/* Type */}
                 <Controller
                     name="type"
                     control={control}
@@ -78,7 +75,6 @@ export function RoomFormDialog({
                     )}
                 />
 
-                {/* Breedte & Hoogte */}
                 <div className="grid w-full max-w-sm items-center gap-2">
                     <Label htmlFor="breedte">Breedte</Label>
                     <Input
@@ -98,7 +94,7 @@ export function RoomFormDialog({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-                {/* Positie X & Y */}
+
                 <div className="grid w-full max-w-sm items-center gap-2">
                     <Label htmlFor="positieX">Positie X</Label>
                     <Input
@@ -117,13 +113,11 @@ export function RoomFormDialog({
                 </div>
             </div>
 
-            {/* Omschrijving */}
             <div className="grid w-full items-center gap-2">
                 <Label htmlFor="omschrijving">Omschrijving</Label>
                 <Input id="omschrijving" {...register("description")} />
             </div>
 
-            {/* Submitknop */}
             <div className="flex gap-2 pt-2">
                 <Button type="submit" className="flex-1" disabled={isLoading}>
                     {isLoading ? "Bezig..." : "Opslaan"}

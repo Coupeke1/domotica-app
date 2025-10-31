@@ -4,13 +4,13 @@ import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import React from "react";
-import {getDefaultValuesForType} from "@/components/controls/controlUtils.tsx";
+import {getDefaultValuesForType, snapDoorToWall} from "@/components/controls/controlUtils.tsx";
 import {useControls} from "@/hooks/controls/useControls.ts";
 import {ValueInputs} from "./ValueInputs";
 import {DoorlockSnapSection, type SnapResult} from "./DoorlockSnapSection";
 import {PositionInputs} from "./PositionInputs";
 import type {ControlFormValues} from "@/types";
-import {clampIntPercent, mapFormValuesToControlValue, snapDoorToWall} from "@/helpers/controlChartUtils.ts";
+import {clampIntPercent, mapFormValuesToControlValue} from "@/helpers/controlChartUtils.ts";
 
 interface ControlFormDialogProps {
     initialData?: ControlFormValues;
