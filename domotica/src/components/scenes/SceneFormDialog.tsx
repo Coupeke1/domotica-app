@@ -51,7 +51,7 @@ export function SceneFormDialog({initialData, onSubmit, isLoading}: SceneFormDia
 
     return (
         <form onSubmit={handleSubmit(submit)} className="space-y-5">
-            <BasicFields register={register} errors={errors} control={control}/>
+            <BasicFields register={register} errors={errors} control={control} watch={watch}/>
 
             <div className="pt-3">
                 <div className="flex items-center justify-between mb-2">

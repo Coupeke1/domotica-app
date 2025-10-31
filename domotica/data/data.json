@@ -882,6 +882,26 @@
       "isGlobal": false,
       "startHour": "",
       "endHour": ""
+    },
+    {
+      "name": "testing",
+      "description": null,
+      "image": "https://i.ibb.co/bRYwsKBk/visualisation-cypher-1.png",
+      "isGlobal": false,
+      "controls": [
+        {
+          "controlId": 1,
+          "value": {
+            "volume": 0,
+            "playlist": "classic"
+          }
+        }
+      ],
+      "startHour": "",
+      "endHour": null,
+      "userId": 1,
+      "owner": "Mathias Meeus",
+      "id": 4
     }
   ],
   "logs": [
