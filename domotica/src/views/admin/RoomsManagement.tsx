@@ -6,7 +6,7 @@ import {useCreateRoom, useDeleteRoom, useRooms, useUpdateRoom} from "@/hooks/roo
 import {useFloors} from "@/hooks/floors/useFloor.ts";
 import {useRoomFormStore} from "@/hooks/rooms/useRoomForm.ts";
 import {confirmDelete} from "@/components/ConfirmDelete.tsx";
-import {RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
+import {CANVAS_HEIGHT, CANVAS_WIDTH, RoomFormDialog, type RoomFormValues} from "@/components/rooms/RoomFormDialog.tsx";
 import {RoomCard} from "@/components/rooms/RoomCard.tsx";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from "@/components/ui/dialog.tsx";
 
@@ -29,11 +29,11 @@ export const RoomsManagement = () => {
         createRoom.mutate(
             {
                 name: data.name,
-                width: data.width,
-                height: data.heigth,
+                width: (data.width / CANVAS_WIDTH) * 100,
+                height: (data.heigth / CANVAS_HEIGHT) * 100,
                 floor: data.floor,
-                x: data.x,
-                y: data.y,
+                x: (data.x / CANVAS_WIDTH) * 100,
+                y: (data.y / CANVAS_HEIGHT) * 100,
                 description: data.description,
                 type: data.type,
             },
@@ -47,10 +47,10 @@ export const RoomsManagement = () => {
             {
                 id: editingRoom.id,
                 name: data.name,
-                width: data.width,
-                height: data.heigth,
-                x: data.x,
-                y: data.y,
+                width: (data.width / CANVAS_WIDTH) * 100,
+                height: (data.heigth / CANVAS_HEIGHT) * 100,
+                x: (data.x / CANVAS_WIDTH) * 100,
+                y: (data.y / CANVAS_HEIGHT) * 100,
                 description: data.description,
                 type: data.type
             },
@@ -137,7 +137,7 @@ export const RoomsManagement = () => {
 
             {/* Create Dialog */}
             <Dialog open={isCreateOpen} onOpenChange={open => open || closeCreate()}>
-                <DialogContent className="max-w-3xl max-h-[90vh]">
+                <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Nieuwe ruimte maken</DialogTitle>
                     </DialogHeader>
@@ -152,7 +152,7 @@ export const RoomsManagement = () => {
 
             {/* Edit Dialog */}
             <Dialog open={isEditOpen} onOpenChange={open => open || closeEdit()}>
-                <DialogContent className="max-w-3xl max-h-[90vh]">
+                <DialogContent className="max-w-[95vw] lg:max-w-6xl max-h-[90vh]">
                     <DialogHeader>
                         <DialogTitle>Ruimte bewerken</DialogTitle>
                     </DialogHeader>
@@ -176,6 +176,7 @@ export const RoomsManagement = () => {
                     />
                 </DialogContent>
             </Dialog>
+
         </div>
     );
-};
+}
