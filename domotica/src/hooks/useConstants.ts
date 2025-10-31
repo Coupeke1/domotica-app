@@ -8,7 +8,6 @@ export const QUERY_KEYS = {
     USER_SCENES_ALL: ['user-scenes'],
     USER_SCENES: (userId: number) => ['user-scenes', userId],
     GLOBAL_SCENES: ['global-scenes'],
-    SCENE: (isGlobal: boolean, id: number) => ['scene', isGlobal ? 'global' : 'user', id],
     DASHBOARD_STATS: ['dashboard-stats'],
     ADMIN_STATS: ['admin-stats'],
     RECENT_ACTIVITY: ['recent-activity'],

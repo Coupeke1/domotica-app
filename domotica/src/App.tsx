@@ -13,7 +13,6 @@ import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
 import {LoggingViewPage} from '@/views/admin/LoggingView';
-import {Settings} from '@/views/admin/Settings';
 import {Controls} from "@/views/Controls.tsx";
 
 const queryClient = new QueryClient({
@@ -71,10 +70,8 @@ const Layout = ({children}: { children: React.ReactNode }) => {
                     onMobileMenuClose={handleMobileMenuClose}
                 />
 
-                <main className="flex-1 min-h-[calc(100vh-73px)] bg-gray-50 dark:bg-slate-900 lg:ml-0">
-                    <div className="h-full overflow-auto">
-                        {children}
-                    </div>
+                <main className="flex-1 min-h-[calc(100vh)] bg-gray-50 dark:bg-slate-900 lg:ml-64 ">
+                    {children}
                 </main>
             </div>
         </div>
@@ -131,13 +128,6 @@ const AppRoutes = () => {
                 <AdminRoute>
                     <Layout>
                         <UsersManagement/>
-                    </Layout>
-                </AdminRoute>
-            }/>
-            <Route path="/admin/instellingen" element={
-                <AdminRoute>
-                    <Layout>
-                        <Settings/>
                     </Layout>
                 </AdminRoute>
             }/>
