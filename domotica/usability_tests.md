@@ -55,13 +55,30 @@ Navigatie en bediening zijn duidelijk, met ruimte voor een kleine verbetering in
 
 ---
 
+## Taak 4 – Nieuw apparaat toevoegen op de plattegrond
+
+**Opdracht:** Voeg een nieuw apparaat toe op de plattegrond: maak een nieuwe lamp genaamd *IKEA lamp* in de woonkamer.
+
+**Observatie:**
+De tester vond gemakkelijk de plattegrond en herkende meteen de structuur van de kamers. Het toevoegen van het nieuwe apparaat verliep uiteindelijk goed, maar het was minder intuïtief dat hiervoor eerst de *toevoegmodus* moest worden ingeschakeld of dat er dubbelgeklikt moest worden op de kamer. Zodra de juiste modus actief was, kon het apparaat vlot geplaatst en benoemd worden.
+
+**Feedback:**
+
+> “Het was makkelijk om de plattegrond te vinden, maar ik moest even zoeken hoe ik iets kon toevoegen. Misschien is het handig om de eerste keer een korte uitleg of tutorial te tonen die laat zien hoe je apparaten kunt toevoegen.”
+
+**Conclusie:**
+De functionaliteit werkt goed, maar de interactie voor het toevoegen van apparaten kan intuïtiever gemaakt worden, bijvoorbeeld met een korte introductie of visuele hint bij eerste gebruik.
+
+---
+
 ## Algemene bevindingen
 
 * Navigatie en iconen zijn duidelijk en intuïtief.
 * Actiemeldingen zijn begrijpelijk maar kunnen contextspecifieker.
-* Gebruikers vinden hun weg zonder extra uitleg.
+* De plattegrondfunctionaliteit werkt goed, maar vereist een korte onboarding of visuele uitleg.
+* Gebruikers vinden hun weg zonder extra uitleg, maar sommige interacties mogen duidelijker zijn.
 
 ---
 
 **Eindconclusie:**
-De drie uitgevoerde taken tonen aan dat de kernfunctionaliteit van het platform (oriëntatie, scènes beheren en apparaten bedienen) vlot uitvoerbaar en begrijpelijk is voor eindgebruikers. Kleine verbeteringen in feedbackmeldingen kunnen de gebruikservaring verder versterken.
+De vier uitgevoerde taken tonen aan dat de kernfunctionaliteit van het platform (oriëntatie, scènes beheren, apparaten bedienen en toevoegen) vlot uitvoerbaar en begrijpelijk is voor eindgebruikers. Kleine verbeteringen in feedbackmeldingen en introductiehulpmiddelen kunnen de gebruikservaring verder versterken.
