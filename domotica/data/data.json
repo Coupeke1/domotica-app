@@ -23,13 +23,13 @@
   ],
   "floors": [
     {
-      "id": 1,
       "name": "Begane grond",
       "width": 1200,
       "height": 800,
       "x": 0,
       "y": 0,
-      "description": "Woonkamer, keuken, toilet en hal"
+      "description": "Woonkamer, keuken, toilet en hal",
+      "id": 1
     },
     {
       "id": 2,
@@ -48,19 +48,27 @@
       "x": 0,
       "y": 0,
       "description": "Berging en wasruimte"
+    },
+    {
+      "name": "zolder",
+      "width": 800,
+      "height": 600,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "id": 4
     }
   ],
   "rooms": [
     {
-      "id": 1,
       "name": "Woonkamer",
-      "floor": 1,
-      "width": 50,
-      "height": 40,
-      "x": 10,
-      "y": 10,
+      "width": 14.270833333333332,
+      "height": 16.48148148148148,
+      "x": 82.03125,
+      "y": 64.25925925925927,
       "description": "Grote woonkamer met zithoek en tv-meubel",
-      "type": "living"
+      "type": "living",
+      "id": 1
     },
     {
       "id": 2,
@@ -170,6 +178,17 @@
       "description": "",
       "type": "other",
       "id": 11
+    },
+    {
+      "name": "Opslag ",
+      "width": 23.489583333333332,
+      "height": 20.27777777777778,
+      "floor": 1,
+      "x": 58.90625000000001,
+      "y": 64.07407407407408,
+      "description": "",
+      "type": "other",
+      "id": 12
     }
   ],
   "controls": [
@@ -182,7 +201,7 @@
         "playlist": "classic"
       },
       "value": {
-        "volume": 12,
+        "volume": 0,
         "playlist": "jazz"
       },
       "room": 1,
@@ -201,7 +220,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 69
+        "brightness": 47
       },
       "room": 2,
       "x": 80,
@@ -233,7 +252,7 @@
       },
       "value": {
         "on_off": true,
-        "brightness": 21
+        "brightness": 60
       },
       "room": 1,
       "x": 40,
@@ -283,7 +302,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 10
+        "temperature": 20
       },
       "room": 2,
       "x": 90,
@@ -292,7 +311,6 @@
       "id": 7
     },
     {
-      "id": 8,
       "name": "Slaapkamer verlichting",
       "type": "light",
       "upcCode": "1234567890133",
@@ -307,10 +325,10 @@
       "room": 5,
       "x": 32,
       "y": 30,
-      "description": "Bedlampjes dimbaar"
+      "description": "Bedlampjes dimbaar",
+      "id": 8
     },
     {
-      "id": 9,
       "name": "Slaapkamer verwarming",
       "type": "heating",
       "upcCode": "1234567890134",
@@ -318,12 +336,13 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 18
+        "temperature": 20
       },
       "room": 5,
       "x": 45,
       "y": 15,
-      "description": "Thermostaat hoofdslaapkamer"
+      "description": "Thermostaat hoofdslaapkamer",
+      "id": 9
     },
     {
       "name": "Kinderkamer verlichting",
@@ -334,7 +353,7 @@
         "brightness": 100
       },
       "value": {
-        "on_off": true,
+        "on_off": false,
         "brightness": 80
       },
       "room": 6,
@@ -344,7 +363,6 @@
       "id": 10
     },
     {
-      "id": 11,
       "name": "Kinderkamer verwarming",
       "type": "heating",
       "upcCode": "1234567890136",
@@ -352,12 +370,13 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 21
+        "temperature": 20
       },
       "room": 6,
       "x": 80,
       "y": 15,
-      "description": "Radiator thermostaat"
+      "description": "Radiator thermostaat",
+      "id": 11
     },
     {
       "id": 12,
@@ -378,7 +397,6 @@
       "description": "Spiegelverlichting"
     },
     {
-      "id": 13,
       "name": "Badkamer verwarming",
       "type": "heating",
       "upcCode": "1234567890138",
@@ -386,12 +404,13 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 23
+        "temperature": 20
       },
       "room": 7,
       "x": 35,
       "y": 70,
-      "description": "Vloerverwarming thermostaat"
+      "description": "Vloerverwarming thermostaat",
+      "id": 13
     },
     {
       "id": 14,
@@ -412,7 +431,6 @@
       "description": "Bureau LED lamp"
     },
     {
-      "id": 15,
       "name": "Werkkamer verwarming",
       "type": "heating",
       "upcCode": "1234567890140",
@@ -420,12 +438,13 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 21
+        "temperature": 20
       },
       "room": 8,
       "x": 82,
       "y": 58,
-      "description": "Thermostaat thuiskantoor"
+      "description": "Thermostaat thuiskantoor",
+      "id": 15
     },
     {
       "id": 16,
@@ -478,6 +497,78 @@
       "x": 70,
       "y": 35,
       "description": "Bluetooth speaker"
+    },
+    {
+      "name": "test apparaat",
+      "type": "light",
+      "upcCode": "1234567890123",
+      "defaultValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "room": 2,
+      "x": 23,
+      "y": 55,
+      "description": "",
+      "id": 19
+    },
+    {
+      "name": "nieuw lamp",
+      "type": "light",
+      "upcCode": "1234567890123",
+      "defaultValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "room": 1,
+      "x": 71,
+      "y": 74,
+      "description": "",
+      "id": 20
+    },
+    {
+      "name": "ikea verlichting woonkamer",
+      "type": "light",
+      "upcCode": "1234567890123",
+      "defaultValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "room": 1,
+      "x": 76,
+      "y": 36,
+      "description": "",
+      "id": 21
+    },
+    {
+      "name": "Hema lamp ",
+      "type": "light",
+      "upcCode": "1234567890123",
+      "defaultValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "value": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "room": 1,
+      "x": 46,
+      "y": 67,
+      "description": "",
+      "id": 22
     }
   ],
   "playlists": [
@@ -848,7 +939,7 @@
       "isGlobal": false,
       "startHour": "",
       "endHour": "",
-      "activatedBy": "Mathias Meeus"
+      "activatedBy": "Lee Coppens"
     },
     {
       "id": 3,
@@ -1171,6 +1262,772 @@
         "brightness": 17
       },
       "id": 24
+    },
+    {
+      "timestamp": "2025-11-02T13:15:49.310Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 27
+    },
+    {
+      "timestamp": "2025-11-02T13:15:50.935Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 28
+    },
+    {
+      "timestamp": "2025-11-02T13:20:19.892Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 29
+    },
+    {
+      "timestamp": "2025-11-02T13:22:24.762Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 30
+    },
+    {
+      "timestamp": "2025-11-02T13:22:27.250Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 31
+    },
+    {
+      "timestamp": "2025-11-02T13:25:57.610Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 32
+    },
+    {
+      "timestamp": "2025-11-02T13:26:00.079Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 33
+    },
+    {
+      "timestamp": "2025-11-02T13:26:01.127Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 34
+    },
+    {
+      "timestamp": "2025-11-02T13:26:02.965Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 35
+    },
+    {
+      "timestamp": "2025-11-02T13:26:03.606Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 36
+    },
+    {
+      "timestamp": "2025-11-02T13:26:04.263Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 37
+    },
+    {
+      "timestamp": "2025-11-02T13:26:04.845Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 38
+    },
+    {
+      "timestamp": "2025-11-02T13:26:06.349Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "id": 39
+    },
+    {
+      "timestamp": "2025-11-02T13:26:07.436Z",
+      "action": "Control 'Kinderkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 10,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 80
+      },
+      "id": 40
+    },
+    {
+      "timestamp": "2025-11-02T13:26:11.657Z",
+      "action": "Control 'Slaapkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 8,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 10
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 10
+      },
+      "id": 41
+    },
+    {
+      "timestamp": "2025-11-02T13:26:12.608Z",
+      "action": "Control 'Slaapkamer verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 8,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 10
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 10
+      },
+      "id": 42
+    },
+    {
+      "timestamp": "2025-11-02T13:30:37.290Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 12,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 46
+    },
+    {
+      "timestamp": "2025-11-02T13:30:42.089Z",
+      "action": "Control 'Woonkamer plafondlamp' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 4,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 21
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 61
+      },
+      "id": 47
+    },
+    {
+      "timestamp": "2025-11-02T13:30:44.036Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "id": 48
+    },
+    {
+      "timestamp": "2025-11-02T13:30:45.750Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 49
+    },
+    {
+      "timestamp": "2025-11-02T13:30:46.821Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "id": 50
+    },
+    {
+      "timestamp": "2025-11-02T13:30:47.512Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 51
+    },
+    {
+      "timestamp": "2025-11-02T13:30:48.450Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "id": 52
+    },
+    {
+      "timestamp": "2025-11-02T13:30:53.869Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Mathias Meeus",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 73,
+        "playlist": "jazz"
+      },
+      "id": 53
+    },
+    {
+      "timestamp": "2025-11-02T13:45:12.629Z",
+      "action": "Control 'Keuken verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 7,
+      "oldValue": {
+        "temperature": 10
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 54
+    },
+    {
+      "timestamp": "2025-11-02T13:45:15.542Z",
+      "action": "Control 'Keuken verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 2,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 69
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 69
+      },
+      "id": 55
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.778Z",
+      "action": "Control 'Woonkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 6,
+      "oldValue": {
+        "temperature": 22
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 56
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.787Z",
+      "action": "Control 'Kinderkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 11,
+      "oldValue": {
+        "temperature": 21
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 57
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.778Z",
+      "action": "Control 'Woonkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 6,
+      "oldValue": {
+        "temperature": 22
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 58
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.788Z",
+      "action": "Control 'Badkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 13,
+      "oldValue": {
+        "temperature": 23
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 59
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.782Z",
+      "action": "Control 'Slaapkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 9,
+      "oldValue": {
+        "temperature": 18
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 60
+    },
+    {
+      "timestamp": "2025-11-02T13:45:17.789Z",
+      "action": "Control 'Werkkamer verwarming' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 15,
+      "oldValue": {
+        "temperature": 21
+      },
+      "newValue": {
+        "temperature": 20
+      },
+      "id": 61
+    },
+    {
+      "timestamp": "2025-11-02T13:45:42.853Z",
+      "action": "Control 'test apparaat' created",
+      "user": "Lee Coppens",
+      "controlId": 19,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "id": 62
+    },
+    {
+      "timestamp": "2025-11-02T15:56:41.508Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 12,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 61,
+        "playlist": "jazz"
+      },
+      "id": 63
+    },
+    {
+      "timestamp": "2025-11-02T15:56:41.918Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 61,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 64
+    },
+    {
+      "timestamp": "2025-11-02T15:56:42.544Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "id": 65
+    },
+    {
+      "timestamp": "2025-11-02T15:57:10.608Z",
+      "action": "Control 'Woonkamer plafondlamp' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 4,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 37
+      },
+      "id": 66
+    },
+    {
+      "timestamp": "2025-11-02T15:57:27.802Z",
+      "action": "Control 'nieuw lamp' created",
+      "user": "Lee Coppens",
+      "controlId": 20,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 60
+      },
+      "id": 67
+    },
+    {
+      "timestamp": "2025-11-02T16:05:08.983Z",
+      "action": "Control 'Keuken verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 2,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 79
+      },
+      "id": 70
+    },
+    {
+      "timestamp": "2025-11-02T16:05:10.458Z",
+      "action": "Control 'Keuken verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 2,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 79
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 47
+      },
+      "id": 71
+    },
+    {
+      "timestamp": "2025-11-02T16:05:13.576Z",
+      "action": "Control 'Keuken verlichting' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 2,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 47
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 47
+      },
+      "id": 72
+    },
+    {
+      "timestamp": "2025-11-02T16:06:03.779Z",
+      "action": "Control 'ikea verlichting woonkamer' created",
+      "user": "Lee Coppens",
+      "controlId": 21,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "id": 73
+    },
+    {
+      "timestamp": "2025-11-02T16:06:11.741Z",
+      "action": "Control 'ikea verlichting woonkamer' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 21,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "newValue": {
+        "on_off": false,
+        "brightness": 50
+      },
+      "id": 74
+    },
+    {
+      "timestamp": "2025-11-02T16:06:12.941Z",
+      "action": "Control 'ikea verlichting woonkamer' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 21,
+      "oldValue": {
+        "on_off": false,
+        "brightness": 50
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 50
+      },
+      "id": 75
+    },
+    {
+      "timestamp": "2025-11-02T16:11:15.419Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 12,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 60,
+        "playlist": "jazz"
+      },
+      "id": 76
+    },
+    {
+      "timestamp": "2025-11-02T16:11:16.532Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 60,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 77
+    },
+    {
+      "timestamp": "2025-11-02T16:11:17.419Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "id": 78
+    },
+    {
+      "timestamp": "2025-11-02T16:15:39.167Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 50,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 80,
+        "playlist": "jazz"
+      },
+      "id": 79
+    },
+    {
+      "timestamp": "2025-11-02T16:15:39.749Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 80,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 80
+    },
+    {
+      "timestamp": "2025-11-02T16:16:16.254Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 10,
+        "playlist": "jazz"
+      },
+      "id": 81
+    },
+    {
+      "timestamp": "2025-11-02T16:16:20.656Z",
+      "action": "Control 'Woonkamer speakers' properties updated",
+      "user": "Lee Coppens",
+      "controlId": 1,
+      "oldValue": {
+        "volume": 10,
+        "playlist": "jazz"
+      },
+      "newValue": {
+        "volume": 0,
+        "playlist": "jazz"
+      },
+      "id": 82
+    },
+    {
+      "timestamp": "2025-11-02T16:16:35.572Z",
+      "action": "Control 'Hema lamp ' created",
+      "user": "Lee Coppens",
+      "controlId": 22,
+      "oldValue": {
+        "on_off": true,
+        "brightness": 80
+      },
+      "newValue": {
+        "on_off": true,
+        "brightness": 20
+      },
+      "id": 83
     }
   ],
   "settings": [

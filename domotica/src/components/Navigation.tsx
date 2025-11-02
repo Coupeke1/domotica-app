@@ -3,7 +3,7 @@ import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle} from '@/components/ui/sheet';
 import {useAuth} from '@/contexts/AuthContext';
-import {Building, Home, Layers, List, Logs, Monitor, Moon, Palette, Sun, ToggleLeft, Users} from 'lucide-react';
+import {Building, Home, Layers, List, Logs, Monitor, Moon, Palette, Sun, ToggleLeft} from 'lucide-react';
 import domotica from "@/assets/domotica.svg";
 import {useTheme} from "@/components/theme-provider.tsx";
 
@@ -23,7 +23,6 @@ const adminNavItems = [
     {path: '/admin/verdiepingen', label: 'Verdiepingen', icon: Layers},
     {path: '/admin/ruimten', label: 'Ruimten', icon: Building},
     {path: '/admin/apparaten', label: 'Apparaten', icon: ToggleLeft},
-    {path: '/admin/gebruikers', label: 'Gebruikers', icon: Users},
     {path: '/admin/logs', label: 'Logs', icon: Logs},
 ];
 

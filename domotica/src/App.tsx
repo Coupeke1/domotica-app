@@ -9,7 +9,6 @@ import {Navigation} from '@/components/Navigation';
 import {Dashboard} from '@/views/Dashboard';
 import {Scenes} from '@/views/Scenes';
 import {FloorsManagement} from '@/views/admin/FloorsManagement';
-import {UsersManagement} from '@/views/admin/UsersManagement';
 import {RoomsManagement} from '@/views/admin/RoomsManagement';
 import {DevicesManagement} from '@/views/admin/DevicesManagement';
 import {LoggingViewPage} from '@/views/admin/LoggingView';
@@ -119,13 +118,6 @@ const AppRoutes = () => {
                 <AdminRoute>
                     <Layout>
                         <DevicesManagement/>
-                    </Layout>
-                </AdminRoute>
-            }/>
-            <Route path="/admin/gebruikers" element={
-                <AdminRoute>
-                    <Layout>
-                        <UsersManagement/>
                     </Layout>
                 </AdminRoute>
             }/>
